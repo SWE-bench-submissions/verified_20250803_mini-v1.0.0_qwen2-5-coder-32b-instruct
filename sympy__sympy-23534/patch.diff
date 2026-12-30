@@ -1,0 +1,34 @@
+diff --git a/sympy/core/symbol.py b/sympy/core/symbol.py
+index f4a555c13f..2aca8bab27 100644
+--- a/sympy/core/symbol.py
++++ b/sympy/core/symbol.py
+@@ -791,7 +791,7 @@ def literal(s):
+         return tuple(result)
+     else:
+         for name in names:
+-            result.append(symbols(name, **args))
++            result.append(symbols(name, cls=cls, **args))
+ 
+         return type(names)(result)
+ 
+diff --git a/test_symbols.py b/test_symbols.py
+new file mode 100644
+index 0000000000..4ad5d20f31
+--- /dev/null
++++ b/test_symbols.py
+@@ -0,0 +1,4 @@
++import sympy as smp
++
++q, u = smp.symbols(('q:2', 'u:2'), cls=smp.Function)
++print(type(q[0]))
+diff --git a/test_symbols_edge_case.py b/test_symbols_edge_case.py
+new file mode 100644
+index 0000000000..2cec140ad8
+--- /dev/null
++++ b/test_symbols_edge_case.py
+@@ -0,0 +1,5 @@
++import sympy as smp
++
++a, b = smp.symbols(('a:2', 'b:2'), cls=smp.Function)
++print(type(a[0]))
++print(type(b[0]))

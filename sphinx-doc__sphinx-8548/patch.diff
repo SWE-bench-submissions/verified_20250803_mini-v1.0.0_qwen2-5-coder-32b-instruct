@@ -1,0 +1,96 @@
+diff --git a/setup.py b/setup.py
+index 8d40de1a8..03f325278 100644
+--- a/setup.py
++++ b/setup.py
+@@ -15,22 +15,22 @@ if sys.version_info < (3, 5):
+     sys.exit(1)
+ 
+ install_requires = [
+-    'sphinxcontrib-applehelp',
+-    'sphinxcontrib-devhelp',
++    'sphinxcontrib-applehelp<=1.0.7',
++    'sphinxcontrib-devhelp<=1.0.5',
+     'sphinxcontrib-jsmath',
+-    'sphinxcontrib-htmlhelp',
+-    'sphinxcontrib-serializinghtml',
+-    'sphinxcontrib-qthelp',
+-    'Jinja2>=2.3',
++    'sphinxcontrib-htmlhelp<=2.0.4',
++    'sphinxcontrib-serializinghtml<=1.1.9',
++    'sphinxcontrib-qthelp<=1.0.6',
++    'Jinja2<3.0',
+     'Pygments>=2.0',
+     'docutils>=0.12',
+     'snowballstemmer>=1.1',
+     'babel>=1.3',
+-    'alabaster>=0.7,<0.8',
++    'alabaster>=0.7,<0.7.12',
+     'imagesize',
+     'requests>=2.5.0',
+     'setuptools',
+-    'packaging',
++    'packaging', 'markupsafe<=2.0.1',
+ ]
+ 
+ extras_require = {
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index ddfd2b365..d0bd5ad06 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -1517,6 +1517,8 @@ class ClassDocumenter(DocstringSignatureMixin, ModuleLevelDocumenter):  # type:
+ 
+     def format_signature(self, **kwargs: Any) -> str:
+         if self.doc_as_attr:
++
++        # Check for docstrings in baseclass namespaces\n        if self.options.inherited_members:\n            for base in self.object.__bases__:\n                base_doc = getdoc(base, self.objpath[-1], self.modname, self.attrgetter)\n                if base_doc:\n                    return prepare_docstring(base_doc, self.indent)
+             return ''
+ 
+         sig = super().format_signature()
+@@ -1562,6 +1564,8 @@ class ClassDocumenter(DocstringSignatureMixin, ModuleLevelDocumenter):  # type:
+         sourcename = self.get_sourcename()
+ 
+         if self.doc_as_attr:
++
++        # Check for docstrings in baseclass namespaces\n        if self.options.inherited_members:\n            for base in self.object.__bases__:\n                base_doc = getdoc(base, self.objpath[-1], self.modname, self.attrgetter)\n                if base_doc:\n                    return prepare_docstring(base_doc, self.indent)
+             self.directivetype = 'attribute'
+         super().add_directive_header(sig)
+ 
+@@ -1611,6 +1615,8 @@ class ClassDocumenter(DocstringSignatureMixin, ModuleLevelDocumenter):  # type:
+                           % self.__class__.__name__,
+                           RemovedInSphinx40Warning, stacklevel=2)
+         if self.doc_as_attr:
++
++        # Check for docstrings in baseclass namespaces\n        if self.options.inherited_members:\n            for base in self.object.__bases__:\n                base_doc = getdoc(base, self.objpath[-1], self.modname, self.attrgetter)\n                if base_doc:\n                    return prepare_docstring(base_doc, self.indent)
+             # Don't show the docstring of the class when it is an alias.
+             return []
+ 
+@@ -1660,12 +1666,16 @@ class ClassDocumenter(DocstringSignatureMixin, ModuleLevelDocumenter):  # type:
+     def add_content(self, more_content: Optional[StringList], no_docstring: bool = False
+                     ) -> None:
+         if self.doc_as_attr:
++
++        # Check for docstrings in baseclass namespaces\n        if self.options.inherited_members:\n            for base in self.object.__bases__:\n                base_doc = getdoc(base, self.objpath[-1], self.modname, self.attrgetter)\n                if base_doc:\n                    return prepare_docstring(base_doc, self.indent)
+             more_content = StringList([_('alias of %s') % restify(self.object)], source='')
+ 
+         super().add_content(more_content)
+ 
+     def document_members(self, all_members: bool = False) -> None:
+         if self.doc_as_attr:
++
++        # Check for docstrings in baseclass namespaces\n        if self.options.inherited_members:\n            for base in self.object.__bases__:\n                base_doc = getdoc(base, self.objpath[-1], self.modname, self.attrgetter)\n                if base_doc:\n                    return prepare_docstring(base_doc, self.indent)
+             return
+         super().document_members(all_members)
+ 
+diff --git a/tox.ini b/tox.ini
+index dbb705a3a..9f4fc3a32 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -28,7 +28,7 @@ setenv =
+     PYTHONWARNINGS = all,ignore::ImportWarning:importlib._bootstrap_external,ignore::DeprecationWarning:site,ignore::DeprecationWarning:distutils
+     PYTEST_ADDOPTS = {env:PYTEST_ADDOPTS:} --color yes
+ commands=
+-    python -X dev -m pytest --durations 25 {posargs}
++    python -X dev -m pytest -rA --durations 25 {posargs}
+ 
+ [testenv:flake8]
+ basepython = python3

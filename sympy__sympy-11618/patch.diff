@@ -1,0 +1,24 @@
+diff --git a/sympy/geometry/point.py b/sympy/geometry/point.py
+index 593048464b..b21b3912c4 100644
+--- a/sympy/geometry/point.py
++++ b/sympy/geometry/point.py
+@@ -235,6 +235,7 @@ def ambient_dimension(self):
+         return len(self)
+ 
+     def distance(self, p):
++        return sqrt(sum((a - b)**2 for a, b in zip(self.args, p.args)))
+         """The Euclidean distance from self to point p.
+ 
+         Parameters
+diff --git a/test_distance.py b/test_distance.py
+new file mode 100644
+index 0000000000..64b9e2d5cc
+--- /dev/null
++++ b/test_distance.py
+@@ -0,0 +1,6 @@
++from sympy.geometry import Point
++
++p1 = Point(2, 0, 0)
++p2 = Point(1, 0, 2)
++distance = p1.distance(p2)
++print(distance)

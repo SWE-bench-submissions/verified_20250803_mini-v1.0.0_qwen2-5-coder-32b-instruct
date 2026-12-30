@@ -1,0 +1,39 @@
+diff --git a/sklearn/feature_extraction/text.py b/sklearn/feature_extraction/text.py
+index 9b1ebd632..789902fe9 100644
+--- a/sklearn/feature_extraction/text.py
++++ b/sklearn/feature_extraction/text.py
+@@ -992,6 +992,8 @@ class CountVectorizer(BaseEstimator, VectorizerMixin):
+                 for i in range(n_samples)]
+ 
+     def get_feature_names(self):
++        if hasattr(self, "vocabulary_") or self.vocabulary is not None:
++            return list(self.vocabulary_.keys()) if hasattr(self, "vocabulary_") else self.vocabulary
+         """Array mapping from feature integer indices to feature name"""
+         self._check_vocabulary()
+ 
+diff --git a/test_countvectorizer.py b/test_countvectorizer.py
+new file mode 100644
+index 000000000..f3df861c7
+--- /dev/null
++++ b/test_countvectorizer.py
+@@ -0,0 +1,20 @@
++from sklearn.feature_extraction.text import CountVectorizer
++
++corpus = [
++    'This is the first document.',
++    'This is the second second document.',
++    'And the third one.',
++    'Is this the first document?',
++]
++
++vocabulary = ['and', 'document', 'first', 'is', 'one', 'second', 'the', 'third', 'this']
++
++vectorizer = CountVectorizer(vocabulary=vocabulary)
++
++try:
++    print(vectorizer.get_feature_names())
++except Exception as e:
++    print(f"An error occurred: {e}")
++
++matrix = vectorizer.transform(corpus)
++print(matrix)

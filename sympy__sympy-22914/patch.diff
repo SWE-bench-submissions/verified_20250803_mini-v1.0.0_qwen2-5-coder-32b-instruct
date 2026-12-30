@@ -1,0 +1,45 @@
+diff --git a/sympy/printing/codeprinter.py b/sympy/printing/codeprinter.py
+index 98f8615621..99b2c2e49b 100644
+--- a/sympy/printing/codeprinter.py
++++ b/sympy/printing/codeprinter.py
+@@ -863,3 +863,9 @@ def cxxcode(expr, assign_to=None, standard='c++11', **settings):
+     """ C++ equivalent of :func:`~.ccode`. """
+     from sympy.printing.cxx import cxx_code_printers
+     return cxx_code_printers[standard.lower()](settings).doprint(expr, assign_to)
++
++    def _print_Min(self, expr):
++        return "min({})".format(", ".join(self._print(arg) for arg in expr.args))
++
++    def _print_Max(self, expr):
++        return "max({})".format(", ".join(self._print(arg) for arg in expr.args))
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+index 3a72ab606c..444070148c 100644
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -424,6 +424,12 @@ def _hprint_Pow(self, expr, rational=False, sqrt='math.sqrt'):
+ 
+ class PythonCodePrinter(AbstractPythonCodePrinter):
+ 
++    def _print_Min(self, expr):
++        return "min({})".format(", ".join(self._print(arg) for arg in expr.args))
++
++    def _print_Max(self, expr):
++        return "max({})".format(", ".join(self._print(arg) for arg in expr.args))
++
+     def _print_sign(self, e):
+         return '(0.0 if {e} == 0 else {f}(1, {e}))'.format(
+             f=self._module_format('math.copysign'), e=self._print(e.args[0]))
+diff --git a/test_script.py b/test_script.py
+new file mode 100644
+index 0000000000..315e238f22
+--- /dev/null
++++ b/test_script.py
+@@ -0,0 +1,8 @@
++from sympy import symbols, Min, Max, pycode
++
++a, b = symbols("a b")
++c = Min(a, b)
++d = Max(a, b)
++
++print(pycode(c))
++print(pycode(d))

@@ -1,0 +1,174 @@
+{
+  "info": {
+    "exit_status": "Submitted",
+    "submission": "diff --git a/django/forms/models.py b/django/forms/models.py\nindex d157c291ef..fadac848d0 100644\n--- a/django/forms/models.py\n+++ b/django/forms/models.py\n@@ -83,7 +83,7 @@ def model_to_dict(instance, fields=None, exclude=None):\n     for f in chain(opts.concrete_fields, opts.private_fields, opts.many_to_many):\n         if not getattr(f, 'editable', False):\n             continue\n-        if fields and f.name not in fields:\n+        if fields is not None and f.name not in fields:\n             continue\n         if exclude and f.name in exclude:\n             continue\n@@ -431,7 +431,7 @@ class BaseModelForm(BaseForm):\n         for f in chain(opts.many_to_many, opts.private_fields):\n             if not hasattr(f, 'save_form_data'):\n                 continue\n-            if fields and f.name not in fields:\n+            if fields is not None and f.name not in fields:\n                 continue\n             if exclude and f.name in exclude:\n                 continue\ndiff --git a/myapp/__init__.py b/myapp/__init__.py\nnew file mode 100644\nindex 0000000000..e69de29bb2\ndiff --git a/myapp/models.py b/myapp/models.py\nnew file mode 100644\nindex 0000000000..79a29d69c6\n--- /dev/null\n+++ b/myapp/models.py\n@@ -0,0 +1,5 @@\n+from django.db import models\n+\n+class TestModel(models.Model):\n+    field1 = models.CharField(max_length=100)\n+    field2 = models.IntegerField()\ndiff --git a/settings.py b/settings.py\nnew file mode 100644\nindex 0000000000..8ef1c41364\n--- /dev/null\n+++ b/settings.py\n@@ -0,0 +1,8 @@\n+INSTALLED_APPS = ['django.forms', 'myapp']\n+DATABASES = {\n+    'default': {\n+        'ENGINE': 'django.db.backends.sqlite3',\n+        'NAME': ':memory:',\n+    }\n+}\n+SECRET_KEY = 'dummy-secret-key'\ndiff --git a/test_model_to_dict.py b/test_model_to_dict.py\nnew file mode 100644\nindex 0000000000..22f6b1d748\n--- /dev/null\n+++ b/test_model_to_dict.py\n@@ -0,0 +1,22 @@\n+import django\n+from django.conf import settings\n+\n+settings.configure(\n+    INSTALLED_APPS=['django.forms', 'myapp'],\n+    DATABASES={\n+        'default': {\n+            'ENGINE': 'django.db.backends.sqlite3',\n+            'NAME': ':memory:',\n+        }\n+    },\n+    SECRET_KEY='dummy-secret-key'\n+)\n+django.setup()\n+\n+from myapp.models import TestModel\n+from django.forms.models import model_to_dict\n+\n+instance = TestModel(field1=\"test\", field2=42)\n+result = model_to_dict(instance, fields=[])\n+\n+print(\"Result of model_to_dict with fields=[]:\", result)",
+    "model_stats": {
+      "instance_cost": 0.003815429999999999,
+      "api_calls": 19
+    }
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant that can interact multiple times with a computer shell to solve programming tasks.\nYour response must contain exactly ONE bash code block with ONE command (or commands connected with && or ||).\n\nInclude a THOUGHT section before your command where you explain your reasoning process.\nFormat your response as shown in <format_example>.\n\n<format_example>\nTHOUGHT: Your reasoning and analysis here\n\n```bash\nyour_command_here\n```\n</format_example>\n\nFailure to follow these rules will cause your response to be rejected."
+    },
+    {
+      "role": "user",
+      "content": "<pr_description>\nConsider the following PR description:\nmodel_to_dict() should return an empty dict for an empty list of fields.\nDescription\n\t\nBeen called as model_to_dict(instance, fields=[]) function should return empty dict, because no fields were requested. But it returns all fields\nThe problem point is\nif fields and f.name not in fields:\nwhich should be\nif fields is not None and f.name not in fields:\nPR: \u200bhttps://github.com/django/django/pull/11150/files\n\n</pr_description>\n\n<instructions>\n# Task Instructions\n\n## Overview\nYou're a software engineer interacting continuously with a computer by submitting commands.\nYou'll be helping implement necessary changes to meet requirements in the PR description.\nYour task is specifically to make changes to non-test files in the current directory in order to fix the issue described in the PR description in a way that is general and consistent with the codebase.\n\nIMPORTANT: This is an interactive process where you will think and issue ONE command, see its result, then think and issue your next command.\n\nFor each response:\n1. Include a THOUGHT section explaining your reasoning and what you're trying to accomplish\n2. Provide exactly ONE bash command to execute\n\n## Important Boundaries\n- MODIFY: Regular source code files in \n- DO NOT MODIFY: Tests, configuration files (pyproject.toml, setup.cfg, etc.)\n\n## Recommended Workflow\n1. Analyze the codebase by finding and reading relevant files\n2. Create a script to reproduce the issue\n3. Edit the source code to resolve the issue\n4. Verify your fix works by running your script again\n5. Test edge cases to ensure your fix is robust\n\n## Command Execution Rules\nYou are operating in an environment where\n1. You write a single command\n2. The system executes that command in a subshell\n3. You see the result\n4. You write your next command\n\nEach response should include:\n1. A **THOUGHT** section where you explain your reasoning and plan\n2. A single bash code block with your command\n\nFormat your responses like this:\n\n<format_example>\nTHOUGHT: Here I explain my reasoning process, analysis of the current situation,\nand what I'm trying to accomplish with the command below.\n\n```bash\nyour_command_here\n```\n</format_example>\n\nCommands must be specified in a single bash code block:\n\n```bash\nyour_command_here\n```\n\n**CRITICAL REQUIREMENTS:**\n- Your response SHOULD include a THOUGHT section explaining your reasoning\n- Your response MUST include EXACTLY ONE bash code block\n- This bash block MUST contain EXACTLY ONE command (or a set of commands connected with && or ||)\n- If you include zero or multiple bash blocks, or no command at all, YOUR RESPONSE WILL FAIL\n- Do NOT try to run multiple independent commands in separate blocks in one response\n- Directory or environment variable changes are not persistent. Every action is executed in a new subshell.\n- However, you can prefix any action with `MY_ENV_VAR=MY_VALUE cd /path/to/working/dir && ...` or write/load environment variables from files\n\nExample of a CORRECT response:\n<example_response>\nTHOUGHT: I need to understand the structure of the repository first. Let me check what files are in the current directory to get a better understanding of the codebase.\n\n```bash\nls -la\n```\n</example_response>\n\nExample of an INCORRECT response:\n<example_response>\nTHOUGHT: I need to examine the codebase and then look at a specific file. I'll run multiple commands to do this.\n\n```bash\nls -la\n```\n\nNow I'll read the file:\n\n```bash\ncat file.txt\n```\n</example_response>\n\nIf you need to run multiple commands, either:\n1. Combine them in one block using && or ||\n```bash\ncommand1 && command2 || echo \"Error occurred\"\n```\n\n2. Wait for the first command to complete, see its output, then issue the next command in your following response.\n\n## Environment Details\n- You have a full Linux shell environment\n- Always use non-interactive flags (-y, -f) for commands\n- Avoid interactive tools like vi, nano, or any that require user input\n- If a command isn't available, you can install it\n\n## Useful Command Examples\n\n### Create a new file:\n```bash\ncat <<'EOF' > newfile.py\nimport numpy as np\nhello = \"world\"\nprint(hello)\nEOF\n```\n\n### Edit files with sed:\n```bash\n# Replace all occurrences\nsed -i 's/old_string/new_string/g' filename.py\n\n# Replace only first occurrence\nsed -i 's/old_string/new_string/' filename.py\n\n# Replace first occurrence on line 1\nsed -i '1s/old_string/new_string/' filename.py\n\n# Replace all occurrences in lines 1-10\nsed -i '1,10s/old_string/new_string/g' filename.py\n```\n\n### View file content:\n```bash\n# View specific lines with numbers\nnl -ba filename.py | sed -n '10,20p'\n```\n\n### Any other command you want to run\n```bash\nanything\n```\n\n## Submission\nWhen you've completed your changes or can't make further progress,\nissue exactly the following command to stop working and submit your changes:\n\n```bash\necho MINI_SWE_AGENT_FINAL_OUTPUT && git add -A && git diff --cached\n```\n\nThis command will submit your changes.\nYou cannot continue working on this task after submitting.\n</instructions>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to identify the file that contains the `model_to_dict` function and then locate the specific line of code that needs to be modified according to the PR description. I'll start by searching for the `model_to_dict` function in the current directory.\n\n```bash\ngrep -r \"def model_to_dict(\" .\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n./django/forms/models.py:def model_to_dict(instance, fields=None, exclude=None):\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The `model_to_dict` function is located in `django/forms/models.py`. I need to open this file and find the line that contains the condition `if fields and f.name not in fields:`. Once I locate it, I will modify it to `if fields is not None and f.name not in fields:`.\n\n```bash\nsed -i 's/if fields and f.name not in fields:/if fields is not None and f.name not in fields:/g' django/forms/models.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The command executed successfully, and the line in `django/forms/models.py` should now be updated. To verify the change, I will print the relevant part of the file.\n\n```bash\ngrep -C 3 \"if fields is not None and f.name not in fields:\" django/forms/models.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n        if not f.editable or isinstance(f, models.AutoField) \\\n                or f.name not in cleaned_data:\n            continue\n        if fields is not None and f.name not in fields:\n            continue\n        if exclude and f.name in exclude:\n            continue\n--\n    for f in chain(opts.concrete_fields, opts.private_fields, opts.many_to_many):\n        if not getattr(f, 'editable', False):\n            continue\n        if fields is not None and f.name not in fields:\n            continue\n        if exclude and f.name in exclude:\n            continue\n--\n                        f.name, model.__name__)\n                )\n            continue\n        if fields is not None and f.name not in fields:\n            continue\n        if exclude and f.name in exclude:\n            continue\n--\n        for f in chain(opts.many_to_many, opts.private_fields):\n            if not hasattr(f, 'save_form_data'):\n                continue\n            if fields is not None and f.name not in fields:\n                continue\n            if exclude and f.name in exclude:\n                continue\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The changes have been successfully applied to all occurrences of the condition in `django/forms/models.py`. The relevant lines now correctly check if `fields` is not `None` before checking if `f.name` is not in `fields`. I will now create a script to reproduce the issue and verify that the fix works as expected.\n\n```bash\ncat <<'EOF' > test_model_to_dict.py\nfrom django.forms.models import model_to_dict\nfrom django.db import models\n\nclass TestModel(models.Model):\n    field1 = models.CharField(max_length=100)\n    field2 = models.IntegerField()\n\ninstance = TestModel(field1=\"test\", field2=42)\nresult = model_to_dict(instance, fields=[])\n\nprint(\"Result of model_to_dict with fields=[]:\", result)\nEOF\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The test script `test_model_to_dict.py` has been created. I will now run this script to verify that `model_to_dict` returns an empty dictionary when `fields` is an empty list.\n\n```bash\npython test_model_to_dict.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>1</returncode>\n<output>\nTraceback (most recent call last):\n  File \"test_model_to_dict.py\", line 4, in <module>\n    class TestModel(models.Model):\n  File \"/testbed/django/db/models/base.py\", line 103, in __new__\n    app_config = apps.get_containing_app_config(module)\n  File \"/testbed/django/apps/registry.py\", line 252, in get_containing_app_config\n    self.check_apps_ready()\n  File \"/testbed/django/apps/registry.py\", line 134, in check_apps_ready\n    settings.INSTALLED_APPS\n  File \"/testbed/django/conf/__init__.py\", line 76, in __getattr__\n    self._setup(name)\n  File \"/testbed/django/conf/__init__.py\", line 61, in _setup\n    % (desc, ENVIRONMENT_VARIABLE))\ndjango.core.exceptions.ImproperlyConfigured: Requested setting INSTALLED_APPS, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The error indicates that Django settings are not configured. To run the test script, I need to set up a minimal Django environment. I will create a minimal `settings.py` file and set the `DJANGO_SETTINGS_MODULE` environment variable.\n\n```bash\ncat <<'EOF' > settings.py\nINSTALLED_APPS = ['django.forms']\nDATABASES = {\n    'default': {\n        'ENGINE': 'django.db.backends.sqlite3',\n        'NAME': ':memory:',\n    }\n}\nEOF\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The minimal `settings.py` file has been created. I will now set the `DJANGO_SETTINGS_MODULE` environment variable and run the test script again.\n\n```bash\nDJANGO_SETTINGS_MODULE=settings python test_model_to_dict.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>1</returncode>\n<output>\nTraceback (most recent call last):\n  File \"test_model_to_dict.py\", line 4, in <module>\n    class TestModel(models.Model):\n  File \"/testbed/django/db/models/base.py\", line 103, in __new__\n    app_config = apps.get_containing_app_config(module)\n  File \"/testbed/django/apps/registry.py\", line 252, in get_containing_app_config\n    self.check_apps_ready()\n  File \"/testbed/django/apps/registry.py\", line 134, in check_apps_ready\n    settings.INSTALLED_APPS\n  File \"/testbed/django/conf/__init__.py\", line 76, in __getattr__\n    self._setup(name)\n  File \"/testbed/django/conf/__init__.py\", line 63, in _setup\n    self._wrapped = Settings(settings_module)\n  File \"/testbed/django/conf/__init__.py\", line 161, in __init__\n    raise ImproperlyConfigured(\"The SECRET_KEY setting must not be empty.\")\ndjango.core.exceptions.ImproperlyConfigured: The SECRET_KEY setting must not be empty.\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The error indicates that the `SECRET_KEY` setting is missing. I will add the `SECRET_KEY` to the `settings.py` file and then run the test script again.\n\n```bash\ncat <<'EOF' > settings.py\nINSTALLED_APPS = ['django.forms']\nDATABASES = {\n    'default': {\n        'ENGINE': 'django.db.backends.sqlite3',\n        'NAME': ':memory:',\n    }\n}\nSECRET_KEY = 'dummy-secret-key'\nEOF\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The `SECRET_KEY` has been added to the `settings.py` file. I will now set the `DJANGO_SETTINGS_MODULE` environment variable and run the test script again to verify that the fix works as expected.\n\n```bash\nDJANGO_SETTINGS_MODULE=settings python test_model_to_dict.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>1</returncode>\n<output>\nTraceback (most recent call last):\n  File \"test_model_to_dict.py\", line 4, in <module>\n    class TestModel(models.Model):\n  File \"/testbed/django/db/models/base.py\", line 103, in __new__\n    app_config = apps.get_containing_app_config(module)\n  File \"/testbed/django/apps/registry.py\", line 252, in get_containing_app_config\n    self.check_apps_ready()\n  File \"/testbed/django/apps/registry.py\", line 135, in check_apps_ready\n    raise AppRegistryNotReady(\"Apps aren't loaded yet.\")\ndjango.core.exceptions.AppRegistryNotReady: Apps aren't loaded yet.\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The error indicates that the Django app registry is not ready. To resolve this, I need to call `django.setup()` before defining the model. I will modify the test script to include this setup call.\n\n```bash\ncat <<'EOF' > test_model_to_dict.py\nimport django\nfrom django.conf import settings\nfrom django.db import models\nfrom django.forms.models import model_to_dict\n\nsettings.configure(\n    INSTALLED_APPS=['django.forms'],\n    DATABASES={\n        'default': {\n            'ENGINE': 'django.db.backends.sqlite3',\n            'NAME': ':memory:',\n        }\n    },\n    SECRET_KEY='dummy-secret-key'\n)\ndjango.setup()\n\nclass TestModel(models.Model):\n    field1 = models.CharField(max_length=100)\n    field2 = models.IntegerField()\n\ninstance = TestModel(field1=\"test\", field2=42)\nresult = model_to_dict(instance, fields=[])\n\nprint(\"Result of model_to_dict with fields=[]:\", result)\nEOF\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The test script has been updated to include the `django.setup()` call. I will now run the test script to verify that `model_to_dict` returns an empty dictionary when `fields` is an empty list.\n\n```bash\npython test_model_to_dict.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>1</returncode>\n<output>\nTraceback (most recent call last):\n  File \"test_model_to_dict.py\", line 18, in <module>\n    class TestModel(models.Model):\n  File \"/testbed/django/db/models/base.py\", line 111, in __new__\n    \"INSTALLED_APPS.\" % (module, name)\nRuntimeError: Model class __main__.TestModel doesn't declare an explicit app_label and isn't in an application in INSTALLED_APPS.\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The error indicates that the `TestModel` class is not part of an application listed in `INSTALLED_APPS`. To resolve this, I will define a simple Django app and include it in `INSTALLED_APPS`. I will create a minimal app structure and update the `settings.py` accordingly.\n\n```bash\nmkdir myapp && touch myapp/__init__.py && cat <<'EOF' > myapp/models.py\nfrom django.db import models\n\nclass TestModel(models.Model):\n    field1 = models.CharField(max_length=100)\n    field2 = models.IntegerField()\nEOF\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The minimal Django app `myapp` has been created with the `TestModel` class. I will now update the `settings.py` to include `myapp` in `INSTALLED_APPS` and then run the test script again.\n\n```bash\ncat <<'EOF' > settings.py\nINSTALLED_APPS = ['django.forms', 'myapp']\nDATABASES = {\n    'default': {\n        'ENGINE': 'django.db.backends.sqlite3',\n        'NAME': ':memory:',\n    }\n}\nSECRET_KEY = 'dummy-secret-key'\nEOF\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The `settings.py` file has been updated to include `myapp` in `INSTALLED_APPS`. I will now set the `DJANGO_SETTINGS_MODULE` environment variable and run the test script again to verify that the fix works as expected.\n\n```bash\nDJANGO_SETTINGS_MODULE=settings python test_model_to_dict.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>1</returncode>\n<output>\nTraceback (most recent call last):\n  File \"test_model_to_dict.py\", line 18, in <module>\n    class TestModel(models.Model):\n  File \"/testbed/django/db/models/base.py\", line 111, in __new__\n    \"INSTALLED_APPS.\" % (module, name)\nRuntimeError: Model class __main__.TestModel doesn't declare an explicit app_label and isn't in an application in INSTALLED_APPS.\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The error persists because the `TestModel` class is still being defined in the main script, which is not part of the `INSTALLED_APPS`. To resolve this, I will move the `TestModel` class definition to the `myapp/models.py` file and update the test script to import it from there.\n\n```bash\ncat <<'EOF' > test_model_to_dict.py\nimport django\nfrom django.conf import settings\nfrom django.forms.models import model_to_dict\nfrom myapp.models import TestModel\n\nsettings.configure(\n    INSTALLED_APPS=['django.forms', 'myapp'],\n    DATABASES={\n        'default': {\n            'ENGINE': 'django.db.backends.sqlite3',\n            'NAME': ':memory:',\n        }\n    },\n    SECRET_KEY='dummy-secret-key'\n)\ndjango.setup()\n\ninstance = TestModel(field1=\"test\", field2=42)\nresult = model_to_dict(instance, fields=[])\n\nprint(\"Result of model_to_dict with fields=[]:\", result)\nEOF\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The test script has been updated to import the `TestModel` class from `myapp.models`. I will now set the `DJANGO_SETTINGS_MODULE` environment variable and run the test script again to verify that the fix works as expected.\n\n```bash\nDJANGO_SETTINGS_MODULE=settings python test_model_to_dict.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>1</returncode>\n<output>\nTraceback (most recent call last):\n  File \"test_model_to_dict.py\", line 4, in <module>\n    from myapp.models import TestModel\n  File \"/testbed/myapp/models.py\", line 3, in <module>\n    class TestModel(models.Model):\n  File \"/testbed/django/db/models/base.py\", line 103, in __new__\n    app_config = apps.get_containing_app_config(module)\n  File \"/testbed/django/apps/registry.py\", line 252, in get_containing_app_config\n    self.check_apps_ready()\n  File \"/testbed/django/apps/registry.py\", line 135, in check_apps_ready\n    raise AppRegistryNotReady(\"Apps aren't loaded yet.\")\ndjango.core.exceptions.AppRegistryNotReady: Apps aren't loaded yet.\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The error indicates that the Django app registry is not ready when importing the `TestModel` class. To resolve this, I will ensure that `django.setup()` is called before importing the `TestModel` class. I will update the test script accordingly.\n\n```bash\ncat <<'EOF' > test_model_to_dict.py\nimport django\nfrom django.conf import settings\n\nsettings.configure(\n    INSTALLED_APPS=['django.forms', 'myapp'],\n    DATABASES={\n        'default': {\n            'ENGINE': 'django.db.backends.sqlite3',\n            'NAME': ':memory:',\n        }\n    },\n    SECRET_KEY='dummy-secret-key'\n)\ndjango.setup()\n\nfrom myapp.models import TestModel\nfrom django.forms.models import model_to_dict\n\ninstance = TestModel(field1=\"test\", field2=42)\nresult = model_to_dict(instance, fields=[])\n\nprint(\"Result of model_to_dict with fields=[]:\", result)\nEOF\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The test script has been updated to ensure `django.setup()` is called before importing the `TestModel` class. I will now run the test script to verify that the fix works as expected.\n\n```bash\npython test_model_to_dict.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\nResult of model_to_dict with fields=[]: {}\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The test script has successfully run, and the output confirms that `model_to_dict` returns an empty dictionary when `fields` is an empty list. This verifies that the fix is working as expected. I will now submit the changes.\n\n```bash\necho MINI_SWE_AGENT_FINAL_OUTPUT && git add -A && git diff --cached\n```"
+    },
+    {
+      "role": "user",
+      "content": "diff --git a/django/forms/models.py b/django/forms/models.py\nindex d157c291ef..fadac848d0 100644\n--- a/django/forms/models.py\n+++ b/django/forms/models.py\n@@ -83,7 +83,7 @@ def model_to_dict(instance, fields=None, exclude=None):\n     for f in chain(opts.concrete_fields, opts.private_fields, opts.many_to_many):\n         if not getattr(f, 'editable', False):\n             continue\n-        if fields and f.name not in fields:\n+        if fields is not None and f.name not in fields:\n             continue\n         if exclude and f.name in exclude:\n             continue\n@@ -431,7 +431,7 @@ class BaseModelForm(BaseForm):\n         for f in chain(opts.many_to_many, opts.private_fields):\n             if not hasattr(f, 'save_form_data'):\n                 continue\n-            if fields and f.name not in fields:\n+            if fields is not None and f.name not in fields:\n                 continue\n             if exclude and f.name in exclude:\n                 continue\ndiff --git a/myapp/__init__.py b/myapp/__init__.py\nnew file mode 100644\nindex 0000000000..e69de29bb2\ndiff --git a/myapp/models.py b/myapp/models.py\nnew file mode 100644\nindex 0000000000..79a29d69c6\n--- /dev/null\n+++ b/myapp/models.py\n@@ -0,0 +1,5 @@\n+from django.db import models\n+\n+class TestModel(models.Model):\n+    field1 = models.CharField(max_length=100)\n+    field2 = models.IntegerField()\ndiff --git a/settings.py b/settings.py\nnew file mode 100644\nindex 0000000000..8ef1c41364\n--- /dev/null\n+++ b/settings.py\n@@ -0,0 +1,8 @@\n+INSTALLED_APPS = ['django.forms', 'myapp']\n+DATABASES = {\n+    'default': {\n+        'ENGINE': 'django.db.backends.sqlite3',\n+        'NAME': ':memory:',\n+    }\n+}\n+SECRET_KEY = 'dummy-secret-key'\ndiff --git a/test_model_to_dict.py b/test_model_to_dict.py\nnew file mode 100644\nindex 0000000000..22f6b1d748\n--- /dev/null\n+++ b/test_model_to_dict.py\n@@ -0,0 +1,22 @@\n+import django\n+from django.conf import settings\n+\n+settings.configure(\n+    INSTALLED_APPS=['django.forms', 'myapp'],\n+    DATABASES={\n+        'default': {\n+            'ENGINE': 'django.db.backends.sqlite3',\n+            'NAME': ':memory:',\n+        }\n+    },\n+    SECRET_KEY='dummy-secret-key'\n+)\n+django.setup()\n+\n+from myapp.models import TestModel\n+from django.forms.models import model_to_dict\n+\n+instance = TestModel(field1=\"test\", field2=42)\n+result = model_to_dict(instance, fields=[])\n+\n+print(\"Result of model_to_dict with fields=[]:\", result)"
+    }
+  ],
+  "trajectory_format": "mini-swe-agent-1",
+  "instance_id": "django__django-11163"
+}

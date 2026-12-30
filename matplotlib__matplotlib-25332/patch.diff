@@ -1,0 +1,141 @@
+diff --git a/custom_grouper.py b/custom_grouper.py
+new file mode 100644
+index 0000000000..ce004adcae
+--- /dev/null
++++ b/custom_grouper.py
+@@ -0,0 +1,73 @@
++import weakref
++
++class Grouper:
++    """
++    A disjoint-set data structure.
++
++    Objects can be joined using :meth:`join`, tested for connectedness
++    using :meth:`joined`, and all disjoint sets can be retrieved by
++    using the object as an iterator.
++
++    The objects being joined must be hashable.
++
++    Examples
++    --------
++    >>> from matplotlib.cbook import Grouper
++    >>> class Foo:
++    ...     def __init__(self, s):
++    ...         self.s = s
++    ...     def __repr__(self):
++    ...         return self.s
++    ...
++    >>> a, b, c, d, e, f = [Foo(x) for x in 'abcdef']
++    >>> grp = Grouper()
++    >>> grp.join(a, b)
++    >>> grp.join(b, c)
++    >>> grp.join(d, e)
++    >>> grp.joined(a, b)
++    True
++    >>> grp.joined(a, c)
++    True
++    >>> grp.joined(a, d)
++    False
++    >>> grp.joined(d, e)
++    True
++    >>> grp.joined(e, f)
++    False
++    >>> list(grp)
++    [[<a>, <b>, <c>], [<d>, <e>]]
++    """
++
++    def __init__(self):
++        self._groups = {}
++        self._item_to_group = {}
++
++    def join(self, a, b):
++        a_g = self._item_to_group.get(a)
++        b_g = self._item_to_group.get(b)
++        if a_g is None and b_g is None:
++            new_group = [a, b]
++            self._groups[id(new_group)] = new_group
++            self._item_to_group[a] = new_group
++            self._item_to_group[b] = new_group
++        elif a_g is not None and b_g is not None:
++            if a_g is not b_g:
++                a_g.extend(b_g)
++                del self._groups[id(b_g)]
++                for item in b_g:
++                    self._item_to_group[item] = a_g
++        elif a_g is not None:
++            a_g.append(b)
++            self._item_to_group[b] = a_g
++        else:
++            b_g.append(a)
++            self._item_to_group[a] = b_g
++
++    def joined(self, a, b):
++        return self._item_to_group.get(a) is self._item_to_group.get(b)
++
++    def get_siblings(self, a):
++        return self._item_to_group.get(a, [])
++
++    def __iter__(self):
++        return iter(self._groups.values())
+diff --git a/inspect_figure.py b/inspect_figure.py
+new file mode 100644
+index 0000000000..bfc1512280
+--- /dev/null
++++ b/inspect_figure.py
+@@ -0,0 +1,32 @@
++import matplotlib.pyplot as plt
++import pickle
++import pprint
++from custom_grouper import Grouper
++
++# Monkey patch matplotlib to use the custom Grouper class
++import matplotlib.cbook
++matplotlib.cbook.Grouper = Grouper
++
++fig = plt.figure()
++ax1 = fig.add_subplot(211)
++ax2 = fig.add_subplot(212)
++time=[0,1,2,3,4]
++speed=[40000,4300,4500,4700,4800]
++acc=[10,11,12,13,14]
++ax1.plot(time,speed)
++ax1.set_ylabel('speed')
++ax2.plot(time,acc)
++ax2.set_ylabel('acc')
++
++print("Before align_labels:")
++pprint.pprint(fig.__dict__)
++
++fig.align_labels()
++
++print("\nAfter align_labels:")
++pprint.pprint(fig.__dict__)
++
++try:
++    pickle.dumps(fig)
++except Exception as e:
++    print("\nPickling error:", e)
+diff --git a/reproduce_issue.py b/reproduce_issue.py
+new file mode 100644
+index 0000000000..cca534472a
+--- /dev/null
++++ b/reproduce_issue.py
+@@ -0,0 +1,18 @@
++import matplotlib.pyplot as plt
++import pickle
++
++fig = plt.figure()
++ax1 = fig.add_subplot(211)
++ax2 = fig.add_subplot(212)
++time=[0,1,2,3,4]
++speed=[40000,4300,4500,4700,4800]
++acc=[10,11,12,13,14]
++ax1.plot(time,speed)
++ax1.set_ylabel('speed')
++ax2.plot(time,acc)
++ax2.set_ylabel('acc')
++
++fig.align_labels() ##pickling works after removing this line 
++
++pickle.dumps(fig)
++plt.show()

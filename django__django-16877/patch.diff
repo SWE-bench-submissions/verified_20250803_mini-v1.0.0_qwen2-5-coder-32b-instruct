@@ -1,0 +1,138 @@
+diff --git a/__init__.py b/__init__.py
+new file mode 100644
+index 0000000000..cc4d593143
+--- /dev/null
++++ b/__init__.py
+@@ -0,0 +1,2 @@
++from . import custom_filters
++from . import custom_filters
+diff --git a/custom_tags/__init__.py b/custom_tags/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/custom_tags/admin.py b/custom_tags/admin.py
+new file mode 100644
+index 0000000000..8c38f3f3da
+--- /dev/null
++++ b/custom_tags/admin.py
+@@ -0,0 +1,3 @@
++from django.contrib import admin
++
++# Register your models here.
+diff --git a/custom_tags/apps.py b/custom_tags/apps.py
+new file mode 100644
+index 0000000000..72791a33cc
+--- /dev/null
++++ b/custom_tags/apps.py
+@@ -0,0 +1,6 @@
++from django.apps import AppConfig
++
++
++class CustomTagsConfig(AppConfig):
++    default_auto_field = "django.db.models.BigAutoField"
++    name = "custom_tags"
+diff --git a/custom_tags/migrations/__init__.py b/custom_tags/migrations/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/custom_tags/models.py b/custom_tags/models.py
+new file mode 100644
+index 0000000000..71a8362390
+--- /dev/null
++++ b/custom_tags/models.py
+@@ -0,0 +1,3 @@
++from django.db import models
++
++# Create your models here.
+diff --git a/custom_tags/templatetags/__init__.py b/custom_tags/templatetags/__init__.py
+new file mode 100644
+index 0000000000..0223b6fa72
+--- /dev/null
++++ b/custom_tags/templatetags/__init__.py
+@@ -0,0 +1 @@
++from . import custom_filters
+diff --git a/custom_tags/templatetags/custom_filters.py b/custom_tags/templatetags/custom_filters.py
+new file mode 100644
+index 0000000000..a9a0a80701
+--- /dev/null
++++ b/custom_tags/templatetags/custom_filters.py
+@@ -0,0 +1,10 @@
++from django import template
++import html
++
++register = template.Library()
++
++@register.filter
++def escapeseq(value):
++    if isinstance(value, list):
++        return [html.escape(item) for item in value]
++    return html.escape(value)
+diff --git a/custom_tags/tests.py b/custom_tags/tests.py
+new file mode 100644
+index 0000000000..7ce503c2dd
+--- /dev/null
++++ b/custom_tags/tests.py
+@@ -0,0 +1,3 @@
++from django.test import TestCase
++
++# Create your tests here.
+diff --git a/custom_tags/views.py b/custom_tags/views.py
+new file mode 100644
+index 0000000000..91ea44a218
+--- /dev/null
++++ b/custom_tags/views.py
+@@ -0,0 +1,3 @@
++from django.shortcuts import render
++
++# Create your views here.
+diff --git a/test_escapeseq.py b/test_escapeseq.py
+new file mode 100644
+index 0000000000..3e769b6a8b
+--- /dev/null
++++ b/test_escapeseq.py
+@@ -0,0 +1,47 @@
++import django
++from django.conf import settings
++from django.template import Context, Template
++
++settings.configure(
++    INSTALLED_APPS=[
++        'django.contrib.contenttypes',
++        'django.contrib.auth',
++        'django.contrib.sessions',
++        'django.contrib.messages',
++        'django.contrib.staticfiles',
++        'django.contrib.admin',
++        'django.contrib.humanize',
++        'django.contrib.flatpages',
++        'django.contrib.sites',
++        'django.contrib.redirects',
++        'django.contrib.sitemaps',
++        'django.contrib.admindocs',
++        'django.contrib.syndication',
++        'django',
++        'custom_tags',
++    ],
++    TEMPLATES=[
++        {
++            'BACKEND': 'django.template.backends.django.DjangoTemplates',
++            'DIRS': [],
++            'APP_DIRS': True,
++            'OPTIONS': {
++                'context_processors': [
++                    'django.template.context_processors.debug',
++                    'django.template.context_processors.request',
++                    'django.contrib.auth.context_processors.auth',
++                    'django.contrib.messages.context_processors.messages',
++                ],
++            },
++        },
++    ],
++)
++
++django.setup()
++
++template_str = '{% load custom_filters %}{{ some_list|escapeseq|join:"," }}'
++template = Template(template_str)
++context = Context({'some_list': ['<tag>', '&entity;', '"quote"', "'single-quote'"]})
++
++rendered = template.render(context)
++print(rendered)

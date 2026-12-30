@@ -1,0 +1,32 @@
+diff --git a/django/forms/formsets.py b/django/forms/formsets.py
+index 75b0646512..76de21fe55 100644
+--- a/django/forms/formsets.py
++++ b/django/forms/formsets.py
+@@ -48,6 +48,7 @@ class ManagementForm(Form):
+ 
+ 
+ class BaseFormSet(RenderableFormMixin):
++    can_add = True
+     """
+     A collection of instances of the same Form class.
+     """
+@@ -140,6 +141,10 @@ class BaseFormSet(RenderableFormMixin):
+         return form
+ 
+     def total_form_count(self):
++        if not self.can_add:
++            return self.initial_form_count()
++        if not self.can_add:
++            return self.initial_form_count()
+         """Return the total number of forms in this FormSet."""
+         if self.is_bound:
+             # return absolute_max if it is lower than the actual total form
+@@ -150,6 +155,8 @@ class BaseFormSet(RenderableFormMixin):
+         else:
+             initial_forms = self.initial_form_count()
+             total_forms = max(initial_forms, self.min_num) + self.extra
++        if not self.can_add:
++            return self.initial_form_count()
+             # Allow all existing related objects/inlines to be displayed,
+             # but don't allow extra beyond max_num.
+             if initial_forms > self.max_num >= 0:

@@ -1,0 +1,75 @@
+diff --git a/synthetic_test_NC_BYTE_neg.nc b/synthetic_test_NC_BYTE_neg.nc
+new file mode 100644
+index 00000000..97e22acc
+Binary files /dev/null and b/synthetic_test_NC_BYTE_neg.nc differ
+diff --git a/synthetic_test_NC_BYTE_neg_uint8.nc b/synthetic_test_NC_BYTE_neg_uint8.nc
+new file mode 100644
+index 00000000..c37752b3
+Binary files /dev/null and b/synthetic_test_NC_BYTE_neg_uint8.nc differ
+diff --git a/test_decode_script.py b/test_decode_script.py
+new file mode 100644
+index 00000000..40a61ed1
+--- /dev/null
++++ b/test_decode_script.py
+@@ -0,0 +1,24 @@
++import xarray as xr
++import numpy as np
++from xarray.coding.variables import Variable
++
++# Create a synthetic dataset with unsigned bytes and _Unsigned=False attribute
++data = np.array([128, 255, 0, 1, 2, np.nan, 127], dtype=np.float32)
++attrs = {"_Unsigned": "false"}
++variable = Variable(("test",), data, attrs)
++
++# Manually decode the variable
++decoded_variable = variable.copy()
++if "_Unsigned" in decoded_variable.attrs:
++    unsigned = decoded_variable.attrs.pop("_Unsigned")
++    if decoded_variable.dtype.kind == "f" and unsigned == "false":
++        # Convert data to signed bytes
++        signed_data = np.where(decoded_variable.data <= 127, decoded_variable.data, decoded_variable.data - 256)
++        signed_dtype = np.dtype("i1")
++        decoded_variable.data = signed_data.astype(signed_dtype)
++        if "_FillValue" in decoded_variable.attrs:
++            new_fill = signed_dtype.type(decoded_variable.attrs["_FillValue"])
++            decoded_variable.attrs["_FillValue"] = new_fill
++
++# Print the decoded variable
++print(decoded_variable)
+diff --git a/test_script.py b/test_script.py
+new file mode 100644
+index 00000000..6e00a6bc
+--- /dev/null
++++ b/test_script.py
+@@ -0,0 +1,13 @@
++import xarray as xr
++
++url = "synthetic_test_NC_BYTE_neg.nc"
++
++# Using netcdf4 engine
++ds_netcdf4 = xr.open_dataset(url, engine="netcdf4")
++print("Using netcdf4 engine:")
++print(ds_netcdf4)
++
++# Using pydap engine
++ds_pydap = xr.open_dataset(url, engine="pydap")
++print("\nUsing pydap engine:")
++print(ds_pydap)
+diff --git a/xarray/coding/variables.py b/xarray/coding/variables.py
+index b035ff82..4b04dfe5 100644
+--- a/xarray/coding/variables.py
++++ b/xarray/coding/variables.py
+@@ -308,6 +308,13 @@ class UnsignedIntegerCoder(VariableCoder):
+         if "_Unsigned" in attrs:
+             unsigned = pop_to(attrs, encoding, "_Unsigned")
+ 
++        elif data.dtype.kind == "u" and unsigned == "false":
++            signed_dtype = np.dtype("i%s" % data.dtype.itemsize)
++            transform = partial(np.asarray, dtype=signed_dtype)
++            data = lazy_elemwise_func(data, transform, signed_dtype)
++            if "_FillValue" in attrs:
++                new_fill = signed_dtype.type(attrs["_FillValue"])
++                attrs["_FillValue"] = new_fill
+             if data.dtype.kind == "i":
+                 if unsigned == "true":
+                     unsigned_dtype = np.dtype("u%s" % data.dtype.itemsize)

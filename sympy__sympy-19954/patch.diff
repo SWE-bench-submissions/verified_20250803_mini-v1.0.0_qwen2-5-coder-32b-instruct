@@ -1,0 +1,40 @@
+diff --git a/sympy/combinatorics/perm_groups.py b/sympy/combinatorics/perm_groups.py
+index de94ddabb4..520b5ba25a 100644
+--- a/sympy/combinatorics/perm_groups.py
++++ b/sympy/combinatorics/perm_groups.py
+@@ -2198,8 +2198,9 @@ def _number_blocks(blocks):
+                 for i, r in enumerate(rep_blocks):
+                     if len(r) > len(rep) and rep.issubset(r):
+                         # i-th block system is not minimal
+-                        del num_blocks[i], blocks[i]
+-                        to_remove.append(rep_blocks[i])
++                                for i in reversed(range(len(blocks))):
++                                        del num_blocks[i], blocks[i]
++                                to_remove.append(rep_blocks[i])
+                     elif len(r) < len(rep) and r.issubset(rep):
+                         # the system being checked is not minimal
+                         minimal = False
+diff --git a/test_sylow_subgroup.py b/test_sylow_subgroup.py
+new file mode 100644
+index 0000000000..1672da675c
+--- /dev/null
++++ b/test_sylow_subgroup.py
+@@ -0,0 +1,6 @@
++from sympy.combinatorics import DihedralGroup
++
++G = DihedralGroup(18)
++
++S2 = G.sylow_subgroup(p=2)
++print(S2)
+diff --git a/test_sylow_subgroup_2.py b/test_sylow_subgroup_2.py
+new file mode 100644
+index 0000000000..dbb79e7c7d
+--- /dev/null
++++ b/test_sylow_subgroup_2.py
+@@ -0,0 +1,6 @@
++from sympy.combinatorics import DihedralGroup
++
++G = DihedralGroup(2*25)
++
++S2 = G.sylow_subgroup(p=2)
++print(S2)

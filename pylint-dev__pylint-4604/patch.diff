@@ -1,0 +1,13 @@
+diff --git a/a.py b/a.py
+new file mode 100644
+index 000000000..66f2f15f3
+--- /dev/null
++++ b/a.py
+@@ -0,0 +1,7 @@
++"""Docstring."""
++
++import abc  # pylint: disable=unused-import
++from abc import ABC
++
++X = ...  # type: abc.ABC
++Y = ...  # type: ABC

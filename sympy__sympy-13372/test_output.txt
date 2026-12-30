@@ -1,0 +1,432 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sympy/core/evalf.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit 30379ea6e225e37833a764ac2da7b7fadf5fe374
+Merge: 357a966d9e 3b61105831
+Author: Chris Smith <smichr@gmail.com>
+Date:   Sat Sep 30 07:56:08 2017 -0500
+
+    Merge pull request #13357 from nilabja10201992/master
+    
+    convert expr.func is xyz to isinstance(expr,xyz)
+
++ git -c core.fileMode=false diff 30379ea6e225e37833a764ac2da7b7fadf5fe374
+diff --git a/sympy/core/evalf.py b/sympy/core/evalf.py
+index 72a5fbae52..49c253616b 100644
+--- a/sympy/core/evalf.py
++++ b/sympy/core/evalf.py
+@@ -756,7 +756,6 @@ def evalf_trig(v, prec, options):
+     elif isinstance(v, sin):
+         func = mpf_sin
+     else:
+-        raise NotImplementedError
+     arg = v.args[0]
+     # 20 extra bits is possibly overkill. It does make the need
+     # to restart very unlikely
+@@ -772,7 +771,6 @@ def evalf_trig(v, prec, options):
+         elif isinstance(v, sin):
+             return None, None, None, None
+         else:
+-            raise NotImplementedError
+     # For trigonometric functions, we are interested in the
+     # fixed-point (absolute) accuracy of the argument.
+     xsize = fastlog(re)
+@@ -847,7 +845,6 @@ def evalf_atan(v, prec, options):
+     if xre is xim is None:
+         return (None,)*4
+     if xim:
+-        raise NotImplementedError
+     return mpf_atan(xre, prec, rnd), None, prec, None
+ 
+ 
+@@ -876,7 +873,6 @@ def evalf_piecewise(expr, prec, options):
+             return evalf(Integer(expr), prec, newopts)
+ 
+     # We still have undefined symbols
+-    raise NotImplementedError
+ 
+ 
+ def evalf_bernoulli(expr, prec, options):
+@@ -1010,7 +1006,6 @@ def f(t):
+ def evalf_integral(expr, prec, options):
+     limits = expr.limits
+     if len(limits) != 1 or len(limits[0]) != 3:
+-        raise NotImplementedError
+     workprec = prec
+     i = 0
+     maxprec = options.get('maxprec', INF)
+@@ -1081,13 +1076,11 @@ def hypsum(expr, n, start, prec):
+     from sympy import Float, hypersimp, lambdify
+ 
+     if prec == float('inf'):
+-        raise NotImplementedError('does not support inf prec')
+ 
+     if start:
+         expr = expr.subs(n, n + start)
+     hs = hypersimp(expr, n)
+     if hs is None:
+-        raise NotImplementedError("a hypergeometric series is required")
+     num, den = hs.as_numer_denom()
+ 
+     func1 = lambdify(n, num)
+@@ -1100,7 +1093,6 @@ def hypsum(expr, n, start, prec):
+ 
+     term = expr.subs(n, 0)
+     if not term.is_Rational:
+-        raise NotImplementedError("Non rational term functionality is not implemented.")
+ 
+     # Direct summation if geometric or faster
+     if h > 0 or (h == 0 and abs(g) > 1):
+@@ -1163,14 +1155,12 @@ def evalf_sum(expr, prec, options):
+     func = expr.function
+     limits = expr.limits
+     if len(limits) != 1 or len(limits[0]) != 3:
+-        raise NotImplementedError
+     if func is S.Zero:
+         return mpf(0), None, None, None
+     prec2 = prec + 10
+     try:
+         n, a, b = limits[0]
+         if b != S.Infinity or a != int(a):
+-            raise NotImplementedError
+         # Use fast hypergeometric summation if possible
+         v = hypsum(func, n, int(a), prec2)
+         delta = prec - fastlog(v)
+@@ -1294,7 +1284,6 @@ def evalf(x, prec, options):
+             xe = x._eval_evalf(prec)
+             re, im = xe.as_real_imag()
+             if re.has(re_) or im.has(im_):
+-                raise NotImplementedError
+             if re == 0:
+                 re = None
+                 reprec = None
+@@ -1307,25 +1296,21 @@ def evalf(x, prec, options):
+             elif im.is_number:
+                 im = im._to_mpmath(prec, allow_ints=False)._mpf_
+                 imprec = prec
+-            r = re, im, reprec, imprec
+-        except AttributeError:
+-            raise NotImplementedError
+     if options.get("verbose"):
+         print("### input", x)
+         print("### output", to_str(r[0] or fzero, 50))
+         print("### raw", r) # r[0], r[2]
++else: raise NotImplementedError
+         print()
+-    chop = options.get('chop', False)
+-    if chop:
+         if chop is True:
+             chop_prec = prec
+         else:
+             # convert (approximately) from given tolerance;
+             # the formula here will will make 1e-i rounds to 0 for
+-            # i in the range +/-27 while 2e-i will not be chopped
+             chop_prec = int(round(-3.321*math.log10(chop) + 2.5))
+             if chop_prec == 3:
+                 chop_prec -= 1
++else: raise NotImplementedError
+         r = chop_parts(r, chop_prec)
+     if options.get("strict"):
+         check_target(x, r, prec)
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e .
+Obtaining file:///testbed
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: mpmath>=0.19 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from sympy==1.1.2.dev0) (1.3.0)
+Installing collected packages: sympy
+  Attempting uninstall: sympy
+    Found existing installation: sympy 1.1.2.dev0
+    Uninstalling sympy-1.1.2.dev0:
+      Successfully uninstalled sympy-1.1.2.dev0
+  DEPRECATION: Legacy editable install of sympy==1.1.2.dev0 from file:///testbed (setup.py develop) is deprecated. pip 25.0 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+  Running setup.py develop for sympy
+Successfully installed sympy
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ git checkout 30379ea6e225e37833a764ac2da7b7fadf5fe374 sympy/core/tests/test_evalf.py
+Updated 0 paths from a462ce520c
++ git apply -v -
+Checking patch sympy/core/tests/test_evalf.py...
+Applied patch sympy/core/tests/test_evalf.py cleanly.
++ : '>>>>> Start Test Output'
++ PYTHONWARNINGS=ignore::UserWarning,ignore::SyntaxWarning
++ bin/test -C --verbose sympy/core/tests/test_evalf.py
+/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Mapping, defaultdict
+Traceback (most recent call last):
+  File "/testbed/bin/test", line 105, in <module>
+    import sympy
+  File "/testbed/sympy/__init__.py", line 58, in <module>
+    from .core import *
+  File "/testbed/sympy/core/__init__.py", line 8, in <module>
+    from .expr import Expr, AtomicExpr, UnevaluatedExpr
+  File "/testbed/sympy/core/expr.py", line 6, in <module>
+    from .evalf import EvalfMixin, pure_complex
+  File "/testbed/sympy/core/evalf.py", line 759
+    arg = v.args[0]
+    ^
+IndentationError: expected an indented block
++ : '>>>>> End Test Output'
++ git checkout 30379ea6e225e37833a764ac2da7b7fadf5fe374 sympy/core/tests/test_evalf.py
+Updated 1 path from a462ce520c

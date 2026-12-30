@@ -1,0 +1,16 @@
+diff --git a/django/urls/resolvers.py b/django/urls/resolvers.py
+index 2ff8b2c775..26ce9abc2a 100644
+--- a/django/urls/resolvers.py
++++ b/django/urls/resolvers.py
+@@ -551,6 +551,11 @@ class URLResolver:
+                         tried.append([pattern])
+                 else:
+                     if sub_match:
++                    sub_match_dict.update(sub_match.kwargs)
++                    if sub_match_dict:
++                        sub_match_args = []
++                    else:
++                        sub_match_args = args + sub_match.args
+                         # Merge captured arguments in match with submatch
+                         sub_match_dict = {**kwargs, **self.default_kwargs}
+                         # Update the sub_match_dict with the kwargs from the sub_match.

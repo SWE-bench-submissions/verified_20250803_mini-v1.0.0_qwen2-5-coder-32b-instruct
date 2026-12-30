@@ -1,0 +1,117 @@
+diff --git a/sympy/core/evalf.py b/sympy/core/evalf.py
+index 72a5fbae52..49c253616b 100644
+--- a/sympy/core/evalf.py
++++ b/sympy/core/evalf.py
+@@ -756,7 +756,6 @@ def evalf_trig(v, prec, options):
+     elif isinstance(v, sin):
+         func = mpf_sin
+     else:
+-        raise NotImplementedError
+     arg = v.args[0]
+     # 20 extra bits is possibly overkill. It does make the need
+     # to restart very unlikely
+@@ -772,7 +771,6 @@ def evalf_trig(v, prec, options):
+         elif isinstance(v, sin):
+             return None, None, None, None
+         else:
+-            raise NotImplementedError
+     # For trigonometric functions, we are interested in the
+     # fixed-point (absolute) accuracy of the argument.
+     xsize = fastlog(re)
+@@ -847,7 +845,6 @@ def evalf_atan(v, prec, options):
+     if xre is xim is None:
+         return (None,)*4
+     if xim:
+-        raise NotImplementedError
+     return mpf_atan(xre, prec, rnd), None, prec, None
+ 
+ 
+@@ -876,7 +873,6 @@ def evalf_piecewise(expr, prec, options):
+             return evalf(Integer(expr), prec, newopts)
+ 
+     # We still have undefined symbols
+-    raise NotImplementedError
+ 
+ 
+ def evalf_bernoulli(expr, prec, options):
+@@ -1010,7 +1006,6 @@ def f(t):
+ def evalf_integral(expr, prec, options):
+     limits = expr.limits
+     if len(limits) != 1 or len(limits[0]) != 3:
+-        raise NotImplementedError
+     workprec = prec
+     i = 0
+     maxprec = options.get('maxprec', INF)
+@@ -1081,13 +1076,11 @@ def hypsum(expr, n, start, prec):
+     from sympy import Float, hypersimp, lambdify
+ 
+     if prec == float('inf'):
+-        raise NotImplementedError('does not support inf prec')
+ 
+     if start:
+         expr = expr.subs(n, n + start)
+     hs = hypersimp(expr, n)
+     if hs is None:
+-        raise NotImplementedError("a hypergeometric series is required")
+     num, den = hs.as_numer_denom()
+ 
+     func1 = lambdify(n, num)
+@@ -1100,7 +1093,6 @@ def hypsum(expr, n, start, prec):
+ 
+     term = expr.subs(n, 0)
+     if not term.is_Rational:
+-        raise NotImplementedError("Non rational term functionality is not implemented.")
+ 
+     # Direct summation if geometric or faster
+     if h > 0 or (h == 0 and abs(g) > 1):
+@@ -1163,14 +1155,12 @@ def evalf_sum(expr, prec, options):
+     func = expr.function
+     limits = expr.limits
+     if len(limits) != 1 or len(limits[0]) != 3:
+-        raise NotImplementedError
+     if func is S.Zero:
+         return mpf(0), None, None, None
+     prec2 = prec + 10
+     try:
+         n, a, b = limits[0]
+         if b != S.Infinity or a != int(a):
+-            raise NotImplementedError
+         # Use fast hypergeometric summation if possible
+         v = hypsum(func, n, int(a), prec2)
+         delta = prec - fastlog(v)
+@@ -1294,7 +1284,6 @@ def evalf(x, prec, options):
+             xe = x._eval_evalf(prec)
+             re, im = xe.as_real_imag()
+             if re.has(re_) or im.has(im_):
+-                raise NotImplementedError
+             if re == 0:
+                 re = None
+                 reprec = None
+@@ -1307,25 +1296,21 @@ def evalf(x, prec, options):
+             elif im.is_number:
+                 im = im._to_mpmath(prec, allow_ints=False)._mpf_
+                 imprec = prec
+-            r = re, im, reprec, imprec
+-        except AttributeError:
+-            raise NotImplementedError
+     if options.get("verbose"):
+         print("### input", x)
+         print("### output", to_str(r[0] or fzero, 50))
+         print("### raw", r) # r[0], r[2]
++else: raise NotImplementedError
+         print()
+-    chop = options.get('chop', False)
+-    if chop:
+         if chop is True:
+             chop_prec = prec
+         else:
+             # convert (approximately) from given tolerance;
+             # the formula here will will make 1e-i rounds to 0 for
+-            # i in the range +/-27 while 2e-i will not be chopped
+             chop_prec = int(round(-3.321*math.log10(chop) + 2.5))
+             if chop_prec == 3:
+                 chop_prec -= 1
++else: raise NotImplementedError
+         r = chop_parts(r, chop_prec)
+     if options.get("strict"):
+         check_target(x, r, prec)

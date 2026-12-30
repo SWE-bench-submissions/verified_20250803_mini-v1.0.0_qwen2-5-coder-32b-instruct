@@ -1,0 +1,44 @@
+diff --git a/src/_pytest/pathlib.py b/src/_pytest/pathlib.py
+index f0bdb1481..64c7fec6f 100644
+--- a/src/_pytest/pathlib.py
++++ b/src/_pytest/pathlib.py
+@@ -558,7 +558,7 @@ def visit(
+     entries = sorted(os.scandir(path), key=lambda entry: entry.name)
+     yield from entries
+     for entry in entries:
+-        if entry.is_dir(follow_symlinks=False) and recurse(entry):
++        if entry.is_dir(follow_symlinks=True) and recurse(entry):
+             yield from visit(entry.path, recurse)
+ 
+ 
+diff --git a/test_dir/symlink_to_test_subdir b/test_dir/symlink_to_test_subdir
+new file mode 120000
+index 000000000..feecdd9cf
+--- /dev/null
++++ b/test_dir/symlink_to_test_subdir
+@@ -0,0 +1 @@
++/testbed/test_dir/test_subdir
+\ No newline at end of file
+diff --git a/test_dir/test_subdir/test_example.py b/test_dir/test_subdir/test_example.py
+new file mode 100644
+index 000000000..813df6020
+--- /dev/null
++++ b/test_dir/test_subdir/test_example.py
+@@ -0,0 +1,2 @@
++def test_example():
++    assert True
+diff --git a/test_symlink.sh b/test_symlink.sh
+new file mode 100755
+index 000000000..200ce1f1c
+--- /dev/null
++++ b/test_symlink.sh
+@@ -0,0 +1,9 @@
++#!/bin/bash
++
++# Create a test directory and a symlink to it
++mkdir -p test_dir/test_subdir
++echo "def test_example():\n    assert True" > test_dir/test_subdir/test_example.py
++ln -s test_dir/test_subdir test_dir/symlink_to_test_subdir
++
++# Run pytest and check if the symlinked test is collected
++pytest test_dir/symlink_to_test_subdir --collect-only | grep test_example

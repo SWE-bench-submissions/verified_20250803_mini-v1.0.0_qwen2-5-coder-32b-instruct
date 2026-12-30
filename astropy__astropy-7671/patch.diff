@@ -1,0 +1,78 @@
+diff --git a/astropy/io/fits/util.py b/astropy/io/fits/util.py
+index 8aa7d25a01..5a3e4100d2 100644
+--- a/astropy/io/fits/util.py
++++ b/astropy/io/fits/util.py
+@@ -18,7 +18,7 @@ import weakref
+ from contextlib import contextmanager, suppress
+ from ...utils import data
+ 
+-from distutils.version import LooseVersion
++from pkg_resources import parse_version
+ 
+ import numpy as np
+ 
+@@ -559,7 +559,7 @@ def _array_from_file(infile, dtype, count):
+         global CHUNKED_FROMFILE
+         if CHUNKED_FROMFILE is None:
+             if (sys.platform == 'darwin' and
+-                    LooseVersion(platform.mac_ver()[0]) < LooseVersion('10.9')):
++                    parse_version(platform.mac_ver()[0]) < parse_version('10.9')):
+                 CHUNKED_FROMFILE = True
+             else:
+                 CHUNKED_FROMFILE = False
+diff --git a/astropy/utils/introspection.py b/astropy/utils/introspection.py
+index 3e784f9fc3..eb95a086a1 100644
+--- a/astropy/utils/introspection.py
++++ b/astropy/utils/introspection.py
+@@ -6,7 +6,7 @@
+ import inspect
+ import types
+ import importlib
+-from distutils.version import LooseVersion
++from pkg_resources import parse_version
+ 
+ 
+ __all__ = ['resolve_name', 'minversion', 'find_current_module',
+@@ -140,9 +140,9 @@ def minversion(module, version, inclusive=True, version_path='__version__'):
+         have_version = resolve_name(module.__name__, version_path)
+ 
+     if inclusive:
+-        return LooseVersion(have_version) >= LooseVersion(version)
++        return parse_version(have_version) >= parse_version(version)
+     else:
+-        return LooseVersion(have_version) > LooseVersion(version)
++        return parse_version(have_version) > parse_version(version)
+ 
+ 
+ def find_current_module(depth=1, finddiff=False):
+diff --git a/astropy/visualization/scripts/fits2bitmap.py b/astropy/visualization/scripts/fits2bitmap.py
+index 5ddcb09475..27bd5fca4b 100644
+--- a/astropy/visualization/scripts/fits2bitmap.py
++++ b/astropy/visualization/scripts/fits2bitmap.py
+@@ -1,7 +1,7 @@
+ # Licensed under a 3-clause BSD style license - see LICENSE.rst
+ 
+ import os
+-from distutils.version import LooseVersion
++from pkg_resources import parse_version
+ 
+ from ..mpl_normalize import simple_norm
+ from ... import log
+@@ -100,7 +100,7 @@ def fits2bitmap(filename, ext=0, out_fn=None, stretch='linear',
+     # workaround for matplotlib 2.0.0 bug where png images are inverted
+     # (mpl-#7656)
+     if (out_format.lower() == 'png' and
+-            LooseVersion(matplotlib.__version__) == LooseVersion('2.0.0')):
++            parse_version(matplotlib.__version__) == parse_version('2.0.0')):
+         image = image[::-1]
+ 
+     if cmap not in cm.datad:
+diff --git a/test_minversion.py b/test_minversion.py
+new file mode 100644
+index 0000000000..fd763d7461
+--- /dev/null
++++ b/test_minversion.py
+@@ -0,0 +1,3 @@
++from astropy.utils import minversion
++
++print(minversion('numpy', '1.14dev'))

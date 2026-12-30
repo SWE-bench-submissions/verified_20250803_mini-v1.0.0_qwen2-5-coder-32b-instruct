@@ -1,0 +1,1 @@
+litellm.APIError: APIError: OpenrouterException - {"error":{"message":"Provider returned error","code":520,"metadata":{"raw":"error code: 520","provider_name":"Nebius"}},"user_id":"user_2xQCMqnnjrGSRanOso7Vilc7GuP"}

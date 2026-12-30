@@ -1,0 +1,12 @@
+diff --git a/test_inset_axes.py b/test_inset_axes.py
+new file mode 100644
+index 0000000000..86798efb83
+--- /dev/null
++++ b/test_inset_axes.py
+@@ -0,0 +1,6 @@
++import matplotlib.pyplot as plt
++from mpl_toolkits.axes_grid1.inset_locator import inset_axes
++
++fig, (ax, ax2) = plt.subplots(1, 2, figsize=[5.5, 2.8])
++axins = inset_axes(ax, width=1.3, height=0.9)
++plt.show()

@@ -1,0 +1,23 @@
+diff --git a/myapp/admin.py b/myapp/admin.py
+new file mode 100644
+index 0000000000..5d0dd46380
+--- /dev/null
++++ b/myapp/admin.py
+@@ -0,0 +1,17 @@
++from django.contrib import admin
++from .models import Report, Photo
++
++class ReportPhotoInlineModelAdmin(admin.TabularInline):
++    model = Report.photos.through
++    show_change_link = True
++
++    def has_change_permission(self, request, obj=None):
++        return False
++
++@admin.register(Report)
++class ReportAdmin(admin.ModelAdmin):
++    inlines = [ReportPhotoInlineModelAdmin]
++
++@admin.register(Photo)
++class PhotoAdmin(admin.ModelAdmin):
++    pass

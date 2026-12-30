@@ -1,0 +1,100 @@
+diff --git a/django/db/models/fields/json.py b/django/db/models/fields/json.py
+index a249f4cdbf..2beedafabf 100644
+--- a/django/db/models/fields/json.py
++++ b/django/db/models/fields/json.py
+@@ -81,7 +81,7 @@ class JSONField(CheckFieldDefaultMixin, Field):
+     def get_prep_value(self, value):
+         if value is None:
+             return value
+-        return json.dumps(value, cls=self.encoder)
++        return json.dumps(value, cls=self.encoder, ensure_ascii=False)
+ 
+     def get_transform(self, name):
+         transform = super().get_transform(name)
+@@ -92,7 +92,7 @@ class JSONField(CheckFieldDefaultMixin, Field):
+     def validate(self, value, model_instance):
+         super().validate(value, model_instance)
+         try:
+-            json.dumps(value, cls=self.encoder)
++            json.dumps(value, cls=self.encoder, ensure_ascii=False)
+         except TypeError:
+             raise exceptions.ValidationError(
+                 self.error_messages['invalid'],
+diff --git a/myapp/__init__.py b/myapp/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/myapp/models.py b/myapp/models.py
+new file mode 100644
+index 0000000000..cc46205710
+--- /dev/null
++++ b/myapp/models.py
+@@ -0,0 +1,4 @@
++from django.db import models
++
++class TestModel(models.Model):
++    data = models.JSONField()
+diff --git a/settings.py b/settings.py
+new file mode 100644
+index 0000000000..1d2e6c8be5
+--- /dev/null
++++ b/settings.py
+@@ -0,0 +1,22 @@
++import os
++from django.conf import settings
++
++BASE_DIR = os.path.dirname(os.path.abspath(__file__))
++
++INSTALLED_APPS = [
++    'django.contrib.contenttypes',
++    'django.contrib.auth',
++    'myapp',
++]
++
++settings.configure(
++    DEBUG=True,
++    DATABASES={
++        'default': {
++            'ENGINE': 'django.db.backends.sqlite3',
++            'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
++        }
++    },
++    INSTALLED_APPS=INSTALLED_APPS,
++    SECRET_KEY='dummy_secret_key',
++)
+diff --git a/test_jsonfield.py b/test_jsonfield.py
+new file mode 100644
+index 0000000000..eecaeb2460
+--- /dev/null
++++ b/test_jsonfield.py
+@@ -0,0 +1,31 @@
++import os
++import sys
++import json
++from django.conf import settings
++
++# Configure Django settings
++sys.path.append(os.path.dirname(os.path.abspath(__file__)))
++os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'settings')
++import django
++django.setup()
++
++from myapp.models import TestModel
++
++# Test data with Unicode characters
++test_data = {'name': '中国'}
++
++# Create an instance of TestModel with the test data
++test_instance = TestModel(data=test_data)
++
++# Serialize the data using get_prep_value
++serialized_data = test_instance._meta.get_field('data').get_prep_value(test_instance.data)
++
++# Print the serialized data
++print("Serialized data:", serialized_data)
++
++# Validate the data
++try:
++    test_instance._meta.get_field('data').validate(test_instance.data, test_instance)
++    print("Validation successful.")
++except exceptions.ValidationError as e:
++    print("Validation failed:", e)

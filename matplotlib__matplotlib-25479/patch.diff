@@ -1,0 +1,21 @@
+diff --git a/test_colormap.py b/test_colormap.py
+new file mode 100644
+index 0000000000..4d4dd60214
+--- /dev/null
++++ b/test_colormap.py
+@@ -0,0 +1,15 @@
++import matplotlib
++from matplotlib import cm
++from matplotlib.colors import LinearSegmentedColormap
++import matplotlib.pyplot as plt
++
++my_cmap_data = [[  1.5e-03,   4.7e-04,   1.4e-02],
++                [  2.3e-03,   1.3e-03,   1.8e-02],
++                [  3.3e-03,   2.3e-03,   2.4e-02]]
++
++my_cmap = LinearSegmentedColormap.from_list('my_cmap_name', my_cmap_data)
++matplotlib.colormaps.register(name='my_cmap_name', cmap=my_cmap)
++
++plt.set_cmap('my_cmap_name')
++plt.imshow([[1, 1], [2, 2]])
++plt.show()

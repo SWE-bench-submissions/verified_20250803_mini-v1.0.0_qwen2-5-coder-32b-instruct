@@ -1,0 +1,57 @@
+diff --git a/custom_session_backend.py b/custom_session_backend.py
+new file mode 100644
+index 0000000000..61af231c95
+--- /dev/null
++++ b/custom_session_backend.py
+@@ -0,0 +1,51 @@
++from django.contrib.sessions.backends.db import SessionStore as DBStore
++from django.conf import settings
++from django.utils.crypto import constant_time_compare, salted_hmac
++from django.core.signing import Signer, b64_encode, b64_decode
++import base64
++import hashlib
++
++class LegacySessionStore(DBStore):
++    def _get_session_key(self):
++        session_cache = getattr(self, '_session_cache', {})
++        if self.session_key is None:
++            self.create()
++        return self.session_key
++
++    def encode(self, session_dict):
++        """
++        Returns the given session dictionary serialized and encoded as a string.
++        """
++        if settings.DEFAULT_HASHING_ALGORITHM == 'sha1':
++            # Use legacy encoding
++            session_key = self._get_session_key()
++            session_data = self.serializer().dumps(session_dict)
++            hash = salted_hmac(
++                "django.contrib.sessions",
++                session_data,
++                secret=self._get_or_create_session_key(),
++                hash_func=hashlib.sha1,
++            ).hexdigest()
++            return "%s:%s" % (session_data, hash)
++        else:
++            return super().encode(session_dict)
++
++    def decode(self, session_data):
++        """
++        Returns the given session data string deserialized and validated.
++        """
++        if settings.DEFAULT_HASHING_ALGORITHM == 'sha1':
++            # Use legacy decoding
++            try:
++                encoded_data, hash = session_data.split(":", 1)
++                expected_hash = salted_hmac(
++                    "django.contrib.sessions",
++                    encoded_data,
++                    secret=self._get_or_create_session_key(),
++                    hash_func=hashlib.sha1,
++                ).hexdigest()
++                if constant_time_compare(hash, expected_hash):
++                    return self.serializer().loads(encoded_data)
++            except ValueError:
++                pass
++        return super().decode(session_data)

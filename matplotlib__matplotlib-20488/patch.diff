@@ -1,0 +1,68 @@
+diff --git a/lib/matplotlib/colors.py b/lib/matplotlib/colors.py
+index e0c42c5b69..b90438b35e 100644
+--- a/lib/matplotlib/colors.py
++++ b/lib/matplotlib/colors.py
+@@ -1227,6 +1227,15 @@ class Normalize:
+         self.vmax = A.max()
+ 
+     def autoscale_None(self, A):
++      A = np.ma.masked_less_equal(A, 0, copy=False)
++      if not np.isfinite(A.min()) or not np.isfinite(A.max()):
++          A = A.compressed()
++          if A.size == 0:
++            self.vmin = 1e-300
++            self.vmax = 1e300
++          else:
++            self.vmin = A.min()
++            self.vmax = A.max()
+         """If vmin or vmax are not set, use the min/max of *A* to set them."""
+         A = np.asanyarray(A)
+         if self.vmin is None and A.size:
+@@ -1282,6 +1291,15 @@ class TwoSlopeNorm(Normalize):
+                              'ascending order')
+ 
+     def autoscale_None(self, A):
++      A = np.ma.masked_less_equal(A, 0, copy=False)
++      if not np.isfinite(A.min()) or not np.isfinite(A.max()):
++          A = A.compressed()
++          if A.size == 0:
++            self.vmin = 1e-300
++            self.vmax = 1e300
++          else:
++            self.vmin = A.min()
++            self.vmax = A.max()
+         """
+         Get vmin and vmax, and then clip at vcenter
+         """
+@@ -1374,6 +1392,15 @@ class CenteredNorm(Normalize):
+         self._set_vmin_vmax()
+ 
+     def autoscale_None(self, A):
++      A = np.ma.masked_less_equal(A, 0, copy=False)
++      if not np.isfinite(A.min()) or not np.isfinite(A.max()):
++          A = A.compressed()
++          if A.size == 0:
++            self.vmin = 1e-300
++            self.vmax = 1e300
++          else:
++            self.vmin = A.min()
++            self.vmax = A.max()
+         """Set *vmin* and *vmax*."""
+         A = np.asanyarray(A)
+         if self._halfrange is None and A.size:
+@@ -1548,6 +1575,15 @@ class LogNorm(Normalize):
+         super().autoscale(np.ma.masked_less_equal(A, 0, copy=False))
+ 
+     def autoscale_None(self, A):
++      A = np.ma.masked_less_equal(A, 0, copy=False)
++      if not np.isfinite(A.min()) or not np.isfinite(A.max()):
++          A = A.compressed()
++          if A.size == 0:
++            self.vmin = 1e-300
++            self.vmax = 1e300
++          else:
++            self.vmin = A.min()
++            self.vmax = A.max()
+         # docstring inherited.
+         super().autoscale_None(np.ma.masked_less_equal(A, 0, copy=False))
+ 

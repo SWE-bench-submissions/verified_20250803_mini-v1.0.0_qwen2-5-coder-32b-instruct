@@ -1,0 +1,35 @@
+diff --git a/django/db/models/fields/files.py b/django/db/models/fields/files.py
+index 7a99b12691..1d4f1fba8a 100644
+--- a/django/db/models/fields/files.py
++++ b/django/db/models/fields/files.py
+@@ -291,12 +291,15 @@ class FileField(Field):
+             return []
+ 
+     def deconstruct(self):
++        from django.core.files.storage import default_storage
++        if callable(self.storage):
++            storage_value = self.storage()
++            if storage_value is default_storage:
++                kwargs["storage"] = self.storage
+         name, path, args, kwargs = super().deconstruct()
+         if kwargs.get("max_length") == 100:
+             del kwargs["max_length"]
+-        kwargs["upload_to"] = self.upload_to
+-        if self.storage is not default_storage:
+-            kwargs["storage"] = getattr(self, "_storage_callable", self.storage)
++        kwargs["upload_to"] = self.upload_to    
+         return name, path, args, kwargs
+ 
+     def get_internal_type(self):
+@@ -428,6 +431,11 @@ class ImageField(FileField):
+             return []
+ 
+     def deconstruct(self):
++        from django.core.files.storage import default_storage
++        if callable(self.storage):
++            storage_value = self.storage()
++            if storage_value is default_storage:
++                kwargs["storage"] = self.storage
+         name, path, args, kwargs = super().deconstruct()
+         if self.width_field:
+             kwargs["width_field"] = self.width_field

@@ -1,0 +1,30 @@
+diff --git a/sklearn/metrics/_ranking.py b/sklearn/metrics/_ranking.py
+index 0cdead923..6bcd7a3fa 100644
+--- a/sklearn/metrics/_ranking.py
++++ b/sklearn/metrics/_ranking.py
+@@ -1083,7 +1083,7 @@ def roc_curve(
+     # to make sure that the curve starts at (0, 0)
+     tps = np.r_[0, tps]
+     fps = np.r_[0, fps]
+-    thresholds = np.r_[thresholds[0] + 1, thresholds]
++    thresholds = np.clip(np.r_[thresholds[0] + 1, thresholds], 0, 1)
+ 
+     if fps[-1] <= 0:
+         warnings.warn(
+diff --git a/test_roc_curve.py b/test_roc_curve.py
+new file mode 100644
+index 000000000..fc6d5a325
+--- /dev/null
++++ b/test_roc_curve.py
+@@ -0,0 +1,11 @@
++import numpy as np
++from sklearn.metrics import roc_curve
++
++def test_roc_curve_with_probability_estimates():
++    rng = np.random.RandomState(42)
++    y_true = rng.randint(0, 2, size=10)
++    y_score = rng.rand(10)
++    _, _, thresholds = roc_curve(y_true, y_score)
++    assert np.logical_and(thresholds <= 1, thresholds >= 0).all(), f"Thresholds out of bounds: {thresholds}"
++
++test_roc_curve_with_probability_estimates()

@@ -1,0 +1,39 @@
+diff --git a/django/db/models/sql/subqueries.py b/django/db/models/sql/subqueries.py
+index 72b6712864..1f4d885592 100644
+--- a/django/db/models/sql/subqueries.py
++++ b/django/db/models/sql/subqueries.py
+@@ -26,26 +26,15 @@ class DeleteQuery(Query):
+                 return cursor.rowcount
+         return 0
+ 
+-    def delete_batch(self, pk_list, using):
+-        """
+-        Set up and execute delete queries for all the objects in pk_list.
+-
+-        More than one physical query may be executed if there are a
+-        lot of values in pk_list.
+-        """
+-        # number of objects deleted
+-        num_deleted = 0
+-        field = self.get_meta().pk
+-        for offset in range(0, len(pk_list), GET_ITERATOR_CHUNK_SIZE):
+-            self.where = self.where_class()
+-            self.add_q(Q(
+-                **{field.attname + '__in': pk_list[offset:offset + GET_ITERATOR_CHUNK_SIZE]}))
+-            num_deleted += self.do_query(self.get_meta().db_table, self.where, using=using)
+-        return num_deleted
+-
+-
+-class UpdateQuery(Query):
+     """An UPDATE SQL query."""
++\tdef delete_batch(self, pk_list, using):
++\t	self.where = self.where_class()
++\t	if pk_list:
++\t		field = self.get_meta().pk
++\t		for offset in range(0, len(pk_list), GET_ITERATOR_CHUNK_SIZE):
++\t			self.where = self.where_class()
++\t			self.add_q(Q(**{field.attname + "__in": pk_list[offset:offset + GET_ITERATOR_CHUNK_SIZE]}))
++\t			self.do_query(self.get_meta().db_table, self.where, using=using)
+ 
+     compiler = 'SQLUpdateCompiler'
+ 

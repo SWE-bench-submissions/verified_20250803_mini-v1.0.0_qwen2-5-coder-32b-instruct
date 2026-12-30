@@ -1,0 +1,63 @@
+diff --git a/django/core/management/commands/loaddata.py b/django/core/management/commands/loaddata.py
+index ac97f13161..d178493599 100644
+--- a/django/core/management/commands/loaddata.py
++++ b/django/core/management/commands/loaddata.py
+@@ -362,7 +362,7 @@ class Command(BaseCommand):
+         """
+         dirs = []
+         fixture_dirs = settings.FIXTURE_DIRS
+-        if len(fixture_dirs) != len(set(fixture_dirs)):
++        if len(fixture_dirs) != len(set(str(d) for d in fixture_dirs)):
+             raise ImproperlyConfigured("settings.FIXTURE_DIRS contains duplicates.")
+         for app_config in apps.get_app_configs():
+             app_label = app_config.label
+diff --git a/test_loaddata.py b/test_loaddata.py
+new file mode 100644
+index 0000000000..a4fb5dfff4
+--- /dev/null
++++ b/test_loaddata.py
+@@ -0,0 +1,44 @@
++import os
++from pathlib import Path
++from django.core.management import call_command
++from django.core.management.base import CommandError
++from django.test import TestCase
++
++class LoadDataTestCase(TestCase):
++    def setUp(self):
++        self.fixture_dir = Path("test_fixtures")
++        self.fixture_dir.mkdir(exist_ok=True)
++        self.fixture_path = self.fixture_dir / "test_fixture.json"
++        self.fixture_path.write_text('[]')
++
++    def tearDown(self):
++        self.fixture_path.unlink()
++        self.fixture_dir.rmdir()
++
++    def test_loaddata_with_path_instance(self):
++        # Add the fixture directory as a Path instance to FIXTURE_DIRS
++        original_fixture_dirs = list(settings.FIXTURE_DIRS)
++        settings.FIXTURE_DIRS = original_fixture_dirs + [self.fixture_dir]
++
++        try:
++            # Attempt to load the fixture
++            call_command("loaddata", "test_fixture.json", verbosity=0)
++        except CommandError as e:
++            self.fail(f"loaddata raised CommandError: {e}")
++        finally:
++            # Restore the original FIXTURE_DIRS
++            settings.FIXTURE_DIRS = original_fixture_dirs
++
++    def test_loaddata_with_duplicate_path_instance(self):
++        # Add the fixture directory as a Path instance twice to FIXTURE_DIRS
++        original_fixture_dirs = list(settings.FIXTURE_DIRS)
++        settings.FIXTURE_DIRS = original_fixture_dirs + [self.fixture_dir, self.fixture_dir]
++
++        try:
++            # Attempt to load the fixture
++            with self.assertRaises(CommandError) as context:
++                call_command("loaddata", "test_fixture.json", verbosity=0)
++            self.assertIn("contains duplicates", str(context.exception))
++        finally:
++            # Restore the original FIXTURE_DIRS
++            settings.FIXTURE_DIRS = original_fixture_dirs

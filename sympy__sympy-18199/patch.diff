@@ -1,0 +1,29 @@
+diff --git a/sympy/ntheory/residue_ntheory.py b/sympy/ntheory/residue_ntheory.py
+index 9a3052d4c3..a065bcfa0a 100644
+--- a/sympy/ntheory/residue_ntheory.py
++++ b/sympy/ntheory/residue_ntheory.py
+@@ -744,6 +744,8 @@ def _nthroot_mod1(s, q, p, all_roots):
+ 
+ 
+ def nthroot_mod(a, n, p, all_roots=False):
++    if a % p == 0:
++       return [0] if not all_roots else [0] * p
+     """
+     Find the solutions to ``x**n = a mod p``
+ 
+diff --git a/test_nthroot_mod.py b/test_nthroot_mod.py
+new file mode 100644
+index 0000000000..7b48210c33
+--- /dev/null
++++ b/test_nthroot_mod.py
+@@ -0,0 +1,10 @@
++from sympy.ntheory.residue_ntheory import nthroot_mod
++
++# Test case where a % p == 0
++a = 17 * 17
++n = 5
++p = 17
++
++# Expected output: [0] or [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] if all_roots=True
++print(nthroot_mod(a, n, p))  # Should print [0]
++print(nthroot_mod(a, n, p, all_roots=True))  # Should print [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]

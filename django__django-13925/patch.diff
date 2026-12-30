@@ -1,0 +1,28 @@
+diff --git a/django/settings.py b/django/settings.py
+new file mode 100644
+index 0000000000..29e0b4d75f
+--- /dev/null
++++ b/django/settings.py
+@@ -0,0 +1 @@
++DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+diff --git a/manage.py b/manage.py
+new file mode 100755
+index 0000000000..0438642ffb
+--- /dev/null
++++ b/manage.py
+@@ -0,0 +1,15 @@
++#!/usr/bin/env python
++import os
++import sys
++
++if __name__ == "__main__":
++    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "django.settings")
++    try:
++        from django.core.management import execute_from_command_line
++    except ImportError as exc:
++        raise ImportError(
++            "Couldn't import Django. Are you sure it's installed and "
++            "available on your PYTHONPATH environment variable? Did you "
++            "forget to activate a virtual environment?"
++        ) from exc
++    execute_from_command_line(sys.argv)

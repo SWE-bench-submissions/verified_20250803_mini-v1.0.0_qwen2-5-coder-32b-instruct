@@ -1,0 +1,40 @@
+diff --git a/sklearn/ensemble/_iforest.py b/sklearn/ensemble/_iforest.py
+index 4d6c1c3f0..eca2c807a 100644
+--- a/sklearn/ensemble/_iforest.py
++++ b/sklearn/ensemble/_iforest.py
+@@ -433,7 +433,7 @@ class IsolationForest(OutlierMixin, BaseBagging):
+         check_is_fitted(self)
+ 
+         # Check data
+-        X = self._validate_data(X, accept_sparse="csr", dtype=np.float32, reset=False)
++        X = self._validate_data(X, accept_sparse="csr", dtype=np.float32, reset=True)
+ 
+         # Take the opposite of the scores as bigger is better (here less
+         # abnormal)
+diff --git a/test_iforest.py b/test_iforest.py
+new file mode 100644
+index 000000000..d7a306ff1
+--- /dev/null
++++ b/test_iforest.py
+@@ -0,0 +1,5 @@
++from sklearn.ensemble import IsolationForest
++import pandas as pd
++
++X = pd.DataFrame({"a": [-1.1, 0.3, 0.5, 100]})
++clf = IsolationForest(random_state=0, contamination=0.05).fit(X)
+diff --git a/test_iforest_edge_cases.py b/test_iforest_edge_cases.py
+new file mode 100644
+index 000000000..92e8909b3
+--- /dev/null
++++ b/test_iforest_edge_cases.py
+@@ -0,0 +1,10 @@
++from sklearn.ensemble import IsolationForest
++import pandas as pd
++
++# Test with a different DataFrame
++X1 = pd.DataFrame({"b": [1.2, 2.3, 3.4, 4.5]})
++clf1 = IsolationForest(random_state=0, contamination=0.1).fit(X1)
++
++# Test with a different DataFrame and a different contamination value
++X2 = pd.DataFrame({"c": [5.6, 6.7, 7.8, 8.9]})
++clf2 = IsolationForest(random_state=0, contamination=0.2).fit(X2)

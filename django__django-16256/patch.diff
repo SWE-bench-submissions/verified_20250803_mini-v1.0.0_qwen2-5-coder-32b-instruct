@@ -1,0 +1,27 @@
+diff --git a/django/db/models/fields/related_descriptors.py b/django/db/models/fields/related_descriptors.py
+index c5d87f647a..99879e18ea 100644
+--- a/django/db/models/fields/related_descriptors.py
++++ b/django/db/models/fields/related_descriptors.py
+@@ -628,6 +628,9 @@ class ReverseManyToOneDescriptor:
+ 
+ 
+ def create_reverse_many_to_one_manager(superclass, rel):
++    async def acreate(self, **kwargs):
++        return await sync_to_async(self.create)(**kwargs)
++    acreate.alters_data = True
+     """
+     Create a manager for the reverse side of a many-to-one relation.
+ 
+@@ -939,6 +942,9 @@ class ManyToManyDescriptor(ReverseManyToOneDescriptor):
+ 
+ 
+ def create_forward_many_to_many_manager(superclass, rel, reverse):
++    async def acreate(self, **kwargs):
++        return await sync_to_async(self.create)(**kwargs)
++    acreate.alters_data = True
+     """
+     Create a manager for the either side of a many-to-many relation.
+ 
+diff --git a/temp.py b/temp.py
+new file mode 100644
+index 0000000000..e69de29bb2

@@ -1,0 +1,45 @@
+diff --git a/django/utils/formats.py b/django/utils/formats.py
+index 3f38322d84..f5ef719592 100644
+--- a/django/utils/formats.py
++++ b/django/utils/formats.py
+@@ -125,7 +125,7 @@ def get_format(format_type, lang=None, use_l10n=None):
+     val = None
+     if use_l10n:
+         for module in get_format_modules(lang):
+-            val = getattr(module, format_type, None)
++            val = getattr(module, str(format_type), None)
+             if val is not None:
+                 break
+     if val is None:
+diff --git a/test_lazy_date.py b/test_lazy_date.py
+new file mode 100644
+index 0000000000..304c88f770
+--- /dev/null
++++ b/test_lazy_date.py
+@@ -0,0 +1,26 @@
++import django
++from django.conf import settings
++from django.template import Template, Context
++from django.utils.translation import gettext_lazy as _
++import datetime
++
++settings.configure(
++    TEMPLATES=[
++        {
++            'BACKEND': 'django.template.backends.django.DjangoTemplates',
++            'DIRS': [],
++            'APP_DIRS': False,
++            'OPTIONS': {
++                'context_processors': [],
++            },
++        },
++    ],
++    USE_I18N=True,
++    LANGUAGE_CODE='en-us',
++)
++
++django.setup()
++
++template = Template("{{ some_date|date:_('Y-m-d') }}")
++context = Context({'some_date': datetime.date(2023, 10, 5)})
++print(template.render(context))

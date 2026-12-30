@@ -1,0 +1,33 @@
+diff --git a/astropy/utils/misc.py b/astropy/utils/misc.py
+index de3fb01d18..36ed5ec7fb 100644
+--- a/astropy/utils/misc.py
++++ b/astropy/utils/misc.py
+@@ -528,7 +528,7 @@ class InheritDocstrings(type):
+                 not key.startswith('_'))
+ 
+         for key, val in dct.items():
+-            if (inspect.isfunction(val) and
++            if (inspect.isfunction(val) or isinstance(val, property) and
+                 is_public_member(key) and
+                 val.__doc__ is None):
+                 for base in cls.__mro__[1:]:
+diff --git a/test_inherit_docstrings.py b/test_inherit_docstrings.py
+new file mode 100644
+index 0000000000..ba9a2bc491
+--- /dev/null
++++ b/test_inherit_docstrings.py
+@@ -0,0 +1,14 @@
++from astropy.utils.misc import InheritDocstrings
++
++class Base(metaclass=InheritDocstrings):
++    @property
++    def prop(self):
++        """Property docstring in Base."""
++        return 42
++
++class Derived(Base):
++    @property
++    def prop(self):
++        pass
++
++print(Derived.prop.__doc__)

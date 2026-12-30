@@ -1,0 +1,49 @@
+diff --git a/django/db/models/aggregates.py b/django/db/models/aggregates.py
+index ac0b62d0bf..f746654ace 100644
+--- a/django/db/models/aggregates.py
++++ b/django/db/models/aggregates.py
+@@ -14,7 +14,7 @@ __all__ = [
+ 
+ 
+ class Aggregate(Func):
+-    template = '%(function)s(%(distinct)s%(expressions)s)'
++    template = '%(function)s(%(distinct)s %(expressions)s)'
+     contains_aggregate = True
+     name = None
+     filter_template = '%s FILTER (WHERE %%(filter)s)'
+diff --git a/test_script.py b/test_script.py
+new file mode 100644
+index 0000000000..fd83916551
+--- /dev/null
++++ b/test_script.py
+@@ -0,0 +1,30 @@
++import django
++from django.conf import settings
++from django.db import models
++
++# Configure Django settings
++settings.configure(
++    DEBUG=True,
++    DATABASES={
++        'default': {
++            'ENGINE': 'django.db.backends.sqlite3',
++            'NAME': ':memory:',
++        }
++    },
++    INSTALLED_APPS=['__main__'],
++)
++
++django.setup()
++
++class TestModel(models.Model):
++    value = models.IntegerField()
++
++# Create a test query with COUNT, DISTINCT, and CASE
++from django.db.models import Count, Case, When, IntegerField
++
++query = TestModel.objects.annotate(
++    count=Count(Case(When(value__gt=0, then=1), output_field=IntegerField()), distinct=True)
++)
++
++# Print the query to verify the SQL
++print(query.query)

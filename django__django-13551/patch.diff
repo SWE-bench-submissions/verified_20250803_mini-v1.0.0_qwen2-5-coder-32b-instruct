@@ -1,0 +1,12 @@
+diff --git a/django/contrib/auth/tokens.py b/django/contrib/auth/tokens.py
+index 93e2d71af2..5a88d58f90 100644
+--- a/django/contrib/auth/tokens.py
++++ b/django/contrib/auth/tokens.py
+@@ -77,6 +77,7 @@ class PasswordResetTokenGenerator:
+         return "%s-%s" % (ts_b36, hash_string)
+ 
+     def _make_hash_value(self, user, timestamp):
++        return f"{user.pk}{user.password}{timestamp}{user.email}"
+         """
+         Hash the user's primary key and some user state that's sure to change
+         after a password reset to produce a token that invalidated when it's

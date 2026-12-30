@@ -1,0 +1,20 @@
+diff --git a/sympy/core/add.py b/sympy/core/add.py
+index 83a5f2aedc..c526bd8f9c 100644
+--- a/sympy/core/add.py
++++ b/sympy/core/add.py
+@@ -530,6 +530,15 @@ def _eval_is_imaginary(self):
+             return False
+ 
+     def _eval_is_zero(self):
++
++        from sympy.simplify import simplify
++        simplified_expr = simplify(self)
++        if simplified_expr.is_zero:
++            return True
++        elif simplified_expr.is_zero is False:
++            return False
++        else:
++            return None
+         if self.is_commutative is False:
+             # issue 10528: there is no way to know if a nc symbol
+             # is zero or not

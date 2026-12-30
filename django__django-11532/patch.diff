@@ -1,0 +1,34 @@
+diff --git a/django/core/mail/message.py b/django/core/mail/message.py
+index e393b4cf5c..0a5a990451 100644
+--- a/django/core/mail/message.py
++++ b/django/core/mail/message.py
+@@ -257,7 +257,7 @@ class EmailMessage:
+             msg['Date'] = formatdate(localtime=settings.EMAIL_USE_LOCALTIME)
+         if 'message-id' not in header_names:
+             # Use cached DNS_NAME for performance
+-            msg['Message-ID'] = make_msgid(domain=DNS_NAME)
++            msg['Message-ID'] = make_msgid(domain=DNS_NAME.encode("idna").decode("ascii"))
+         for name, value in self.extra_headers.items():
+             if name.lower() != 'from':  # From is already handled
+                 msg[name] = value
+diff --git a/test_email.py b/test_email.py
+new file mode 100644
+index 0000000000..f9352b9ccf
+--- /dev/null
++++ b/test_email.py
+@@ -0,0 +1,15 @@
++import django
++from unittest.mock import patch
++from django.core.mail import EmailMessage
++
++# Manually configure Django settings
++django.conf.settings.configure(
++    EMAIL_USE_LOCALTIME=True,
++    DEFAULT_CHARSET='iso-8859-1'
++)
++
++with patch("django.core.mail.message.DNS_NAME", "正宗"):
++    email = EmailMessage('subject', '', 'from@example.com', ['to@example.com'])
++    email.encoding = 'iso-8859-1'
++    message = email.message()
++    print(message['Message-ID'])

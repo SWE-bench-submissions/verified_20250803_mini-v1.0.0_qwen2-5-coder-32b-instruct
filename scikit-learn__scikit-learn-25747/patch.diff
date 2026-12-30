@@ -1,0 +1,30 @@
+diff --git a/test_feature_union.py b/test_feature_union.py
+new file mode 100644
+index 000000000..2d3c0abc9
+--- /dev/null
++++ b/test_feature_union.py
+@@ -0,0 +1,24 @@
++from typing import Optional
++import pandas as pd
++from sklearn.base import BaseEstimator, TransformerMixin
++from sklearn import set_config
++from sklearn.pipeline import make_union
++
++index = pd.date_range(start="2020-01-01", end="2020-01-05", inclusive="left", freq="H")
++data = pd.DataFrame(index=index, data=[10] * len(index), columns=["value"])
++data["date"] = index.date
++
++class MyTransformer(BaseEstimator, TransformerMixin):
++    def fit(self, X: pd.DataFrame, y: Optional[pd.Series] = None, **kwargs):
++        return self
++
++    def transform(self, X: pd.DataFrame, y: Optional[pd.Series] = None) -> pd.DataFrame:
++        return X.merge(X.groupby("date")["value"].sum().reset_index(name="value_sum"), on="date")["value_sum"]
++
++# This works.
++set_config(transform_output="default")
++print(make_union(MyTransformer()).fit_transform(data))
++
++# This should now work.
++set_config(transform_output="pandas")
++print(make_union(MyTransformer()).fit_transform(data))

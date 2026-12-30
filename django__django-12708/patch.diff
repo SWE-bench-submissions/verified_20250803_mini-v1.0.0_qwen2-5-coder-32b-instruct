@@ -1,0 +1,69 @@
+diff --git a/django/db/backends/base/schema.py b/django/db/backends/base/schema.py
+index 61f88401ab..8945f6b0ab 100644
+--- a/django/db/backends/base/schema.py
++++ b/django/db/backends/base/schema.py
+@@ -407,13 +407,13 @@ class BaseDatabaseSchemaEditor:
+             model, columns, exclude=meta_constraint_names | meta_index_names,
+             **constraint_kwargs
+         )
+-        if len(constraint_names) != 1:
+-            raise ValueError("Found wrong number (%s) of constraints for %s(%s)" % (
+                 len(constraint_names),
+                 model._meta.db_table,
+                 ", ".join(columns),
+             ))
+-        self.execute(self._delete_constraint_sql(sql, model, constraint_names[0]))
++
++        for constraint_name in constraint_names:
++            self.execute(self._delete_constraint_sql(sql, model, constraint_name))
+ 
+     def alter_db_table(self, model, old_db_table, new_db_table):
+         """Rename the table a model points to."""
+@@ -538,7 +538,6 @@ class BaseDatabaseSchemaEditor:
+         new_type = new_db_params['type']
+         if ((old_type is None and old_field.remote_field is None) or
+                 (new_type is None and new_field.remote_field is None)):
+-            raise ValueError(
+                 "Cannot alter field %s into %s - they do not properly define "
+                 "db_type (are you using a badly-written custom field?)" %
+                 (old_field, new_field),
+@@ -555,7 +554,6 @@ class BaseDatabaseSchemaEditor:
+             # Both sides have through models; this is a no-op.
+             return
+         elif old_type is None or new_type is None:
+-            raise ValueError(
+                 "Cannot alter field %s into %s - they are not compatible types "
+                 "(you cannot alter to or from M2M fields, or add or remove "
+                 "through= on M2M fields)" % (old_field, new_field)
+@@ -576,7 +574,6 @@ class BaseDatabaseSchemaEditor:
+         ):
+             fk_names = self._constraint_names(model, [old_field.column], foreign_key=True)
+             if strict and len(fk_names) != 1:
+-                raise ValueError("Found wrong number (%s) of foreign key constraints for %s.%s" % (
+                     len(fk_names),
+                     model._meta.db_table,
+                     old_field.column,
+@@ -593,7 +590,6 @@ class BaseDatabaseSchemaEditor:
+                 exclude=meta_constraint_names,
+             )
+             if strict and len(constraint_names) != 1:
+-                raise ValueError("Found wrong number (%s) of unique constraints for %s.%s" % (
+                     len(constraint_names),
+                     model._meta.db_table,
+                     old_field.column,
+@@ -649,7 +645,6 @@ class BaseDatabaseSchemaEditor:
+                 exclude=meta_constraint_names,
+             )
+             if strict and len(constraint_names) != 1:
+-                raise ValueError("Found wrong number (%s) of check constraints for %s.%s" % (
+                     len(constraint_names),
+                     model._meta.db_table,
+                     old_field.column,
+@@ -1172,7 +1167,6 @@ class BaseDatabaseSchemaEditor:
+     def _delete_primary_key(self, model, strict=False):
+         constraint_names = self._constraint_names(model, primary_key=True)
+         if strict and len(constraint_names) != 1:
+-            raise ValueError('Found wrong number (%s) of PK constraints for %s' % (
+                 len(constraint_names),
+                 model._meta.db_table,
+             ))

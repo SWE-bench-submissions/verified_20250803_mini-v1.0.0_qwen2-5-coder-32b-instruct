@@ -1,0 +1,43 @@
+diff --git a/django/middleware/http.py b/django/middleware/http.py
+index 4fcde85698..b053280454 100644
+--- a/django/middleware/http.py
++++ b/django/middleware/http.py
+@@ -11,7 +11,9 @@ class ConditionalGetMiddleware(MiddlewareMixin):
+     Last-Modified header and the request has If-None-Match or If-Modified-Since,
+     replace the response with HttpNotModified. Add an ETag header if needed.
+     """
+-    def process_response(self, request, response):
++    async def process_response(self, request, response):
++        if asyncio.iscoroutine(response):
++            response = await response
+         # It's too late to prevent an unsafe request with a 412 response, and
+         # for a HEAD request, the response body is always empty so computing
+         # an accurate ETag isn't possible.
+diff --git a/test_middleware.py b/test_middleware.py
+new file mode 100644
+index 0000000000..8ef63153e3
+--- /dev/null
++++ b/test_middleware.py
+@@ -0,0 +1,22 @@
++from django.http import HttpResponse
++from django.utils.deprecation import MiddlewareMixin
++import asyncio
++import io
++from django.core.handlers.asgi import ASGIRequest
++
++class DummyMiddleware(MiddlewareMixin):
++    async def process_response(self, request, response):
++        print(request.__class__, response.__class__)
++        return response
++
++async def simulate_response():
++    return HttpResponse("Test")
++
++async def test_request():
++    request = ASGIRequest(scope={"path": "/", "method": "GET"}, body_file=io.BytesIO())
++    response = await simulate_response()  # Simulate a coroutine response
++    middleware = DummyMiddleware()
++    response = await middleware.process_response(request, response)
++    return response
++
++asyncio.get_event_loop().run_until_complete(test_request())

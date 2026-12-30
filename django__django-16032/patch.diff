@@ -1,0 +1,13 @@
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index be0deb90b0..d934cb17f1 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -1591,6 +1591,8 @@ class QuerySet:
+         return self._annotate(args, kwargs, select=False)
+ 
+     def _annotate(self, args, kwargs, select=True):
++    if not select:
++        kwargs = {self.model._meta.pk.name: kwargs.get(self.model._meta.pk.name, self.model._meta.pk)}
+         self._validate_values_are_expressions(
+             args + tuple(kwargs.values()), method_name="annotate"
+         )

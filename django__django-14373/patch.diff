@@ -1,0 +1,44 @@
+diff --git a/django/utils/dateformat.py b/django/utils/dateformat.py
+index 38e89c47bb..ebb3519e88 100644
+--- a/django/utils/dateformat.py
++++ b/django/utils/dateformat.py
+@@ -314,7 +314,7 @@ class DateFormat(TimeFormat):
+ 
+     def Y(self):
+         "Year, 4 digits; e.g. '1999'"
+-        return self.data.year
++        return "%04d" % self.data.year
+ 
+     def z(self):
+         """Day of the year, i.e. 1 to 366."""
+diff --git a/minimal_settings.py b/minimal_settings.py
+new file mode 100644
+index 0000000000..cc7648cc02
+--- /dev/null
++++ b/minimal_settings.py
+@@ -0,0 +1 @@
++LOGGING_CONFIG = None
+diff --git a/test_dateformat.py b/test_dateformat.py
+new file mode 100644
+index 0000000000..1d3e467425
+--- /dev/null
++++ b/test_dateformat.py
+@@ -0,0 +1,18 @@
++import django
++from django.utils.dateformat import DateFormat
++from datetime import date
++
++# Set up Django environment
++django.setup()
++
++# Test with a year less than 1000
++test_date = date(999, 10, 7)
++df = DateFormat(test_date)
++formatted_date = df.format('jS F Y ')
++print(formatted_date)  # Expected output: '7th October 0999 00:00'
++
++# Test with a year greater than or equal to 1000
++test_date = date(2003, 10, 7)
++df = DateFormat(test_date)
++formatted_date = df.format('jS F Y ')
++print(formatted_date)  # Expected output: '7th October 2003 00:00'

@@ -1,0 +1,84 @@
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index fb6639793a..4af83f88dc 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -35,6 +35,8 @@ REPR_OUTPUT_SIZE = 20
+ class BaseIterable:
+     def __init__(self, queryset, chunked_fetch=False, chunk_size=GET_ITERATOR_CHUNK_SIZE):
+         self.queryset = queryset
++    if queryset is not None:
++        queryset._deferred_fields = set()
+         self.chunked_fetch = chunked_fetch
+         self.chunk_size = chunk_size
+ 
+@@ -1626,6 +1628,8 @@ class Prefetch:
+             self.prefetch_to = LOOKUP_SEP.join(lookup.split(LOOKUP_SEP)[:-1] + [to_attr])
+ 
+         self.queryset = queryset
++    if queryset is not None:
++        queryset._deferred_fields = set()
+         self.to_attr = to_attr
+ 
+     def __getstate__(self):
+diff --git a/test_script.py b/test_script.py
+new file mode 100644
+index 0000000000..b19f3df6f4
+--- /dev/null
++++ b/test_script.py
+@@ -0,0 +1,56 @@
++from django.test import TestCase
++from django.db import models
++
++class User(models.Model):
++    email = models.EmailField()
++    kind = models.CharField(max_length=10, choices=[("ADMIN", "Admin"), ("REGULAR", "Regular")])
++
++class Profile(models.Model):
++    full_name = models.CharField(max_length=255)
++    user = models.OneToOneField(User, on_delete=models.CASCADE)
++
++class ProfileTestCase(TestCase):
++    def test_only_related_queryset(self):
++        user = User.objects.create(email="test@example.com", kind="ADMIN")
++        Profile.objects.create(user=user, full_name="Test Tester")
++        queryset = User.objects.only("email").prefetch_related(
++            models.Prefetch(
++                "profile",
++                queryset=Profile.objects.prefetch_related(
++                    models.Prefetch("user", queryset=User.objects.only("kind"))
++                ),
++            )
++        )
++        with self.assertNumQueries(3):
++            user = queryset.first()
++        with self.assertNumQueries(0):
++            self.assertEqual(user.profile.user.kind, "ADMIN")
++
++if __name__ == '__main__':
++    import django
++    from django.conf import settings
++    settings.configure(
++        DEBUG=True,
++        DATABASES={
++            'default': {
++                'ENGINE': 'django.db.backends.sqlite3',
++                'NAME': ':memory:',
++            }
++        },
++        INSTALLED_APPS=[
++            'django.contrib.auth',
++            'django.contrib.contenttypes',
++            'django.contrib.sessions',
++            'django.contrib.messages',
++            'django.contrib.staticfiles',
++            __name__,
++        ],
++        ROOT_URLCONF=__name__,
++    )
++    django.setup()
++    from django.test.utils import setup_test_environment
++    setup_test_environment()
++    from django.test.runner import DiscoverRunner
++    runner = DiscoverRunner()
++    failures = runner.run_tests([__name__])
++    sys.exit(bool(failures))

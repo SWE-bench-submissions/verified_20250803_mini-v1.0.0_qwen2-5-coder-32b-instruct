@@ -1,0 +1,37 @@
+diff --git a/sympy/matrices/common.py b/sympy/matrices/common.py
+index 7ef51bc847..e6deec1113 100644
+--- a/sympy/matrices/common.py
++++ b/sympy/matrices/common.py
+@@ -377,7 +377,9 @@ def hstack(cls, *args):
+         if len(args) == 0:
+             return cls._new()
+ 
++        args = [arg for arg in args if arg.rows != 0 or arg.cols != 0]
+         kls = type(args[0])
++        args = [arg for arg in args if arg.rows != 0 or arg.cols != 0]
+         return reduce(kls.row_join, args)
+ 
+     def reshape(self, rows, cols):
+diff --git a/test_hstack.py b/test_hstack.py
+new file mode 100644
+index 0000000000..e88519a6cf
+--- /dev/null
++++ b/test_hstack.py
+@@ -0,0 +1,17 @@
++import sympy as sy
++
++M1 = sy.Matrix.zeros(0, 0)
++M2 = sy.Matrix.zeros(0, 1)
++M3 = sy.Matrix.zeros(0, 2)
++M4 = sy.Matrix.zeros(0, 3)
++
++result = sy.Matrix.hstack(M1, M2, M3, M4)
++print("Resulting shape:", result.shape)
++
++M5 = sy.Matrix.zeros(1, 0)
++M6 = sy.Matrix.zeros(1, 1)
++M7 = sy.Matrix.zeros(1, 2)
++M8 = sy.Matrix.zeros(1, 3)
++
++result2 = sy.Matrix.hstack(M5, M6, M7, M8)
++print("Resulting shape:", result2.shape)

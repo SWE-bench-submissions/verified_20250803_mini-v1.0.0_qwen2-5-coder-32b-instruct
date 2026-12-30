@@ -1,0 +1,22 @@
+diff --git a/django/contrib/admin/options.py b/django/contrib/admin/options.py
+index 5e7b23f9a0..cb7a524e8d 100644
+--- a/django/contrib/admin/options.py
++++ b/django/contrib/admin/options.py
+@@ -536,6 +536,8 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
+ 
+ 
+ class ModelAdmin(BaseModelAdmin):
++    def get_inlines(self, request, obj=None):
++        return self.inlines
+     """Encapsulate all admin options and functionality for a given model."""
+ 
+     list_display = ('__str__',)
+diff --git a/options.py b/options.py
+new file mode 100644
+index 0000000000..65f64cfaf0
+--- /dev/null
++++ b/options.py
+@@ -0,0 +1,3 @@
++
++    def get_inlines(self, request, obj=None):
++        return self.inlines

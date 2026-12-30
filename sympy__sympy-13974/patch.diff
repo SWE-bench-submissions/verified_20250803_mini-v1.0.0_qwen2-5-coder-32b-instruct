@@ -1,0 +1,44 @@
+diff --git a/patch.diff b/patch.diff
+new file mode 100644
+index 0000000000..228acd6ed5
+--- /dev/null
++++ b/patch.diff
+@@ -0,0 +1,13 @@
++--- sympy/physics/quantum/tensorproduct.py
+++++ sympy/physics/quantum/tensorproduct.py
++@@ -205,6 +205,12 @@
++         return Add(*[tensor_product_simp(arg) for arg in e.args])
++     elif isinstance(e, Pow):
+++        if isinstance(e.base, TensorProduct):
+++            return TensorProduct(*[arg**e.exp for arg in e.base.args])
+++        else:
+++            return e**e.exp
+++    elif isinstance(e, Mul):
++         return tensor_product_simp_Mul(e)
++     elif isinstance(e, Commutator):
++         return Commutator(*[tensor_product_simp(arg) for arg in e.args])
+diff --git a/test_tensorproduct.py b/test_tensorproduct.py
+new file mode 100644
+index 0000000000..186b5e34a7
+--- /dev/null
++++ b/test_tensorproduct.py
+@@ -0,0 +1,19 @@
++from sympy import Symbol
++from sympy.physics.quantum import TensorProduct as tp
++from sympy.physics.quantum import tensor_product_simp as tps
++from sympy.physics.paulialgebra import Pauli
++
++a = Symbol('a', commutative=False)
++
++t1 = tp(1, 1) * tp(1, 1)
++t2 = tp(1, Pauli(3)) * tp(1, Pauli(3))
++
++print("t1:", t1)
++print("tps(t1):", tps(t1))
++print("t1.expand(tensorproduct=True):", t1.expand(tensorproduct=True))
++print("tps(tp(1, 1) * tp(1, a)).subs(a, 1):", tps(tp(1, 1) * tp(1, a)).subs(a, 1))
++
++print("t2:", t2)
++print("tps(t2):", tps(t2))
++print("t2.expand(tensorproduct=True):", t2.expand(tensorproduct=True))
++print("tps(tp(1, Pauli(3)) * tp(1, a)).subs(a, Pauli(3)):", tps(tp(1, Pauli(3)) * tp(1, a)).subs(a, Pauli(3)))

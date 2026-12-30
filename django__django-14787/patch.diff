@@ -1,0 +1,22 @@
+diff --git a/django/utils/decorators.py b/django/utils/decorators.py
+index 5c9a5d01c7..5f0181e5f0 100644
+--- a/django/utils/decorators.py
++++ b/django/utils/decorators.py
+@@ -72,6 +72,17 @@ def method_decorator(decorator, name=''):
+                 "Cannot decorate '%s' as it isn't a callable attribute of "
+                 "%s (%s)." % (name, obj, method)
+             )
++
++        def inner(*args, **kwargs):
++            functools.update_wrapper(inner, method)
++            try:
++                result = method(*args, **kwargs)
++            except Exception as e:
++                result = str(e)
++            finally:
++                logger.debug(f"{method.__name__} called with args: {args} and kwargs: {kwargs} resulting: {result}")
++            return result
++
+         _wrapper = _multi_decorate(decorator, method)
+         setattr(obj, name, _wrapper)
+         return obj

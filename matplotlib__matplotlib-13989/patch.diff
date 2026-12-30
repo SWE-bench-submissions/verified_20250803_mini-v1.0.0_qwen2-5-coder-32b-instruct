@@ -1,0 +1,24 @@
+diff --git a/lib/matplotlib/axes/_axes.py b/lib/matplotlib/axes/_axes.py
+index 4b73d52293..3ef490656f 100644
+--- a/lib/matplotlib/axes/_axes.py
++++ b/lib/matplotlib/axes/_axes.py
+@@ -6686,7 +6686,7 @@ optional.
+ 
+         density = bool(density) or bool(normed)
+         if density and not stacked:
+-            hist_kwargs = dict(density=density)
++            hist_kwargs = dict(range=bin_range, density=density)
+ 
+         # List to store all the top coordinates of the histograms
+         tops = []
+diff --git a/test_hist.py b/test_hist.py
+new file mode 100644
+index 0000000000..5f587759c9
+--- /dev/null
++++ b/test_hist.py
+@@ -0,0 +1,5 @@
++import numpy as np
++import matplotlib.pyplot as plt
++
++_, bins, _ = plt.hist(np.random.rand(10), "auto", range=(0, 1), density=True)
++print(bins)

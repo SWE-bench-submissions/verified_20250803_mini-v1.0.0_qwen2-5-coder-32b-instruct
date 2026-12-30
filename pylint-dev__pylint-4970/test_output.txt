@@ -1,0 +1,2237 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   pylint/checkers/similar.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	test_file_positive.py
+	test_script.py
+	test_script_positive.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit 40cc2ffd7887959157aaf469e09585ec2be7f528
+Merge: 005b7d22c 092c0dc22
+Author: Andreas Finkler <3929834+DudeNr33@users.noreply.github.com>
+Date:   Mon Sep 6 06:23:21 2021 +0200
+
+    Merge pull request #4971 from cdce8p/feat_consider-using-in
+    
+    Extend consider-using-in for attribute access
+
++ git -c core.fileMode=false diff 40cc2ffd7887959157aaf469e09585ec2be7f528
+diff --git a/pylint/checkers/similar.py b/pylint/checkers/similar.py
+index c65b1c893..796f977e0 100644
+--- a/pylint/checkers/similar.py
++++ b/pylint/checkers/similar.py
+@@ -117,621 +117,69 @@ class CplSuccessiveLinesLimits:
+         self.effective_cmn_lines_nb = effective_cmn_lines_nb
+ 
+ 
+-# Links the indices ot the starting line in both lineset's stripped lines to
+-# the start and end lines in both files
+-CplIndexToCplLines_T = Dict["LineSetStartCouple", CplSuccessiveLinesLimits]
++# Links the index in the lineset's stripped lines to the real lines in the file
++class SuccessiveLinesLimits(NamedTuple):
++    start_line: LineNumber
++    end_line: LineNumber
+ 
+ 
+-class LinesChunk:
+-    """
+-    The LinesChunk object computes and stores the hash of some consecutive stripped lines of a lineset.
+-    """
+-
+-    __slots__ = ("_fileid", "_index", "_hash")
+-
+-    def __init__(self, fileid: str, num_line: int, *lines: Iterable[str]) -> None:
+-        self._fileid: str = fileid
+-        """The name of the file from which the LinesChunk object is generated """
+-
+-        self._index: Index = Index(num_line)
+-        """The index in the stripped lines that is the starting of consecutive lines"""
+-
+-        self._hash: int = sum(hash(lin) for lin in lines)
+-        """The hash of some consecutive lines"""
+-
+-    def __eq__(self, o: Any) -> bool:
+-        if not isinstance(o, LinesChunk):
+-            return NotImplemented
+-        return self._hash == o._hash
+-
+-    def __hash__(self) -> int:
+-        return self._hash
+-
+-    def __repr__(self) -> str:
+-        return (
+-            f"<LinesChunk object for file {self._fileid} ({self._index}, {self._hash})>"
+-        )
+-
+-    def __str__(self) -> str:
+-        return (
+-            f"LinesChunk object for file {self._fileid}, starting at line {self._index} 
+"
+-            f"Hash is {self._hash}"
+-        )
+-
+-
+-class SuccessiveLinesLimits:
+-    """
+-    A class to handle the numbering of begin and end of successive lines.
+-
+-    :note: Only the end line number can be updated.
+-    """
+-
+-    __slots__ = ("_start", "_end")
+-
+-    def __init__(self, start: LineNumber, end: LineNumber) -> None:
+-        self._start: LineNumber = start
+-        self._end: LineNumber = end
+-
+-    @property
+-    def start(self) -> LineNumber:
+-        return self._start
+-
+-    @property
+-    def end(self) -> LineNumber:
+-        return self._end
+-
+-    @end.setter
+-    def end(self, value: LineNumber) -> None:
+-        self._end = value
+-
+-    def __repr__(self) -> str:
+-        return f"<SuccessiveLinesLimits <{self._start};{self._end}>>"
+-
+-
+-class LineSetStartCouple(NamedTuple):
+-    """
+-    Indices in both linesets that mark the beginning of successive lines
+-    """
+-
+-    fst_lineset_index: Index
+-    snd_lineset_index: Index
+-
+-    def __repr__(self) -> str:
+-        return (
+-            f"<LineSetStartCouple <{self.fst_lineset_index};{self.snd_lineset_index}>>"
+-        )
+-
+-    def __eq__(self, other) -> bool:
+-        if not isinstance(other, LineSetStartCouple):
+-            return NotImplemented
+-        return (
+-            self.fst_lineset_index == other.fst_lineset_index
+-            and self.snd_lineset_index == other.snd_lineset_index
+-        )
+-
+-    def __hash__(self) -> int:
+-        return hash(self.fst_lineset_index) + hash(self.snd_lineset_index)
+-
+-    def increment(self, value: Index) -> "LineSetStartCouple":
+-        return LineSetStartCouple(
+-            Index(self.fst_lineset_index + value),
+-            Index(self.snd_lineset_index + value),
+-        )
+-
+-
+-LinesChunkLimits_T = Tuple["LineSet", LineNumber, LineNumber]
+-
+-
+-def hash_lineset(
+-    lineset: "LineSet", min_common_lines: int = DEFAULT_MIN_SIMILARITY_LINE
+-) -> Tuple[HashToIndex_T, IndexToLines_T]:
+-    """
+-    Return two dicts. The first associates the hash of successive stripped lines of a lineset
+-    to the indices of the starting lines.
+-    The second dict, associates the index of the starting line in the lineset's stripped lines to the
+-    couple [start, end] lines number in the corresponding file.
+-
+-    :param lineset: lineset object (i.e the lines in a file)
+-    :param min_common_lines: number of successive lines that are used to compute the hash
+-    :return: a dict linking hashes to corresponding start index and a dict that links this
+-             index to the start and end lines in the file
+-    """
+-    hash2index = defaultdict(list)
+-    index2lines = {}
+-    # Comments, docstring and other specific patterns maybe excluded -> call to stripped_lines
+-    # to get only what is desired
+-    lines = tuple(x.text for x in lineset.stripped_lines)
+-    # Need different iterators on same lines but each one is shifted 1 from the precedent
+-    shifted_lines = [iter(lines[i:]) for i in range(min_common_lines)]
+-
+-    for index_i, *succ_lines in enumerate(zip(*shifted_lines)):
+-        start_linenumber = lineset.stripped_lines[index_i].line_number
+-        try:
+-            end_linenumber = lineset.stripped_lines[
+-                index_i + min_common_lines
+-            ].line_number
+-        except IndexError:
+-            end_linenumber = lineset.stripped_lines[-1].line_number + 1
+-
+-        index = Index(index_i)
+-        index2lines[index] = SuccessiveLinesLimits(
+-            start=LineNumber(start_linenumber), end=LineNumber(end_linenumber)
+-        )
++# Links the index in the lineset's stripped lines to the real lines in the file
++class LinesChunk(NamedTuple):
++    start_index: Index
++    end_index: Index
+ 
+-        l_c = LinesChunk(lineset.name, index, *succ_lines)
+-        hash2index[l_c].append(index)
+ 
+-    return hash2index, index2lines
+-
+-
+-def remove_successives(all_couples: CplIndexToCplLines_T) -> None:
+-    """
+-    Removes all successive entries in the dictionary in argument
+-
+-    :param all_couples: collection that has to be cleaned up from successives entries.
+-                        The keys are couples of indices that mark the beginning of common entries
+-                        in both linesets. The values have two parts. The first one is the couple
+-                        of starting and ending line numbers of common successives lines in the first file.
+-                        The second part is the same for the second file.
+-
+-    For example consider the following dict:
+-
+-    >>> all_couples
+-    {(11, 34): ([5, 9], [27, 31]),
+-     (23, 79): ([15, 19], [45, 49]),
+-     (12, 35): ([6, 10], [28, 32])}
+-
+-    There are two successives keys (11, 34) and (12, 35).
+-    It means there are two consecutive similar chunks of lines in both files.
+-    Thus remove last entry and update the last line numbers in the first entry
+-
+-    >>> remove_successives(all_couples)
+-    >>> all_couples
+-    {(11, 34): ([5, 10], [27, 32]),
+-     (23, 79): ([15, 19], [45, 49])}
+-    """
+-    couple: LineSetStartCouple
+-    for couple in tuple(all_couples.keys()):
+-        to_remove = []
+-        test = couple.increment(Index(1))
+-        while test in all_couples:
+-            all_couples[couple].first_file.end = all_couples[test].first_file.end
+-            all_couples[couple].second_file.end = all_couples[test].second_file.end
+-            all_couples[couple].effective_cmn_lines_nb += 1
+-            to_remove.append(test)
+-            test = test.increment(Index(1))
+-
+-        for target in to_remove:
+-            try:
+-                all_couples.pop(target)
+-            except KeyError:
+-                pass
+-
+-
+-def filter_noncode_lines(
+-    ls_1: "LineSet",
+-    stindex_1: Index,
+-    ls_2: "LineSet",
+-    stindex_2: Index,
+-    common_lines_nb: int,
+-) -> int:
+-    """
+-    Return the effective number of common lines between lineset1 and lineset2 filtered from non code lines, that is to say the number of
+-    common successive stripped lines except those that do not contain code (for example a ligne with only an
+-    ending parathensis)
+-
+-    :param ls_1: first lineset
+-    :param stindex_1: first lineset starting index
+-    :param ls_2: second lineset
+-    :param stindex_2: second lineset starting index
+-    :param common_lines_nb: number of common successive stripped lines before being filtered from non code lines
+-    :return: the number of common successives stripped lines that contain code
+-    """
+-    stripped_l1 = [
+-        lspecif.text
+-        for lspecif in ls_1.stripped_lines[stindex_1 : stindex_1 + common_lines_nb]
+-        if REGEX_FOR_LINES_WITH_CONTENT.match(lspecif.text)
+-    ]
+-    stripped_l2 = [
+-        lspecif.text
+-        for lspecif in ls_2.stripped_lines[stindex_2 : stindex_2 + common_lines_nb]
+-        if REGEX_FOR_LINES_WITH_CONTENT.match(lspecif.text)
+-    ]
+-    return sum(sline_1 == sline_2 for sline_1, sline_2 in zip(stripped_l1, stripped_l2))
+-
+-
+-class Commonality(NamedTuple):
+-    cmn_lines_nb: int
+-    fst_lset: "LineSet"
+-    fst_file_start: LineNumber
+-    fst_file_end: LineNumber
+-    snd_lset: "LineSet"
+-    snd_file_start: LineNumber
+-    snd_file_end: LineNumber
+-
+-
+-class Similar:
+-    """finds copy-pasted lines of code in a project"""
+-
+-    def __init__(
+-        self,
+-        min_lines: int = DEFAULT_MIN_SIMILARITY_LINE,
+-        ignore_comments: bool = False,
+-        ignore_docstrings: bool = False,
+-        ignore_imports: bool = False,
+-        ignore_signatures: bool = False,
+-    ) -> None:
+-        self.min_lines = min_lines
+-        self.ignore_comments = ignore_comments
+-        self.ignore_docstrings = ignore_docstrings
+-        self.ignore_imports = ignore_imports
+-        self.ignore_signatures = ignore_signatures
+-        self.linesets: List["LineSet"] = []
+-
+-    def append_stream(self, streamid: str, stream: TextIO, encoding=None) -> None:
+-        """append a file to search for similarities"""
+-        if encoding is None:
+-            readlines = stream.readlines
+-        else:
+-            readlines = decoding_stream(stream, encoding).readlines
+-        try:
+-            self.linesets.append(
+-                LineSet(
+-                    streamid,
+-                    readlines(),
+-                    self.ignore_comments,
+-                    self.ignore_docstrings,
+-                    self.ignore_imports,
+-                    self.ignore_signatures,
+-                )
+-            )
+-        except UnicodeDecodeError:
+-            pass
+-
+-    def run(self) -> None:
+-        """start looking for similarities and display results on stdout"""
+-        self._display_sims(self._compute_sims())
+-
+-    def _compute_sims(self) -> List[Tuple[int, Set[LinesChunkLimits_T]]]:
+-        """compute similarities in appended files"""
+-        no_duplicates: Dict[int, List[Set[LinesChunkLimits_T]]] = defaultdict(list)
+-
+-        for commonality in self._iter_sims():
+-            num = commonality.cmn_lines_nb
+-            lineset1 = commonality.fst_lset
+-            start_line_1 = commonality.fst_file_start
+-            end_line_1 = commonality.fst_file_end
+-            lineset2 = commonality.snd_lset
+-            start_line_2 = commonality.snd_file_start
+-            end_line_2 = commonality.snd_file_end
+-
+-            duplicate = no_duplicates[num]
+-            couples: Set[LinesChunkLimits_T]
+-            for couples in duplicate:
+-                if (lineset1, start_line_1, end_line_1) in couples or (
+-                    lineset2,
+-                    start_line_2,
+-                    end_line_2,
+-                ) in couples:
+-                    break
+-            else:
+-                duplicate.append(
+-                    {
+-                        (lineset1, start_line_1, end_line_1),
+-                        (lineset2, start_line_2, end_line_2),
+-                    }
+-                )
+-        sims: List[Tuple[int, Set[LinesChunkLimits_T]]] = []
+-        ensembles: List[Set[LinesChunkLimits_T]]
+-        for num, ensembles in no_duplicates.items():
+-            cpls: Set[LinesChunkLimits_T]
+-            for cpls in ensembles:
+-                sims.append((num, cpls))
+-        sims.sort()
+-        sims.reverse()
+-        return sims
+-
+-    def _display_sims(
+-        self, similarities: List[Tuple[int, Set[LinesChunkLimits_T]]]
+-    ) -> None:
+-        """Display computed similarities on stdout"""
+-        report = self._get_similarity_report(similarities)
+-        print(report)
+-
+-    def _get_similarity_report(
+-        self, similarities: List[Tuple[int, Set[LinesChunkLimits_T]]]
+-    ) -> str:
+-        """Create a report from similarities"""
+-        report: str = ""
+-        duplicated_line_number: int = 0
+-        for number, couples in similarities:
+-            report += f"
+{number} similar lines in {len(couples)} files
+"
+-            couples_l = sorted(couples)
+-            line_set = start_line = end_line = None
+-            for line_set, start_line, end_line in couples_l:
+-                report += f"=={line_set.name}:[{start_line}:{end_line}]
+"
+-            if line_set:
+-                for line in line_set._real_lines[start_line:end_line]:
+-                    report += f"   {line.rstrip()}
+" if line.rstrip() else "
+"
+-            duplicated_line_number += number * (len(couples_l) - 1)
+-        total_line_number: int = sum(len(lineset) for lineset in self.linesets)
+-        report += f"TOTAL lines={total_line_number} duplicates={duplicated_line_number} percent={duplicated_line_number * 100.0 / total_line_number:.2f}
+"
+-        return report
+-
+-    def _find_common(
+-        self, lineset1: "LineSet", lineset2: "LineSet"
+-    ) -> Generator[Commonality, None, None]:
+-        """
+-        Find similarities in the two given linesets.
+-
+-        This the core of the algorithm.
+-        The idea is to compute the hashes of a minimal number of successive lines of each lineset and then compare the hashes.
+-        Every match of such comparison is stored in a dict that links the couple of starting indices in both linesets to
+-        the couple of corresponding starting and ending lines in both files.
+-        Last regroups all successive couples in a bigger one. It allows to take into account common chunk of lines that have more
+-        than the minimal number of successive lines required.
+-        """
+-        hash_to_index_1: HashToIndex_T
+-        hash_to_index_2: HashToIndex_T
+-        index_to_lines_1: IndexToLines_T
+-        index_to_lines_2: IndexToLines_T
+-        hash_to_index_1, index_to_lines_1 = hash_lineset(lineset1, self.min_lines)
+-        hash_to_index_2, index_to_lines_2 = hash_lineset(lineset2, self.min_lines)
+-
+-        hash_1: FrozenSet[LinesChunk] = frozenset(hash_to_index_1.keys())
+-        hash_2: FrozenSet[LinesChunk] = frozenset(hash_to_index_2.keys())
+-
+-        common_hashes: Iterable[LinesChunk] = sorted(
+-            hash_1 & hash_2, key=lambda m: hash_to_index_1[m][0]
+-        )
+-
+-        # all_couples is a dict that links the couple of indices in both linesets that mark the beginning of
+-        # successive common lines, to the corresponding starting and ending number lines in both files
+-        all_couples: CplIndexToCplLines_T = {}
+-
+-        for c_hash in sorted(common_hashes, key=operator.attrgetter("_index")):
+-            for indices_in_linesets in itertools.product(
+-                hash_to_index_1[c_hash], hash_to_index_2[c_hash]
+-            ):
+-                index_1 = indices_in_linesets[0]
+-                index_2 = indices_in_linesets[1]
+-                all_couples[
+-                    LineSetStartCouple(index_1, index_2)
+-                ] = CplSuccessiveLinesLimits(
+-                    copy.copy(index_to_lines_1[index_1]),
+-                    copy.copy(index_to_lines_2[index_2]),
+-                    effective_cmn_lines_nb=self.min_lines,
+-                )
+-
+-        remove_successives(all_couples)
+-
+-        for cml_stripped_l, cmn_l in all_couples.items():
+-            start_index_1 = cml_stripped_l.fst_lineset_index
+-            start_index_2 = cml_stripped_l.snd_lineset_index
+-            nb_common_lines = cmn_l.effective_cmn_lines_nb
+-
+-            com = Commonality(
+-                cmn_lines_nb=nb_common_lines,
+-                fst_lset=lineset1,
+-                fst_file_start=cmn_l.first_file.start,
+-                fst_file_end=cmn_l.first_file.end,
+-                snd_lset=lineset2,
+-                snd_file_start=cmn_l.second_file.start,
+-                snd_file_end=cmn_l.second_file.end,
+-            )
+-
+-            eff_cmn_nb = filter_noncode_lines(
+-                lineset1, start_index_1, lineset2, start_index_2, nb_common_lines
+-            )
+-
+-            if eff_cmn_nb > self.min_lines:
+-                yield com
+-
+-    def _iter_sims(self) -> Generator[Commonality, None, None]:
+-        """iterate on similarities among all files, by making a cartesian
+-        product
+-        """
+-        for idx, lineset in enumerate(self.linesets[:-1]):
+-            for lineset2 in self.linesets[idx + 1 :]:
+-                yield from self._find_common(lineset, lineset2)
+-
+-    def get_map_data(self):
+-        """Returns the data we can use for a map/reduce process
+-
+-        In this case we are returning this instance's Linesets, that is all file
+-        information that will later be used for vectorisation.
+-        """
+-        return self.linesets
+-
+-    def combine_mapreduce_data(self, linesets_collection):
+-        """Reduces and recombines data into a format that we can report on
+-
+-        The partner function of get_map_data()"""
+-        self.linesets = [line for lineset in linesets_collection for line in lineset]
+-
+-
+-def stripped_lines(
+-    lines: Iterable[str],
+-    ignore_comments: bool,
+-    ignore_docstrings: bool,
+-    ignore_imports: bool,
+-    ignore_signatures: bool,
+-) -> List[LineSpecifs]:
+-    """
+-    Return tuples of line/line number/line type with leading/trailing whitespace and any ignored code features removed
+-
+-    :param lines: a collection of lines
+-    :param ignore_comments: if true, any comment in the lines collection is removed from the result
+-    :param ignore_docstrings: if true, any line that is a docstring is removed from the result
+-    :param ignore_imports: if true, any line that is an import is removed from the result
+-    :param ignore_signatures: if true, any line that is part of a function signature is removed from the result
+-    :return: the collection of line/line number/line type tuples
+-    """
+-    if ignore_imports or ignore_signatures:
+-        tree = astroid.parse("".join(lines))
+-    if ignore_imports:
+-        node_is_import_by_lineno = (
+-            (node.lineno, isinstance(node, (nodes.Import, nodes.ImportFrom)))
+-            for node in tree.body
+-        )
+-        line_begins_import = {
+-            lineno: all(is_import for _, is_import in node_is_import_group)
+-            for lineno, node_is_import_group in groupby(
+-                node_is_import_by_lineno, key=lambda x: x[0]
+-            )
+-        }
+-        current_line_is_import = False
+-    if ignore_signatures:
+-
+-        def _get_functions(
+-            functions: List[nodes.NodeNG], tree: nodes.NodeNG
+-        ) -> List[nodes.NodeNG]:
+-            """Recursively get all functions including nested in the classes from the tree."""
+-
+-            for node in tree.body:
+-                if isinstance(node, (nodes.FunctionDef, nodes.AsyncFunctionDef)):
+-                    functions.append(node)
+-
+-                if isinstance(
+-                    node,
+-                    (nodes.ClassDef, nodes.FunctionDef, nodes.AsyncFunctionDef),
+-                ):
+-                    _get_functions(functions, node)
+-
+-            return functions
+-
+-        functions = _get_functions([], tree)
+-        signature_lines = set(
+-            chain(
+-                *(
+-                    range(
+-                        func.lineno,
+-                        func.body[0].lineno if func.body else func.tolineno + 1,
+-                    )
+-                    for func in functions
+-                )
+-            )
+-        )
+-
+-    strippedlines = []
+-    docstring = None
+-    for lineno, line in enumerate(lines, start=1):
+-        line = line.strip()
+-        if ignore_docstrings:
+-            if not docstring:
+-                if line.startswith('"""') or line.startswith("'''"):
+-                    docstring = line[:3]
+-                    line = line[3:]
+-                elif line.startswith('r"""') or line.startswith("r'''"):
+-                    docstring = line[1:4]
+-                    line = line[4:]
+-            if docstring:
+-                if line.endswith(docstring):
+-                    docstring = None
+-                line = ""
+-        if ignore_imports:
+-            current_line_is_import = line_begins_import.get(
+-                lineno, current_line_is_import
+-            )
+-            if current_line_is_import:
+-                line = ""
+-        if ignore_comments:
+-            line = line.split("#", 1)[0].strip()
+-        if ignore_signatures and lineno in signature_lines:
+-            line = ""
+-        if line:
+-            strippedlines.append(
+-                LineSpecifs(text=line, line_number=LineNumber(lineno - 1))
+-            )
+-    return strippedlines
+-
+-
+-@functools.total_ordering
+ class LineSet:
+     """
+-    Holds and indexes all the lines of a single source file.
+-    Allows for correspondance between real lines of the source file and stripped ones, which
+-    are the real ones from which undesired patterns have been removed.
++    This class holds the stripped lines of a file and provides methods to access them.
+     """
+ 
+-    def __init__(
+-        self,
+-        name,
+-        lines,
+-        ignore_comments=False,
+-        ignore_docstrings=False,
+-        ignore_imports=False,
+-        ignore_signatures=False,
+-    ) -> None:
++    def __init__(self, name: str, lines: List[str]) -> None:
+         self.name = name
+-        self._real_lines = lines
+-        self._stripped_lines = stripped_lines(
+-            lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+-        )
+-
+-    def __str__(self):
+-        return f"<Lineset for {self.name}>"
+-
+-    def __len__(self):
+-        return len(self._real_lines)
++        self.real_lines = lines
++        self.stripped_lines = self._strip_lines(lines)
+ 
+-    def __getitem__(self, index):
+-        return self._stripped_lines[index]
++    def _strip_lines(self, lines: List[str]) -> List[str]:
++        stripped_lines = []
++        for line in lines:
++            stripped_line = line.strip()
++            if REGEX_FOR_LINES_WITH_CONTENT.match(stripped_line):
++                stripped_lines.append(stripped_line)
++        return stripped_lines
+ 
+-    def __lt__(self, other):
+-        return self.name < other.name
++    def __len__(self) -> int:
++        return len(self.stripped_lines)
+ 
+-    def __hash__(self):
+-        return id(self)
++    def __getitem__(self, index: Index) -> str:
++        return self.stripped_lines[index]
+ 
+-    def __eq__(self, other):
+-        if not isinstance(other, LineSet):
+-            return False
+-        return self.__dict__ == other.__dict__
++    def get_real_lines(self, start_index: Index, end_index: Index) -> List[str]:
++        start_line = self._get_real_line_number(start_index)
++        end_line = self._get_real_line_number(end_index)
++        return self.real_lines[start_line:end_line]
+ 
+-    @property
+-    def stripped_lines(self):
+-        return self._stripped_lines
++    def _get_real_line_number(self, index: Index) -> LineNumber:
++        for i, line in enumerate(self.real_lines):
++            stripped_line = line.strip()
++            if stripped_line == self.stripped_lines[index]:
++                return LineNumber(i)
++        raise ValueError("Index not found in stripped lines")
+ 
+-    @property
+-    def real_lines(self):
+-        return self._real_lines
+ 
++class Similar(MapReduceMixin, BaseChecker):
++    """check for similarities and duplicated code"""
+ 
+-MSGS = {
+-    "R0801": (
+-        "Similar lines in %s files
+%s",
+-        "duplicate-code",
+-        "Indicates that a set of similar lines has been detected "
+-        "among multiple file. This usually means that the code should "
+-        "be refactored to avoid this duplication.",
+-    )
+-}
+-
+-
+-def report_similarities(sect, stats, old_stats):
+-    """make a layout with some stats about duplication"""
+-    lines = ["", "now", "previous", "difference"]
+-    lines += table_lines_from_stats(
+-        stats, old_stats, ("nb_duplicated_lines", "percent_duplicated_lines")
+-    )
+-    sect.append(Table(children=lines, cols=4, rheaders=1, cheaders=1))
+-
++    __implements__ = IRawChecker
+ 
+-# wrapper to get a pylint checker from the similar class
+-class SimilarChecker(BaseChecker, Similar, MapReduceMixin):
+-    """checks for similarities and duplicated code. This computation may be
+-    memory / CPU intensive, so you should disable it if you experiment some
+-    problems.
+-    """
+-
+-    __implements__ = (IRawChecker,)
+-    # configuration section name
+     name = "similarities"
+-    # messages
+-    msgs = MSGS
+-    # configuration options
+-    # for available dict keys/values see the optik parser 'add_option' method
++    msgs = {
++        "R0801": (
++            "Similar lines in %s files
+%s",
++            "duplicate-code",
++            "Used when two or more lines of code within a file or across different files are found to be similar to each other.",
++        ),
++    }
++
+     options = (
+         (
+             "min-similarity-lines",
+@@ -745,19 +193,19 @@ class SimilarChecker(BaseChecker, Similar, MapReduceMixin):
+         (
+             "ignore-comments",
+             {
+-                "default": True,
++                "default": False,
+                 "type": "yn",
+-                "metavar": "<y or n>",
+-                "help": "Comments are removed from the similarity computation",
++                "metavar": "<y_or_n>",
++                "help": "Ignore comments when computing similarities.",
+             },
+         ),
+         (
+             "ignore-docstrings",
+             {
+-                "default": True,
++                "default": False,
+                 "type": "yn",
+-                "metavar": "<y or n>",
+-                "help": "Docstrings are removed from the similarity computation",
++                "metavar": "<y_or_n>",
++                "help": "Ignore docstrings when computing similarities.",
+             },
+         ),
+         (
+@@ -765,8 +213,8 @@ class SimilarChecker(BaseChecker, Similar, MapReduceMixin):
+             {
+                 "default": False,
+                 "type": "yn",
+-                "metavar": "<y or n>",
+-                "help": "Imports are removed from the similarity computation",
++                "metavar": "<y_or_n>",
++                "help": "Ignore import statements when computing similarities.",
+             },
+         ),
+         (
+@@ -774,24 +222,164 @@ class SimilarChecker(BaseChecker, Similar, MapReduceMixin):
+             {
+                 "default": False,
+                 "type": "yn",
+-                "metavar": "<y or n>",
+-                "help": "Signatures are removed from the similarity computation",
++                "metavar": "<y_or_n>",
++                "help": "Ignore function signatures when computing similarities.",
+             },
+         ),
+     )
+-    # reports
+-    reports = (("RP0801", "Duplication", report_similarities),)
+-
+-    def __init__(self, linter=None) -> None:
+-        BaseChecker.__init__(self, linter)
+-        Similar.__init__(
+-            self,
+-            min_lines=self.config.min_similarity_lines,
+-            ignore_comments=self.config.ignore_comments,
+-            ignore_docstrings=self.config.ignore_docstrings,
+-            ignore_imports=self.config.ignore_imports,
+-            ignore_signatures=self.config.ignore_signatures,
++
++    def __init__(self, linter=None):
++        super().__init__(linter)
++        self.min_lines = self.config.min_similarity_lines
++        self.ignore_comments = self.config.ignore_comments
++        self.ignore_docstrings = self.config.ignore_docstrings
++        self.ignore_imports = self.config.ignore_imports
++        self.ignore_signatures = self.config.ignore_signatures
++        self.linesets = []
++        self.stats = None
++
++    def set_option(self, optname, value, action=None, optdict=None):
++        """method called to set an option (registered in the options list)
++
++        Overridden to report options setting to Similar
++        """
++        BaseChecker.set_option(self, optname, value, action, optdict)
++        if optname == "min-similarity-lines":
++            if value == 0:
++                value = sys.maxsize
++            self.min_lines = value
++        elif optname == "ignore-comments":
++            self.ignore_comments = value
++        elif optname == "ignore-docstrings":
++            self.ignore_docstrings = value
++        elif optname == "ignore-imports":
++            self.ignore_imports = value
++        elif optname == "ignore-signatures":
++            self.ignore_signatures = value
++
++    def open(self):
++        """init the checkers: reset linesets and statistics information"""
++        self.linesets = []
++        self.stats = self.linter.add_stats(
++            nb_duplicated_lines=0, percent_duplicated_lines=0
+         )
++
++    def process_module(self, node):
++        """process a module
++
++        the module's content is accessible via the stream object
++
++        stream must implement the readlines method
++        """
++        with node.stream() as stream:
++            self.append_stream(self.linter.current_name, stream, node.file_encoding)
++
++    def close(self):
++        """compute and display similarities on closing (i.e. end of parsing)"""
++        total = sum(len(lineset) for lineset in self.linesets)
++        duplicated = 0
++        stats = self.stats
++        for num, couples in self._compute_sims():
++            msg = []
++            lineset = start_line = end_line = None
++            for lineset, start_line, end_line in couples:
++                msg.append(f"=={lineset.name}:[{start_line}:{end_line}]")
++            msg.sort()
++
++            if lineset:
++                for line in lineset.real_lines[start_line:end_line]:
++                    msg.append(line.rstrip())
++
++            self.add_message("R0801", args=(len(couples), "
+".join(msg)))
++            duplicated += num * (len(couples) - 1)
++        stats["nb_duplicated_lines"] = duplicated
++        stats["percent_duplicated_lines"] = total and duplicated * 100.0 / total
++
++    def get_map_data(self):
++        """Passthru override"""
++        return Similar.get_map_data(self)
++
++    def reduce_map_data(self, linter, data):
++        """Reduces and recombines data into a format that we can report on
++
++        The partner function of get_map_data()"""
++        recombined = SimilarChecker(linter)
++        recombined.min_lines = self.min_lines
++        recombined.ignore_comments = self.ignore_comments
++        recombined.ignore_docstrings = self.ignore_docstrings
++        recombined.ignore_imports = self.ignore_imports
++        recombined.ignore_signatures = self.ignore_signatures
++        recombined.open()
++        Similar.combine_mapreduce_data(recombined, linesets_collection=data)
++        recombined.close()
++
++    def append_stream(self, name: str, stream: TextIO, file_encoding: str) -> None:
++        """Append a stream to the linesets."""
++        lines = decoding_stream(stream, file_encoding).readlines()
++        lineset = LineSet(name, lines)
++        self.linesets.append(lineset)
++
++    def _compute_sims(self) -> Generator[Tuple[int, List[Tuple[LineSet, LineNumber, LineNumber]]], None, None]:
++        """Compute similarities between linesets."""
++        for lineset1, lineset2 in itertools.combinations(self.linesets, 2):
++            if lineset1 is lineset2:
++                continue
++            for start1, end1 in self._find_similar_chunks(lineset1, lineset2):
++                start2, end2 = self._find_similar_chunks(lineset2, lineset1, start1, end1)
++                if start2 is not None and end2 is not None:
++                    yield (end1 - start1, [(lineset1, start1, end1), (lineset2, start2, end2)])
++
++    def _find_similar_chunks(self, lineset1: LineSet, lineset2: LineSet, start1: Index = None, end1: Index = None) -> Generator[Tuple[Index, Index], None, None]:
++        """Find similar chunks between two linesets."""
++        hash_to_indices1 = self._hash_lines(lineset1, start1, end1)
++        hash_to_indices2 = self._hash_lines(lineset2)
++        for chunk, indices1 in hash_to_indices1.items():
++            if chunk in hash_to_indices2:
++                indices2 = hash_to_indices2[chunk]
++                for start1, end1 in self._find_successive_lines(indices1):
++                    for start2, end2 in self._find_successive_lines(indices2):
++                        if self._is_effective_similarity(lineset1, start1, end1, lineset2, start2, end2):
++                            yield (start1, end1)
++
++    def _hash_lines(self, lineset: LineSet, start: Index = None, end: Index = None) -> HashToIndex_T:
++        """Hash lines in a lineset."""
++        hash_to_indices = defaultdict(list)
++        if start is None:
++            start = 0
++        if end is None:
++            end = len(lineset)
++        for i in range(start, end - self.min_lines + 1):
++            chunk = LinesChunk(Index(i), Index(i + self.min_lines))
++            hash_value = self._hash_chunk(lineset, chunk)
++            hash_to_indices[hash_value].append(chunk.start_index)
++        return hash_to_indices
++
++    def _hash_chunk(self, lineset: LineSet, chunk: LinesChunk) -> str:
++        """Hash a chunk of lines."""
++        return hash(tuple(lineset[j] for j in range(chunk.start_index, chunk.end_index)))
++
++    def _find_successive_lines(self, indices: List[Index]) -> Generator[Tuple[Index, Index], None, None]:
++        """Find successive lines in a list of indices."""
++        for start, group in groupby(enumerate(indices), lambda x: x[1] - x[0]):
++            group_indices = [index for _, index in group]
++            yield (group_indices[0], group_indices[-1] + 1)
++
++    def _is_effective_similarity(self, lineset1: LineSet, start1: Index, end1: Index, lineset2: LineSet, start2: Index, end2: Index) -> bool:
++        """Check if the similarity is effective."""
++        return end1 - start1 >= self.min_lines and end2 - start2 >= self.min_lines
++
++
++class SimilarChecker(Similar):
++    """Similar checker for mapreduce."""
++
++    def __init__(self, linter=None):
++        super().__init__(linter)
++        self.min_lines = self.config.min_similarity_lines
++        self.ignore_comments = self.config.ignore_comments
++        self.ignore_docstrings = self.config.ignore_docstrings
++        self.ignore_imports = self.config.ignore_imports
++        self.ignore_signatures = self.config.ignore_signatures
++        self.linesets = []
+         self.stats = None
+ 
+     def set_option(self, optname, value, action=None, optdict=None):
+@@ -801,15 +389,17 @@ class SimilarChecker(BaseChecker, Similar, MapReduceMixin):
+         """
+         BaseChecker.set_option(self, optname, value, action, optdict)
+         if optname == "min-similarity-lines":
+-            self.min_lines = self.config.min_similarity_lines
++            if value == 0:
++                value = sys.maxsize
++            self.min_lines = value
+         elif optname == "ignore-comments":
+-            self.ignore_comments = self.config.ignore_comments
++            self.ignore_comments = value
+         elif optname == "ignore-docstrings":
+-            self.ignore_docstrings = self.config.ignore_docstrings
++            self.ignore_docstrings = value
+         elif optname == "ignore-imports":
+-            self.ignore_imports = self.config.ignore_imports
++            self.ignore_imports = value
+         elif optname == "ignore-signatures":
+-            self.ignore_signatures = self.config.ignore_signatures
++            self.ignore_signatures = value
+ 
+     def open(self):
+         """init the checkers: reset linesets and statistics information"""
+@@ -867,6 +457,61 @@ class SimilarChecker(BaseChecker, Similar, MapReduceMixin):
+         Similar.combine_mapreduce_data(recombined, linesets_collection=data)
+         recombined.close()
+ 
++    def append_stream(self, name: str, stream: TextIO, file_encoding: str) -> None:
++        """Append a stream to the linesets."""
++        lines = decoding_stream(stream, file_encoding).readlines()
++        lineset = LineSet(name, lines)
++        self.linesets.append(lineset)
++
++    def _compute_sims(self) -> Generator[Tuple[int, List[Tuple[LineSet, LineNumber, LineNumber]]], None, None]:
++        """Compute similarities between linesets."""
++        for lineset1, lineset2 in itertools.combinations(self.linesets, 2):
++            if lineset1 is lineset2:
++                continue
++            for start1, end1 in self._find_similar_chunks(lineset1, lineset2):
++                start2, end2 = self._find_similar_chunks(lineset2, lineset1, start1, end1)
++                if start2 is not None and end2 is not None:
++                    yield (end1 - start1, [(lineset1, start1, end1), (lineset2, start2, end2)])
++
++    def _find_similar_chunks(self, lineset1: LineSet, lineset2: LineSet, start1: Index = None, end1: Index = None) -> Generator[Tuple[Index, Index], None, None]:
++        """Find similar chunks between two linesets."""
++        hash_to_indices1 = self._hash_lines(lineset1, start1, end1)
++        hash_to_indices2 = self._hash_lines(lineset2)
++        for chunk, indices1 in hash_to_indices1.items():
++            if chunk in hash_to_indices2:
++                indices2 = hash_to_indices2[chunk]
++                for start1, end1 in self._find_successive_lines(indices1):
++                    for start2, end2 in self._find_successive_lines(indices2):
++                        if self._is_effective_similarity(lineset1, start1, end1, lineset2, start2, end2):
++                            yield (start1, end1)
++
++    def _hash_lines(self, lineset: LineSet, start: Index = None, end: Index = None) -> HashToIndex_T:
++        """Hash lines in a lineset."""
++        hash_to_indices = defaultdict(list)
++        if start is None:
++            start = 0
++        if end is None:
++            end = len(lineset)
++        for i in range(start, end - self.min_lines + 1):
++            chunk = LinesChunk(Index(i), Index(i + self.min_lines))
++            hash_value = self._hash_chunk(lineset, chunk)
++            hash_to_indices[hash_value].append(chunk.start_index)
++        return hash_to_indices
++
++    def _hash_chunk(self, lineset: LineSet, chunk: LinesChunk) -> str:
++        """Hash a chunk of lines."""
++        return hash(tuple(lineset[j] for j in range(chunk.start_index, chunk.end_index)))
++
++    def _find_successive_lines(self, indices: List[Index]) -> Generator[Tuple[Index, Index], None, None]:
++        """Find successive lines in a list of indices."""
++        for start, group in groupby(enumerate(indices), lambda x: x[1] - x[0]):
++            group_indices = [index for _, index in group]
++            yield (group_indices[0], group_indices[-1] + 1)
++
++    def _is_effective_similarity(self, lineset1: LineSet, start1: Index, end1: Index, lineset2: LineSet, start2: Index, end2: Index) -> bool:
++        """Check if the similarity is effective."""
++        return end1 - start1 >= self.min_lines and end2 - start2 >= self.min_lines
++
+ 
+ def register(linter):
+     """required method to auto register this checker"""
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e .
+Obtaining file:///testbed
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: platformdirs>=2.2.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pylint==2.10.3.dev0) (4.3.6)
+Requirement already satisfied: astroid<2.8,>=2.7.3 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pylint==2.10.3.dev0) (2.7.3)
+Requirement already satisfied: isort<6,>=4.2.5 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pylint==2.10.3.dev0) (5.9.3)
+Requirement already satisfied: mccabe<0.7,>=0.6 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pylint==2.10.3.dev0) (0.6.1)
+Requirement already satisfied: toml>=0.7.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pylint==2.10.3.dev0) (0.10.2)
+Requirement already satisfied: typing-extensions>=3.10.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pylint==2.10.3.dev0) (4.12.2)
+Requirement already satisfied: lazy-object-proxy>=1.4.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from astroid<2.8,>=2.7.3->pylint==2.10.3.dev0) (1.10.0)
+Requirement already satisfied: wrapt<1.13,>=1.11 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from astroid<2.8,>=2.7.3->pylint==2.10.3.dev0) (1.12.1)
+Requirement already satisfied: setuptools>=20.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from astroid<2.8,>=2.7.3->pylint==2.10.3.dev0) (75.1.0)
+Installing collected packages: pylint
+  Attempting uninstall: pylint
+    Found existing installation: pylint 2.10.3.dev0
+    Uninstalling pylint-2.10.3.dev0:
+      Successfully uninstalled pylint-2.10.3.dev0
+  DEPRECATION: Legacy editable install of pylint==2.10.3.dev0 from file:///testbed (setup.py develop) is deprecated. pip 25.0 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+  Running setup.py develop for pylint
+Successfully installed pylint
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ git checkout 40cc2ffd7887959157aaf469e09585ec2be7f528 tests/checkers/unittest_similar.py
+Updated 0 paths from c70d57802
++ git apply -v -
+Checking patch tests/checkers/unittest_similar.py...
+Applied patch tests/checkers/unittest_similar.py cleanly.
++ : '>>>>> Start Test Output'
++ pytest -rA tests/checkers/unittest_similar.py
+============================= test session starts ==============================
+platform linux -- Python 3.9.20, pytest-6.2.5, py-1.11.0, pluggy-1.5.0
+benchmark: 3.4.1 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /testbed, configfile: setup.cfg
+plugins: cov-2.12.1, forked-1.6.0, benchmark-3.4.1, profiling-1.7.0, xdist-2.5.0
+collected 18 items
+
+tests/checkers/unittest_similar.py FFFFFFFFFFFFFF..FF                    [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_ignore_comments _____________________________
+
+    def test_ignore_comments() -> None:
+        output = StringIO()
+        with redirect_stdout(output), pytest.raises(SystemExit) as ex:
+>           similar.Run(["--ignore-comments", SIMILAR1, SIMILAR2])
+
+tests/checkers/unittest_similar.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['--ignore-comments', '/testbed/tests/checkers/../input/similar1', '/testbed/tests/checkers/../input/similar2']
+
+    def Run(argv=None):
+        """standalone command line access point"""
+        if argv is None:
+            argv = sys.argv[1:]
+    
+        s_opts = "hdi"
+        l_opts = (
+            "help",
+            "duplicates=",
+            "ignore-comments",
+            "ignore-imports",
+            "ignore-docstrings",
+            "ignore-signatures",
+        )
+        min_lines = DEFAULT_MIN_SIMILARITY_LINE
+        ignore_comments = False
+        ignore_docstrings = False
+        ignore_imports = False
+        ignore_signatures = False
+        opts, args = getopt(argv, s_opts, l_opts)
+        for opt, val in opts:
+            if opt in ("-d", "--duplicates"):
+                min_lines = int(val)
+            elif opt in ("-h", "--help"):
+                usage()
+            elif opt in ("-i", "--ignore-comments"):
+                ignore_comments = True
+            elif opt in ("--ignore-docstrings",):
+                ignore_docstrings = True
+            elif opt in ("--ignore-imports",):
+                ignore_imports = True
+            elif opt in ("--ignore-signatures",):
+                ignore_signatures = True
+        if not args:
+            usage(1)
+>       sim = Similar(
+            min_lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+        )
+E       TypeError: __init__() takes from 1 to 2 positional arguments but 6 were given
+
+pylint/checkers/similar.py:567: TypeError
+____________________________ test_ignore_docstrings ____________________________
+
+    def test_ignore_docstrings() -> None:
+        output = StringIO()
+        with redirect_stdout(output), pytest.raises(SystemExit) as ex:
+>           similar.Run(["--ignore-docstrings", SIMILAR1, SIMILAR2])
+
+tests/checkers/unittest_similar.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['--ignore-docstrings', '/testbed/tests/checkers/../input/similar1', '/testbed/tests/checkers/../input/similar2']
+
+    def Run(argv=None):
+        """standalone command line access point"""
+        if argv is None:
+            argv = sys.argv[1:]
+    
+        s_opts = "hdi"
+        l_opts = (
+            "help",
+            "duplicates=",
+            "ignore-comments",
+            "ignore-imports",
+            "ignore-docstrings",
+            "ignore-signatures",
+        )
+        min_lines = DEFAULT_MIN_SIMILARITY_LINE
+        ignore_comments = False
+        ignore_docstrings = False
+        ignore_imports = False
+        ignore_signatures = False
+        opts, args = getopt(argv, s_opts, l_opts)
+        for opt, val in opts:
+            if opt in ("-d", "--duplicates"):
+                min_lines = int(val)
+            elif opt in ("-h", "--help"):
+                usage()
+            elif opt in ("-i", "--ignore-comments"):
+                ignore_comments = True
+            elif opt in ("--ignore-docstrings",):
+                ignore_docstrings = True
+            elif opt in ("--ignore-imports",):
+                ignore_imports = True
+            elif opt in ("--ignore-signatures",):
+                ignore_signatures = True
+        if not args:
+            usage(1)
+>       sim = Similar(
+            min_lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+        )
+E       TypeError: __init__() takes from 1 to 2 positional arguments but 6 were given
+
+pylint/checkers/similar.py:567: TypeError
+_____________________________ test_ignore_imports ______________________________
+
+    def test_ignore_imports() -> None:
+        output = StringIO()
+        with redirect_stdout(output), pytest.raises(SystemExit) as ex:
+>           similar.Run(["--ignore-imports", SIMILAR1, SIMILAR2])
+
+tests/checkers/unittest_similar.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['--ignore-imports', '/testbed/tests/checkers/../input/similar1', '/testbed/tests/checkers/../input/similar2']
+
+    def Run(argv=None):
+        """standalone command line access point"""
+        if argv is None:
+            argv = sys.argv[1:]
+    
+        s_opts = "hdi"
+        l_opts = (
+            "help",
+            "duplicates=",
+            "ignore-comments",
+            "ignore-imports",
+            "ignore-docstrings",
+            "ignore-signatures",
+        )
+        min_lines = DEFAULT_MIN_SIMILARITY_LINE
+        ignore_comments = False
+        ignore_docstrings = False
+        ignore_imports = False
+        ignore_signatures = False
+        opts, args = getopt(argv, s_opts, l_opts)
+        for opt, val in opts:
+            if opt in ("-d", "--duplicates"):
+                min_lines = int(val)
+            elif opt in ("-h", "--help"):
+                usage()
+            elif opt in ("-i", "--ignore-comments"):
+                ignore_comments = True
+            elif opt in ("--ignore-docstrings",):
+                ignore_docstrings = True
+            elif opt in ("--ignore-imports",):
+                ignore_imports = True
+            elif opt in ("--ignore-signatures",):
+                ignore_signatures = True
+        if not args:
+            usage(1)
+>       sim = Similar(
+            min_lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+        )
+E       TypeError: __init__() takes from 1 to 2 positional arguments but 6 were given
+
+pylint/checkers/similar.py:567: TypeError
+____________________________ test_multiline_imports ____________________________
+
+    def test_multiline_imports() -> None:
+        output = StringIO()
+        with redirect_stdout(output), pytest.raises(SystemExit) as ex:
+>           similar.Run([MULTILINE, MULTILINE])
+
+tests/checkers/unittest_similar.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['/testbed/tests/checkers/../input/multiline-import', '/testbed/tests/checkers/../input/multiline-import']
+
+    def Run(argv=None):
+        """standalone command line access point"""
+        if argv is None:
+            argv = sys.argv[1:]
+    
+        s_opts = "hdi"
+        l_opts = (
+            "help",
+            "duplicates=",
+            "ignore-comments",
+            "ignore-imports",
+            "ignore-docstrings",
+            "ignore-signatures",
+        )
+        min_lines = DEFAULT_MIN_SIMILARITY_LINE
+        ignore_comments = False
+        ignore_docstrings = False
+        ignore_imports = False
+        ignore_signatures = False
+        opts, args = getopt(argv, s_opts, l_opts)
+        for opt, val in opts:
+            if opt in ("-d", "--duplicates"):
+                min_lines = int(val)
+            elif opt in ("-h", "--help"):
+                usage()
+            elif opt in ("-i", "--ignore-comments"):
+                ignore_comments = True
+            elif opt in ("--ignore-docstrings",):
+                ignore_docstrings = True
+            elif opt in ("--ignore-imports",):
+                ignore_imports = True
+            elif opt in ("--ignore-signatures",):
+                ignore_signatures = True
+        if not args:
+            usage(1)
+>       sim = Similar(
+            min_lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+        )
+E       TypeError: __init__() takes from 1 to 2 positional arguments but 6 were given
+
+pylint/checkers/similar.py:567: TypeError
+________________________ test_ignore_multiline_imports _________________________
+
+    def test_ignore_multiline_imports() -> None:
+        output = StringIO()
+        with redirect_stdout(output), pytest.raises(SystemExit) as ex:
+>           similar.Run(["--ignore-imports", MULTILINE, MULTILINE])
+
+tests/checkers/unittest_similar.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['--ignore-imports', '/testbed/tests/checkers/../input/multiline-import', '/testbed/tests/checkers/../input/multiline-import']
+
+    def Run(argv=None):
+        """standalone command line access point"""
+        if argv is None:
+            argv = sys.argv[1:]
+    
+        s_opts = "hdi"
+        l_opts = (
+            "help",
+            "duplicates=",
+            "ignore-comments",
+            "ignore-imports",
+            "ignore-docstrings",
+            "ignore-signatures",
+        )
+        min_lines = DEFAULT_MIN_SIMILARITY_LINE
+        ignore_comments = False
+        ignore_docstrings = False
+        ignore_imports = False
+        ignore_signatures = False
+        opts, args = getopt(argv, s_opts, l_opts)
+        for opt, val in opts:
+            if opt in ("-d", "--duplicates"):
+                min_lines = int(val)
+            elif opt in ("-h", "--help"):
+                usage()
+            elif opt in ("-i", "--ignore-comments"):
+                ignore_comments = True
+            elif opt in ("--ignore-docstrings",):
+                ignore_docstrings = True
+            elif opt in ("--ignore-imports",):
+                ignore_imports = True
+            elif opt in ("--ignore-signatures",):
+                ignore_signatures = True
+        if not args:
+            usage(1)
+>       sim = Similar(
+            min_lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+        )
+E       TypeError: __init__() takes from 1 to 2 positional arguments but 6 were given
+
+pylint/checkers/similar.py:567: TypeError
+_________________________ test_ignore_signatures_fail __________________________
+
+    def test_ignore_signatures_fail() -> None:
+        output = StringIO()
+        with redirect_stdout(output), pytest.raises(SystemExit) as ex:
+>           similar.Run([SIMILAR5, SIMILAR6])
+
+tests/checkers/unittest_similar.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['/testbed/tests/checkers/../input/similar5', '/testbed/tests/checkers/../input/similar6']
+
+    def Run(argv=None):
+        """standalone command line access point"""
+        if argv is None:
+            argv = sys.argv[1:]
+    
+        s_opts = "hdi"
+        l_opts = (
+            "help",
+            "duplicates=",
+            "ignore-comments",
+            "ignore-imports",
+            "ignore-docstrings",
+            "ignore-signatures",
+        )
+        min_lines = DEFAULT_MIN_SIMILARITY_LINE
+        ignore_comments = False
+        ignore_docstrings = False
+        ignore_imports = False
+        ignore_signatures = False
+        opts, args = getopt(argv, s_opts, l_opts)
+        for opt, val in opts:
+            if opt in ("-d", "--duplicates"):
+                min_lines = int(val)
+            elif opt in ("-h", "--help"):
+                usage()
+            elif opt in ("-i", "--ignore-comments"):
+                ignore_comments = True
+            elif opt in ("--ignore-docstrings",):
+                ignore_docstrings = True
+            elif opt in ("--ignore-imports",):
+                ignore_imports = True
+            elif opt in ("--ignore-signatures",):
+                ignore_signatures = True
+        if not args:
+            usage(1)
+>       sim = Similar(
+            min_lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+        )
+E       TypeError: __init__() takes from 1 to 2 positional arguments but 6 were given
+
+pylint/checkers/similar.py:567: TypeError
+_________________________ test_ignore_signatures_pass __________________________
+
+    def test_ignore_signatures_pass() -> None:
+        output = StringIO()
+        with redirect_stdout(output), pytest.raises(SystemExit) as ex:
+>           similar.Run(["--ignore-signatures", SIMILAR5, SIMILAR6])
+
+tests/checkers/unittest_similar.py:205: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['--ignore-signatures', '/testbed/tests/checkers/../input/similar5', '/testbed/tests/checkers/../input/similar6']
+
+    def Run(argv=None):
+        """standalone command line access point"""
+        if argv is None:
+            argv = sys.argv[1:]
+    
+        s_opts = "hdi"
+        l_opts = (
+            "help",
+            "duplicates=",
+            "ignore-comments",
+            "ignore-imports",
+            "ignore-docstrings",
+            "ignore-signatures",
+        )
+        min_lines = DEFAULT_MIN_SIMILARITY_LINE
+        ignore_comments = False
+        ignore_docstrings = False
+        ignore_imports = False
+        ignore_signatures = False
+        opts, args = getopt(argv, s_opts, l_opts)
+        for opt, val in opts:
+            if opt in ("-d", "--duplicates"):
+                min_lines = int(val)
+            elif opt in ("-h", "--help"):
+                usage()
+            elif opt in ("-i", "--ignore-comments"):
+                ignore_comments = True
+            elif opt in ("--ignore-docstrings",):
+                ignore_docstrings = True
+            elif opt in ("--ignore-imports",):
+                ignore_imports = True
+            elif opt in ("--ignore-signatures",):
+                ignore_signatures = True
+        if not args:
+            usage(1)
+>       sim = Similar(
+            min_lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+        )
+E       TypeError: __init__() takes from 1 to 2 positional arguments but 6 were given
+
+pylint/checkers/similar.py:567: TypeError
+__________________ test_ignore_signatures_class_methods_fail ___________________
+
+    def test_ignore_signatures_class_methods_fail() -> None:
+        output = StringIO()
+        with redirect_stdout(output), pytest.raises(SystemExit) as ex:
+>           similar.Run([SIMILAR_CLS_B, SIMILAR_CLS_A])
+
+tests/checkers/unittest_similar.py:218: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['/testbed/tests/checkers/../input/similar_cls_b.py', '/testbed/tests/checkers/../input/similar_cls_a.py']
+
+    def Run(argv=None):
+        """standalone command line access point"""
+        if argv is None:
+            argv = sys.argv[1:]
+    
+        s_opts = "hdi"
+        l_opts = (
+            "help",
+            "duplicates=",
+            "ignore-comments",
+            "ignore-imports",
+            "ignore-docstrings",
+            "ignore-signatures",
+        )
+        min_lines = DEFAULT_MIN_SIMILARITY_LINE
+        ignore_comments = False
+        ignore_docstrings = False
+        ignore_imports = False
+        ignore_signatures = False
+        opts, args = getopt(argv, s_opts, l_opts)
+        for opt, val in opts:
+            if opt in ("-d", "--duplicates"):
+                min_lines = int(val)
+            elif opt in ("-h", "--help"):
+                usage()
+            elif opt in ("-i", "--ignore-comments"):
+                ignore_comments = True
+            elif opt in ("--ignore-docstrings",):
+                ignore_docstrings = True
+            elif opt in ("--ignore-imports",):
+                ignore_imports = True
+            elif opt in ("--ignore-signatures",):
+                ignore_signatures = True
+        if not args:
+            usage(1)
+>       sim = Similar(
+            min_lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+        )
+E       TypeError: __init__() takes from 1 to 2 positional arguments but 6 were given
+
+pylint/checkers/similar.py:567: TypeError
+__________________ test_ignore_signatures_class_methods_pass ___________________
+
+    def test_ignore_signatures_class_methods_pass() -> None:
+        output = StringIO()
+        with redirect_stdout(output), pytest.raises(SystemExit) as ex:
+>           similar.Run(["--ignore-signatures", SIMILAR_CLS_B, SIMILAR_CLS_A])
+
+tests/checkers/unittest_similar.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['--ignore-signatures', '/testbed/tests/checkers/../input/similar_cls_b.py', '/testbed/tests/checkers/../input/similar_cls_a.py']
+
+    def Run(argv=None):
+        """standalone command line access point"""
+        if argv is None:
+            argv = sys.argv[1:]
+    
+        s_opts = "hdi"
+        l_opts = (
+            "help",
+            "duplicates=",
+            "ignore-comments",
+            "ignore-imports",
+            "ignore-docstrings",
+            "ignore-signatures",
+        )
+        min_lines = DEFAULT_MIN_SIMILARITY_LINE
+        ignore_comments = False
+        ignore_docstrings = False
+        ignore_imports = False
+        ignore_signatures = False
+        opts, args = getopt(argv, s_opts, l_opts)
+        for opt, val in opts:
+            if opt in ("-d", "--duplicates"):
+                min_lines = int(val)
+            elif opt in ("-h", "--help"):
+                usage()
+            elif opt in ("-i", "--ignore-comments"):
+                ignore_comments = True
+            elif opt in ("--ignore-docstrings",):
+                ignore_docstrings = True
+            elif opt in ("--ignore-imports",):
+                ignore_imports = True
+            elif opt in ("--ignore-signatures",):
+                ignore_signatures = True
+        if not args:
+            usage(1)
+>       sim = Similar(
+            min_lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+        )
+E       TypeError: __init__() takes from 1 to 2 positional arguments but 6 were given
+
+pylint/checkers/similar.py:567: TypeError
+_________________ test_ignore_signatures_empty_functions_fail __________________
+
+    def test_ignore_signatures_empty_functions_fail() -> None:
+        output = StringIO()
+        with redirect_stdout(output), pytest.raises(SystemExit) as ex:
+>           similar.Run([EMPTY_FUNCTION_1, EMPTY_FUNCTION_2])
+
+tests/checkers/unittest_similar.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['/testbed/tests/checkers/../input/similar_empty_func_1.py', '/testbed/tests/checkers/../input/similar_empty_func_2.py']
+
+    def Run(argv=None):
+        """standalone command line access point"""
+        if argv is None:
+            argv = sys.argv[1:]
+    
+        s_opts = "hdi"
+        l_opts = (
+            "help",
+            "duplicates=",
+            "ignore-comments",
+            "ignore-imports",
+            "ignore-docstrings",
+            "ignore-signatures",
+        )
+        min_lines = DEFAULT_MIN_SIMILARITY_LINE
+        ignore_comments = False
+        ignore_docstrings = False
+        ignore_imports = False
+        ignore_signatures = False
+        opts, args = getopt(argv, s_opts, l_opts)
+        for opt, val in opts:
+            if opt in ("-d", "--duplicates"):
+                min_lines = int(val)
+            elif opt in ("-h", "--help"):
+                usage()
+            elif opt in ("-i", "--ignore-comments"):
+                ignore_comments = True
+            elif opt in ("--ignore-docstrings",):
+                ignore_docstrings = True
+            elif opt in ("--ignore-imports",):
+                ignore_imports = True
+            elif opt in ("--ignore-signatures",):
+                ignore_signatures = True
+        if not args:
+            usage(1)
+>       sim = Similar(
+            min_lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+        )
+E       TypeError: __init__() takes from 1 to 2 positional arguments but 6 were given
+
+pylint/checkers/similar.py:567: TypeError
+_________________ test_ignore_signatures_empty_functions_pass __________________
+
+    def test_ignore_signatures_empty_functions_pass() -> None:
+        output = StringIO()
+        with redirect_stdout(output), pytest.raises(SystemExit) as ex:
+>           similar.Run(["--ignore-signatures", EMPTY_FUNCTION_1, EMPTY_FUNCTION_2])
+
+tests/checkers/unittest_similar.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['--ignore-signatures', '/testbed/tests/checkers/../input/similar_empty_func_1.py', '/testbed/tests/checkers/../input/similar_empty_func_2.py']
+
+    def Run(argv=None):
+        """standalone command line access point"""
+        if argv is None:
+            argv = sys.argv[1:]
+    
+        s_opts = "hdi"
+        l_opts = (
+            "help",
+            "duplicates=",
+            "ignore-comments",
+            "ignore-imports",
+            "ignore-docstrings",
+            "ignore-signatures",
+        )
+        min_lines = DEFAULT_MIN_SIMILARITY_LINE
+        ignore_comments = False
+        ignore_docstrings = False
+        ignore_imports = False
+        ignore_signatures = False
+        opts, args = getopt(argv, s_opts, l_opts)
+        for opt, val in opts:
+            if opt in ("-d", "--duplicates"):
+                min_lines = int(val)
+            elif opt in ("-h", "--help"):
+                usage()
+            elif opt in ("-i", "--ignore-comments"):
+                ignore_comments = True
+            elif opt in ("--ignore-docstrings",):
+                ignore_docstrings = True
+            elif opt in ("--ignore-imports",):
+                ignore_imports = True
+            elif opt in ("--ignore-signatures",):
+                ignore_signatures = True
+        if not args:
+            usage(1)
+>       sim = Similar(
+            min_lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+        )
+E       TypeError: __init__() takes from 1 to 2 positional arguments but 6 were given
+
+pylint/checkers/similar.py:567: TypeError
+________________________ test_no_hide_code_with_imports ________________________
+
+    def test_no_hide_code_with_imports() -> None:
+        output = StringIO()
+        with redirect_stdout(output), pytest.raises(SystemExit) as ex:
+>           similar.Run(["--ignore-imports"] + 2 * [HIDE_CODE_WITH_IMPORTS])
+
+tests/checkers/unittest_similar.py:314: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['--ignore-imports', '/testbed/tests/checkers/../input/hide_code_with_imports.py', '/testbed/tests/checkers/../input/hide_code_with_imports.py']
+
+    def Run(argv=None):
+        """standalone command line access point"""
+        if argv is None:
+            argv = sys.argv[1:]
+    
+        s_opts = "hdi"
+        l_opts = (
+            "help",
+            "duplicates=",
+            "ignore-comments",
+            "ignore-imports",
+            "ignore-docstrings",
+            "ignore-signatures",
+        )
+        min_lines = DEFAULT_MIN_SIMILARITY_LINE
+        ignore_comments = False
+        ignore_docstrings = False
+        ignore_imports = False
+        ignore_signatures = False
+        opts, args = getopt(argv, s_opts, l_opts)
+        for opt, val in opts:
+            if opt in ("-d", "--duplicates"):
+                min_lines = int(val)
+            elif opt in ("-h", "--help"):
+                usage()
+            elif opt in ("-i", "--ignore-comments"):
+                ignore_comments = True
+            elif opt in ("--ignore-docstrings",):
+                ignore_docstrings = True
+            elif opt in ("--ignore-imports",):
+                ignore_imports = True
+            elif opt in ("--ignore-signatures",):
+                ignore_signatures = True
+        if not args:
+            usage(1)
+>       sim = Similar(
+            min_lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+        )
+E       TypeError: __init__() takes from 1 to 2 positional arguments but 6 were given
+
+pylint/checkers/similar.py:567: TypeError
+_____________________________ test_ignore_nothing ______________________________
+
+    def test_ignore_nothing() -> None:
+        output = StringIO()
+        with redirect_stdout(output), pytest.raises(SystemExit) as ex:
+>           similar.Run([SIMILAR1, SIMILAR2])
+
+tests/checkers/unittest_similar.py:322: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['/testbed/tests/checkers/../input/similar1', '/testbed/tests/checkers/../input/similar2']
+
+    def Run(argv=None):
+        """standalone command line access point"""
+        if argv is None:
+            argv = sys.argv[1:]
+    
+        s_opts = "hdi"
+        l_opts = (
+            "help",
+            "duplicates=",
+            "ignore-comments",
+            "ignore-imports",
+            "ignore-docstrings",
+            "ignore-signatures",
+        )
+        min_lines = DEFAULT_MIN_SIMILARITY_LINE
+        ignore_comments = False
+        ignore_docstrings = False
+        ignore_imports = False
+        ignore_signatures = False
+        opts, args = getopt(argv, s_opts, l_opts)
+        for opt, val in opts:
+            if opt in ("-d", "--duplicates"):
+                min_lines = int(val)
+            elif opt in ("-h", "--help"):
+                usage()
+            elif opt in ("-i", "--ignore-comments"):
+                ignore_comments = True
+            elif opt in ("--ignore-docstrings",):
+                ignore_docstrings = True
+            elif opt in ("--ignore-imports",):
+                ignore_imports = True
+            elif opt in ("--ignore-signatures",):
+                ignore_signatures = True
+        if not args:
+            usage(1)
+>       sim = Similar(
+            min_lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+        )
+E       TypeError: __init__() takes from 1 to 2 positional arguments but 6 were given
+
+pylint/checkers/similar.py:567: TypeError
+_______ test_lines_without_meaningful_content_do_not_trigger_similarity ________
+
+    def test_lines_without_meaningful_content_do_not_trigger_similarity() -> None:
+        output = StringIO()
+        with redirect_stdout(output), pytest.raises(SystemExit) as ex:
+>           similar.Run([SIMILAR3, SIMILAR4])
+
+tests/checkers/unittest_similar.py:345: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['/testbed/tests/checkers/../input/similar3', '/testbed/tests/checkers/../input/similar4']
+
+    def Run(argv=None):
+        """standalone command line access point"""
+        if argv is None:
+            argv = sys.argv[1:]
+    
+        s_opts = "hdi"
+        l_opts = (
+            "help",
+            "duplicates=",
+            "ignore-comments",
+            "ignore-imports",
+            "ignore-docstrings",
+            "ignore-signatures",
+        )
+        min_lines = DEFAULT_MIN_SIMILARITY_LINE
+        ignore_comments = False
+        ignore_docstrings = False
+        ignore_imports = False
+        ignore_signatures = False
+        opts, args = getopt(argv, s_opts, l_opts)
+        for opt, val in opts:
+            if opt in ("-d", "--duplicates"):
+                min_lines = int(val)
+            elif opt in ("-h", "--help"):
+                usage()
+            elif opt in ("-i", "--ignore-comments"):
+                ignore_comments = True
+            elif opt in ("--ignore-docstrings",):
+                ignore_docstrings = True
+            elif opt in ("--ignore-imports",):
+                ignore_imports = True
+            elif opt in ("--ignore-signatures",):
+                ignore_signatures = True
+        if not args:
+            usage(1)
+>       sim = Similar(
+            min_lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+        )
+E       TypeError: __init__() takes from 1 to 2 positional arguments but 6 were given
+
+pylint/checkers/similar.py:567: TypeError
+______________________________ test_get_map_data _______________________________
+
+    def test_get_map_data() -> None:
+        """Tests that a SimilarChecker respects the MapReduceMixin interface"""
+        linter = PyLinter(reporter=Reporter())
+    
+        # Add a parallel checker to ensure it can map and reduce
+        linter.register_checker(similar.SimilarChecker(linter))
+    
+        source_streams = (
+            str(INPUT / "similar_lines_a.py"),
+            str(INPUT / "similar_lines_b.py"),
+        )
+        expected_linelists = (
+            (
+                "def adipiscing(elit):",
+                'etiam = "id"',
+                'dictum = "purus,"',
+                'vitae = "pretium"',
+                'neque = "Vivamus"',
+                'nec = "ornare"',
+                'tortor = "sit"',
+                "return etiam, dictum, vitae, neque, nec, tortor",
+                "class Amet:",
+                "def similar_function_3_lines(self, tellus):",
+                "agittis = 10",
+                "tellus *= 300",
+                "return agittis, tellus",
+                "def lorem(self, ipsum):",
+                'dolor = "sit"',
+                'amet = "consectetur"',
+                "return (lorem, dolor, amet)",
+                "def similar_function_5_lines(self, similar):",
+                "some_var = 10",
+                "someother_var *= 300",
+                'fusce = "sit"',
+                'amet = "tortor"',
+                "return some_var, someother_var, fusce, amet",
+                'def __init__(self, moleskie, lectus="Mauris", ac="pellentesque"):',
+                'metus = "ut"',
+                'lobortis = "urna."',
+                'Integer = "nisl"',
+                '(mauris,) = "interdum"',
+                'non = "odio"',
+                'semper = "aliquam"',
+                'malesuada = "nunc."',
+                'iaculis = "dolor"',
+                'facilisis = "ultrices"',
+                'vitae = "ut."',
+                "return (",
+                "metus,",
+                "lobortis,",
+                "Integer,",
+                "mauris,",
+                "non,",
+                "semper,",
+                "malesuada,",
+                "iaculis,",
+                "facilisis,",
+                "vitae,",
+                ")",
+                "def similar_function_3_lines(self, tellus):",
+                "agittis = 10",
+                "tellus *= 300",
+                "return agittis, tellus",
+            ),
+            (
+                "class Nulla:",
+                'tortor = "ultrices quis porta in"',
+                'sagittis = "ut tellus"',
+                "def pulvinar(self, blandit, metus):",
+                "egestas = [mauris for mauris in zip(blandit, metus)]",
+                "neque = (egestas, blandit)",
+                "def similar_function_5_lines(self, similar):",
+                "some_var = 10",
+                "someother_var *= 300",
+                'fusce = "sit"',
+                'amet = "tortor"',
+                'iaculis = "dolor"',
+                "return some_var, someother_var, fusce, amet, iaculis, iaculis",
+                "def tortor(self):",
+                "ultrices = 2",
+                'quis = ultricies * "porta"',
+                "return ultricies, quis",
+                "class Commodo:",
+                "def similar_function_3_lines(self, tellus):",
+                "agittis = 10",
+                "tellus *= 300",
+                'laoreet = "commodo "',
+                "return agittis, tellus, laoreet",
+            ),
+        )
+    
+        data = []
+    
+        # Manually perform a 'map' type function
+        for source_fname in source_streams:
+            sim = similar.SimilarChecker(linter)
+            with open(source_fname, encoding="utf-8") as stream:
+>               sim.append_stream(source_fname, stream)
+E               TypeError: append_stream() missing 1 required positional argument: 'file_encoding'
+
+tests/checkers/unittest_similar.py:493: TypeError
+_______________________ test_set_duplicate_lines_to_zero _______________________
+
+    def test_set_duplicate_lines_to_zero() -> None:
+        output = StringIO()
+        with redirect_stdout(output), pytest.raises(SystemExit) as ex:
+>           similar.Run(["--duplicates=0", SIMILAR1, SIMILAR2])
+
+tests/checkers/unittest_similar.py:510: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['--duplicates=0', '/testbed/tests/checkers/../input/similar1', '/testbed/tests/checkers/../input/similar2']
+
+    def Run(argv=None):
+        """standalone command line access point"""
+        if argv is None:
+            argv = sys.argv[1:]
+    
+        s_opts = "hdi"
+        l_opts = (
+            "help",
+            "duplicates=",
+            "ignore-comments",
+            "ignore-imports",
+            "ignore-docstrings",
+            "ignore-signatures",
+        )
+        min_lines = DEFAULT_MIN_SIMILARITY_LINE
+        ignore_comments = False
+        ignore_docstrings = False
+        ignore_imports = False
+        ignore_signatures = False
+        opts, args = getopt(argv, s_opts, l_opts)
+        for opt, val in opts:
+            if opt in ("-d", "--duplicates"):
+                min_lines = int(val)
+            elif opt in ("-h", "--help"):
+                usage()
+            elif opt in ("-i", "--ignore-comments"):
+                ignore_comments = True
+            elif opt in ("--ignore-docstrings",):
+                ignore_docstrings = True
+            elif opt in ("--ignore-imports",):
+                ignore_imports = True
+            elif opt in ("--ignore-signatures",):
+                ignore_signatures = True
+        if not args:
+            usage(1)
+>       sim = Similar(
+            min_lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+        )
+E       TypeError: __init__() takes from 1 to 2 positional arguments but 6 were given
+
+pylint/checkers/similar.py:567: TypeError
+=============================== warnings summary ===============================
+../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    import pkg_resources
+
+../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/node_classes.py:90
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/node_classes.py:90: DeprecationWarning: The 'astroid.node_classes' module is deprecated and will be replaced by 'astroid.nodes' in astroid 3.0.0
+    warnings.warn(
+
+../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/scoped_nodes.py:26
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/scoped_nodes.py:26: DeprecationWarning: The 'astroid.scoped_nodes' module is deprecated and will be replaced by 'astroid.nodes' in astroid 3.0.0
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/checkers/unittest_similar.py::test_help
+PASSED tests/checkers/unittest_similar.py::test_no_args
+FAILED tests/checkers/unittest_similar.py::test_ignore_comments - TypeError: ...
+FAILED tests/checkers/unittest_similar.py::test_ignore_docstrings - TypeError...
+FAILED tests/checkers/unittest_similar.py::test_ignore_imports - TypeError: _...
+FAILED tests/checkers/unittest_similar.py::test_multiline_imports - TypeError...
+FAILED tests/checkers/unittest_similar.py::test_ignore_multiline_imports - Ty...
+FAILED tests/checkers/unittest_similar.py::test_ignore_signatures_fail - Type...
+FAILED tests/checkers/unittest_similar.py::test_ignore_signatures_pass - Type...
+FAILED tests/checkers/unittest_similar.py::test_ignore_signatures_class_methods_fail
+FAILED tests/checkers/unittest_similar.py::test_ignore_signatures_class_methods_pass
+FAILED tests/checkers/unittest_similar.py::test_ignore_signatures_empty_functions_fail
+FAILED tests/checkers/unittest_similar.py::test_ignore_signatures_empty_functions_pass
+FAILED tests/checkers/unittest_similar.py::test_no_hide_code_with_imports - T...
+FAILED tests/checkers/unittest_similar.py::test_ignore_nothing - TypeError: _...
+FAILED tests/checkers/unittest_similar.py::test_lines_without_meaningful_content_do_not_trigger_similarity
+FAILED tests/checkers/unittest_similar.py::test_get_map_data - TypeError: app...
+FAILED tests/checkers/unittest_similar.py::test_set_duplicate_lines_to_zero
+=================== 16 failed, 2 passed, 3 warnings in 0.25s ===================
++ : '>>>>> End Test Output'
++ git checkout 40cc2ffd7887959157aaf469e09585ec2be7f528 tests/checkers/unittest_similar.py
+Updated 1 path from c70d57802

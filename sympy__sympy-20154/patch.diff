@@ -1,0 +1,34 @@
+diff --git a/sympy/utilities/iterables.py b/sympy/utilities/iterables.py
+index dd36dea304..def6b4d38d 100644
+--- a/sympy/utilities/iterables.py
++++ b/sympy/utilities/iterables.py
+@@ -1804,7 +1804,7 @@ def partitions(n, m=None, k=None, size=False):
+     if size:
+         yield sum(ms.values()), ms
+     else:
+-        yield ms
++        yield ms.copy()
+ 
+     while keys != [1]:
+         # Reuse any 1's.
+@@ -1844,7 +1844,7 @@ def partitions(n, m=None, k=None, size=False):
+         if size:
+             yield sum(ms.values()), ms
+         else:
+-            yield ms
++            yield ms.copy()
+ 
+ 
+ def ordered_partitions(n, m=None, sort=True):
+diff --git a/test_partitions.py b/test_partitions.py
+new file mode 100644
+index 0000000000..f3f3469e69
+--- /dev/null
++++ b/test_partitions.py
+@@ -0,0 +1,6 @@
++from sympy.utilities.iterables import partitions
++
++# Test the partitions function to ensure each partition is a separate dictionary
++partitions_list = [p for p in partitions(6, k=2)]
++print(partitions_list)
++print([id(p) for p in partitions_list])  # Check if all partitions have different ids

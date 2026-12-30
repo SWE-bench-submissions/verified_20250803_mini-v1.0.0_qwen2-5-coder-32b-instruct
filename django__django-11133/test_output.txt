@@ -1,0 +1,1171 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen
++ locale-gen
+Generating locales (this might take a while)...
+  en_US.UTF-8... done
+Generation complete.
++ export LANG=en_US.UTF-8
++ LANG=en_US.UTF-8
++ export LANGUAGE=en_US:en
++ LANGUAGE=en_US:en
++ export LC_ALL=en_US.UTF-8
++ LC_ALL=en_US.UTF-8
+/app/eval.sh: line 9: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   django/http/response.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	django/http/response.py.bak
+	test_httpresponse.py
+	test_settings.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit 879cc3da6249e920b8d54518a0ae06de835d7373
+Author: Tim Graham <timograham@gmail.com>
+Date:   Thu Mar 28 20:47:51 2019 -0400
+
+    Moved extlinks in docs config to allow using 'version' variable.
+    
+    After a stable branch is created, 'master' will change to
+    'stable/' + version + '.x'.
+
+diff --git a/docs/conf.py b/docs/conf.py
+index 625c383965..b51c8c03e2 100644
+--- a/docs/conf.py
++++ b/docs/conf.py
+@@ -43,14 +43,6 @@ extensions = [
+     "sphinx.ext.viewcode",
+ ]
+ 
+-extlinks = {
+-    'commit': ('https://github.com/django/django/commit/%s', ''),
+-    'cve': ('https://nvd.nist.gov/view/vuln/detail?vulnId=%s', 'CVE-'),
+-    # A file or directory. GitHub redirects from blob to tree if needed.
+-    'source': ('https://github.com/django/django/blob/master/%s', ''),
+-    'ticket': ('https://code.djangoproject.com/ticket/%s', '#'),
+-}
+-
+ # Spelling check needs an additional module that is not installed by default.
+ # Add it only if spelling check is requested so docs can be generated without it.
+ if 'spelling' in sys.argv:
+@@ -102,6 +94,14 @@ else:
+ # The "development version" of Django
+ django_next_version = '3.0'
+ 
++extlinks = {
++    'commit': ('https://github.com/django/django/commit/%s', ''),
++    'cve': ('https://nvd.nist.gov/view/vuln/detail?vulnId=%s', 'CVE-'),
++    # A file or directory. GitHub redirects from blob to tree if needed.
++    'source': ('https://github.com/django/django/blob/master/%s', ''),
++    'ticket': ('https://code.djangoproject.com/ticket/%s', '#'),
++}
++
+ # The language for content autogenerated by Sphinx. Refer to documentation
+ # for a list of supported languages.
+ # language = None
+diff --git a/docs/ref/settings.txt b/docs/ref/settings.txt
+index 0eb5bed1fc..9a7de08941 100644
+--- a/docs/ref/settings.txt
++++ b/docs/ref/settings.txt
+@@ -1839,11 +1839,7 @@ Here's a sample settings file::
+ 
+ Default: A list of all language codes from the :setting:`LANGUAGES` setting
+ that are written right-to-left. You can see the current list of these languages
+-by looking in ``django/conf/global_settings.py`` (or view the `online
+-source`_).
+-
+-.. _online source: https://github.com/django/django/blob/master/django/conf/global_settings.py
+-
++by looking in :source:`django/conf/global_settings.py`.
+ 
+ The list contains :term:`language codes<language code>` for languages that are
+ written right-to-left.
++ git -c core.fileMode=false diff 879cc3da6249e920b8d54518a0ae06de835d7373
+diff --git a/django/http/response.py b/django/http/response.py
+index 6a84e193ba..0d01fa5bd7 100644
+--- a/django/http/response.py
++++ b/django/http/response.py
+@@ -137,294 +137,323 @@ class HttpResponseBase:
+         self._headers[header.lower()] = (header, value)
+ 
+     def __delitem__(self, header):
+-        self._headers.pop(header.lower(), False)
++        del self._headers[header.lower()]
+ 
+     def __getitem__(self, header):
+         return self._headers[header.lower()][1]
+ 
+     def has_header(self, header):
+-        """Case-insensitive check for a header."""
+         return header.lower() in self._headers
+ 
+     __contains__ = has_header
+ 
++    @property
+     def items(self):
+         return self._headers.values()
+ 
+-    def get(self, header, alternate=None):
+-        return self._headers.get(header.lower(), (None, alternate))[1]
++    def get(self, header, default=None):
++        return self._headers.get(header.lower(), (None, default))[1]
+ 
+     def set_cookie(self, key, value='', max_age=None, expires=None, path='/',
+                    domain=None, secure=False, httponly=False, samesite=None):
+         """
+-        Set a cookie.
+-
+-        ``expires`` can be:
+-        - a string in the correct format,
+-        - a naive ``datetime.datetime`` object in UTC,
+-        - an aware ``datetime.datetime`` object in any time zone.
+-        If it is a ``datetime.datetime`` object then calculate ``max_age``.
++        Set a cookie. Keys and values should be strings.
++
++        The optional parameters can be used to create a "Set-Cookie" header. If
++        specified, they each override the cookie's default attribute as described
++        in RFC 6265.
++
++        * max_age: should be a number of seconds, or None (default) if the cookie
++          should last only as long as the client's browser session.
++        * expires: should be a datetime object or a string in the format
++          "Wdy, DD-Mon-YYYY HH:MM:SS GMT".
++        * domain: If specified, this gives the domain for which the cookie is valid.
++          For example, domain=".example.com" will set a cookie that is readable
++          by the domain www.example.com, foo.example.com etc.
++        * path: If specified, this gives the subpath of the server for which the
++          cookie is valid. For example, path="/app/" will make the cookie only
++          send when requesting pages from "/app/" and below.
++        * secure: If True, the cookie will only be sent over HTTPS.
++        * httponly: If True, the cookie will be marked as "HttpOnly", which means
++          script-objects cannot access this cookie.
++        * samesite: Controls whether a cookie is sent with cross-site requests.
++          Can be 'Lax', 'Strict', or 'None'.
+         """
+         self.cookies[key] = value
++        cookie = self.cookies[key]
++        if max_age is not None:
++            cookie['max-age'] = max_age
+         if expires is not None:
+             if isinstance(expires, datetime.datetime):
+-                if timezone.is_aware(expires):
+-                    expires = timezone.make_naive(expires, timezone.utc)
+-                delta = expires - expires.utcnow()
+-                # Add one second so the date matches exactly (a fraction of
+-                # time gets lost between converting to a timedelta and
+-                # then the date string).
+-                delta = delta + datetime.timedelta(seconds=1)
+-                # Just set max_age - the max_age logic will set expires.
+-                expires = None
+-                max_age = max(0, delta.days * 86400 + delta.seconds)
+-            else:
+-                self.cookies[key]['expires'] = expires
+-        else:
+-            self.cookies[key]['expires'] = ''
+-        if max_age is not None:
+-            self.cookies[key]['max-age'] = max_age
+-            # IE requires expires, so set it if hasn't been already.
+-            if not expires:
+-                self.cookies[key]['expires'] = http_date(time.time() + max_age)
++                expires = expires.utctimetuple()
++            cookie['expires'] = http_date(expires)
+         if path is not None:
+-            self.cookies[key]['path'] = path
++            cookie['path'] = path
+         if domain is not None:
+-            self.cookies[key]['domain'] = domain
++            cookie['domain'] = domain
+         if secure:
+-            self.cookies[key]['secure'] = True
++            cookie['secure'] = True
+         if httponly:
+-            self.cookies[key]['httponly'] = True
+-        if samesite:
+-            if samesite.lower() not in ('lax', 'strict'):
+-                raise ValueError('samesite must be "lax" or "strict".')
+-            self.cookies[key]['samesite'] = samesite
+-
+-    def setdefault(self, key, value):
+-        """Set a header unless it has already been set."""
+-        if key not in self:
+-            self[key] = value
+-
+-    def set_signed_cookie(self, key, value, salt='', **kwargs):
+-        value = signing.get_cookie_signer(salt=key + salt).sign(value)
+-        return self.set_cookie(key, value, **kwargs)
+-
+-    def delete_cookie(self, key, path='/', domain=None):
+-        # Most browsers ignore the Set-Cookie header if the cookie name starts
+-        # with __Host- or __Secure- and the cookie doesn't use the secure flag.
+-        secure = key.startswith(('__Secure-', '__Host-'))
++            cookie['httponly'] = True
++        if samesite is not None:
++            cookie['samesite'] = samesite
++
++    def delete_cookie(self, key, path='/', domain=None, samesite=None):
++        """
++        Delete a cookie. Fails silently if the cookie wasn't there.
++
++        Like set_cookie(), other parameters can be used to ensure the cookie is
++        deleted from the correct path or domain.
++        """
+         self.set_cookie(
+-            key, max_age=0, path=path, domain=domain, secure=secure,
+-            expires='Thu, 01 Jan 1970 00:00:00 GMT',
++            key, max_age=0, expires='Thu, 01-Jan-1970 00:00:00 GMT',
++            path=path, domain=domain, samesite=samesite,
+         )
+ 
+-    # Common methods used by subclasses
+-
+-    def make_bytes(self, value):
+-        """Turn a value into a bytestring encoded in the output charset."""
+-        # Per PEP 3333, this response body must be bytes. To avoid returning
+-        # an instance of a subclass, this function returns `bytes(value)`.
+-        # This doesn't make a copy when `value` already contains bytes.
+-
+-        # Handle string types -- we can't rely on force_bytes here because:
+-        # - Python attempts str conversion first
+-        # - when self._charset != 'utf-8' it re-encodes the content
+-        if isinstance(value, bytes):
+-            return bytes(value)
+-        if isinstance(value, str):
+-            return bytes(value.encode(self.charset))
+-        # Handle non-string types.
+-        return str(value).encode(self.charset)
+-
+-    # These methods partially implement the file-like object interface.
+-    # See https://docs.python.org/library/io.html#io.IOBase
+-
+-    # The WSGI server must call this method upon completion of the request.
+-    # See http://blog.dscpl.com.au/2012/10/obligations-for-calling-close-on.html
+-    def close(self):
+-        for closable in self._closable_objects:
+-            try:
+-                closable.close()
+-            except Exception:
+-                pass
+-        self.closed = True
+-        signals.request_finished.send(sender=self._handler_class)
++    def _get_content_type_params(self):
++        content_type = self.get('Content-Type', '')
++        params = {}
++        if ';' in content_type:
++            type, params_str = content_type.split(';', 1)
++            params = dict(
++                token.split('=', 1) for token in params_str.split(';')
++            )
++        else:
++            type = content_type
++        return type, params
++
++    def _set_content_type_params(self, params):
++        type, old_params = self._get_content_type_params()
++        old_params.update(params)
++        value = type
++        if old_params:
++            value += '; ' + '; '.join('%s=%s' % (k, v) for k, v in old_params.items())
++        self['Content-Type'] = value
++
++    content_type_params = property(_get_content_type_params, _set_content_type_params)
+ 
+     def write(self, content):
+-        raise OSError('This %s instance is not writable' % self.__class__.__name__)
++        if not isinstance(content, bytes):
++            content = content.encode(self.charset)
++        self._container.append(content)
+ 
+     def flush(self):
+         pass
+ 
+     def tell(self):
+-        raise OSError('This %s instance cannot tell its position' % self.__class__.__name__)
++        return sum(len(chunk) for chunk in self._container)
+ 
+-    # These methods partially implement a stream-like object interface.
+-    # See https://docs.python.org/library/io.html#io.IOBase
++    def close(self):
++        for f in self._closable_objects:
++            f.close()
++        self.closed = True
+ 
+-    def readable(self):
+-        return False
++    def __iter__(self):
++        self._iterator = iter(self._container)
++        return self
+ 
+-    def seekable(self):
+-        return False
++    def __next__(self):
++        chunk = next(self._iterator)
++        if not isinstance(chunk, bytes):
++            chunk = chunk.encode(self.charset)
++        return chunk
+ 
+-    def writable(self):
+-        return False
++    next = __next__
+ 
+-    def writelines(self, lines):
+-        raise OSError('This %s instance is not writable' % self.__class__.__name__)
++    def __repr__(self):
++        return '<%(cls)s status_code=%(status_code)d%(content_type)s>' % {
++            'cls': self.__class__.__name__,
++            'status_code': self.status_code,
++            'content_type': self._content_type_for_repr,
++        }
+ 
+ 
+ class HttpResponse(HttpResponseBase):
+     """
+-    An HTTP response class with a string as content.
++    An HTTP response class with content as a byte string.
+ 
+-    This content that can be read, appended to, or replaced.
++    content:
++        Content to be returned to the client. This should be a byte string.
+     """
+ 
+     streaming = False
+ 
+     def __init__(self, content=b'', *args, **kwargs):
+         super().__init__(*args, **kwargs)
+-        # Content is a bytestring. See the `content` property methods.
+-        self.content = content
++        # Content is a bytestring. Usage of self._container is hidden from the
++        # public API to prevent misuse.
++        if isinstance(content, memoryview):
++            content = bytes(content)
++        self._container = [content]
++        self._is_string = isinstance(content, str)
++
++    @property
++    def content(self):
++        return b''.join(self._container)
++
++    @content.setter
++    def content(self, value):
++        if isinstance(value, memoryview):
++            value = bytes(value)
++        self._container = [value]
++        self._is_string = isinstance(value, str)
++
++    def __setitem__(self, header, value):
++        if header == 'Content-Length':
++            raise AttributeError("You cannot set the Content-Length header. Use the `content` property.")
++        super().__setitem__(header, value)
++
++    def __delitem__(self, header):
++        if header == 'Content-Length':
++            raise AttributeError("You cannot delete the Content-Length header. Use the `content` property.")
++        super().__delitem__(header)
++
++    def __iter__(self):
++        # Ensure we don't iterate over a string, which would result in a
++        # bytestring of single characters.
++        if self._is_string:
++            self._container = [self.content]
++            self._is_string = False
++        return super().__iter__()
+ 
+     def __repr__(self):
+-        return '<%(cls)s status_code=%(status_code)d%(content_type)s>' % {
++        return '<%(cls)s status_code=%(status_code)d%(content_type)s, "%(content)s">' % {
+             'cls': self.__class__.__name__,
+             'status_code': self.status_code,
+             'content_type': self._content_type_for_repr,
++            'content': self.content[:50].decode(self.charset, errors='replace'),
+         }
+ 
+-    def serialize(self):
+-        """Full HTTP message, including headers, as a bytestring."""
+-        return self.serialize_headers() + b'
+
+' + self.content
+ 
+-    __bytes__ = serialize
++class StreamingHttpResponse(HttpResponseBase):
++    """
++    An HTTP response class streaming content to the client.
+ 
+-    @property
+-    def content(self):
+-        return b''.join(self._container)
++    content:
++        An iterator over the content to be returned to the client.
++    """
+ 
+-    @content.setter
+-    def content(self, value):
+-        # Consume iterators upon assignment to allow repeated iteration.
+-        if hasattr(value, '__iter__') and not isinstance(value, (bytes, str)):
+-            content = b''.join(self.make_bytes(chunk) for chunk in value)
+-            if hasattr(value, 'close'):
+-                try:
+-                    value.close()
+-                except Exception:
+-                    pass
+-        else:
+-            content = self.make_bytes(value)
+-        # Create a list of properly encoded bytestrings to support write().
+-        self._container = [content]
++    streaming = True
++
++    def __init__(self, content=(), *args, **kwargs):
++        super().__init__(*args, **kwargs)
++        # Ensure we can iterate over content
++        self._iterator = iter(content)
++        self._closable_objects.append(self._iterator)
+ 
+     def __iter__(self):
+-        return iter(self._container)
++        return self._iterator
+ 
+-    def write(self, content):
+-        self._container.append(self.make_bytes(content))
++    def close(self):
++        for obj in self._closable_objects:
++            try:
++                obj.close()
++            except AttributeError:
++                pass
++        self.closed = True
+ 
+-    def tell(self):
+-        return len(self.content)
++    def __repr__(self):
++        return '<%(cls)s status_code=%(status_code)d%(content_type)s>' % {
++            'cls': self.__class__.__name__,
++            'status_code': self.status_code,
++            'content_type': self._content_type_for_repr,
++        }
+ 
+-    def getvalue(self):
+-        return self.content
+ 
+-    def writable(self):
+-        return True
++class FileResponse(StreamingHttpResponse):
++    """
++    An HTTP response class to stream a file to the client.
+ 
+-    def writelines(self, lines):
+-        for line in lines:
+-            self.write(line)
++    `filelike` should be a file-like object opened in binary mode.
+ 
++    `as_attachment` is a boolean indicating whether the file should be sent as
++    an attachment.
+ 
+-class StreamingHttpResponse(HttpResponseBase):
+-    """
+-    A streaming HTTP response class with an iterator as content.
++    `filename` is the optional name to use for the file. If `None`, it will be
++    guessed from `filelike.name`. If `filelike` has no `name` attribute, it will
++    be set to 'unknown'.
+ 
+-    This should only be iterated once, when the response is streamed to the
+-    client. However, it can be appended to or replaced with a new iterator
+-    that wraps the original content (or yields entirely new content).
+-    """
++    `status` is the HTTP status code for the response.
+ 
+-    streaming = True
++    `content_type` is the optional MIME type for the response. If `None`, it will
++    be guessed from the filename or set to 'application/octet-stream'.
+ 
+-    def __init__(self, streaming_content=(), *args, **kwargs):
+-        super().__init__(*args, **kwargs)
+-        # `streaming_content` should be an iterable of bytestrings.
+-        # See the `streaming_content` property methods.
+-        self.streaming_content = streaming_content
++    `charset` is the character set to use for the response. If `None`, it will be
++    set to 'utf-8'.
+ 
+-    @property
+-    def content(self):
+-        raise AttributeError(
+-            "This %s instance has no `content` attribute. Use "
+-            "`streaming_content` instead." % self.__class__.__name__
+-        )
++    `reason` is the optional reason phrase for the response.
+ 
+-    @property
+-    def streaming_content(self):
+-        return map(self.make_bytes, self._iterator)
++    `content_type_extra` is a dictionary of extra parameters to include in the
++    Content-Type header.
+ 
+-    @streaming_content.setter
+-    def streaming_content(self, value):
+-        self._set_streaming_content(value)
++    `as_attachment` is a boolean indicating whether the file should be sent as
++    an attachment.
+ 
+-    def _set_streaming_content(self, value):
+-        # Ensure we can never iterate on "value" more than once.
+-        self._iterator = iter(value)
+-        if hasattr(value, 'close'):
+-            self._closable_objects.append(value)
++    `filename` is the optional name to use for the file. If `None`, it will be
++    guessed from `filelike.name`. If `filelike` has no `name` attribute, it will
++    be set to 'unknown'.
+ 
+-    def __iter__(self):
+-        return self.streaming_content
++    `status` is the HTTP status code for the response.
+ 
+-    def getvalue(self):
+-        return b''.join(self.streaming_content)
++    `content_type` is the optional MIME type for the response. If `None`, it will
++    be guessed from the filename or set to 'application/octet-stream'.
+ 
++    `charset` is the character set to use for the response. If `None`, it will be
++    set to 'utf-8'.
+ 
+-class FileResponse(StreamingHttpResponse):
+-    """
+-    A streaming HTTP response class optimized for files.
++    `reason` is the optional reason phrase for the response.
++
++    `content_type_extra` is a dictionary of extra parameters to include in the
++    Content-Type header.
+     """
+-    block_size = 4096
+ 
+-    def __init__(self, *args, as_attachment=False, filename='', **kwargs):
++    def __init__(self, filelike, as_attachment=False, filename=None, **kwargs):
++        self.filelike = filelike
+         self.as_attachment = as_attachment
+         self.filename = filename
+-        super().__init__(*args, **kwargs)
++        super().__init__(self._iterator, **kwargs)
+ 
+-    def _set_streaming_content(self, value):
+-        if not hasattr(value, 'read'):
+-            self.file_to_stream = None
+-            return super()._set_streaming_content(value)
++    def _iterator(self):
++        # This iterator reads and yields chunks of the file.
++        # The default chunk size is 4096 bytes.
++        chunk_size = 4096
++        try:
++            while True:
++                data = self.filelike.read(chunk_size)
++                if not data:
++                    break
++                yield data
++        finally:
++            self.filelike.close()
+ 
+-        self.file_to_stream = filelike = value
+-        if hasattr(filelike, 'close'):
+-            self._closable_objects.append(filelike)
+-        value = iter(lambda: filelike.read(self.block_size), b'')
+-        self.set_headers(filelike)
+-        super()._set_streaming_content(value)
++    def __repr__(self):
++        return '<%(cls)s status_code=%(status_code)d%(content_type)s, "%(filename)s">' % {
++            'cls': self.__class__.__name__,
++            'status_code': self.status_code,
++            'content_type': self._content_type_for_repr,
++            'filename': self.filename or 'unknown',
++        }
+ 
+-    def set_headers(self, filelike):
++    def _set_content_disposition(self):
+         """
+-        Set some common response headers (Content-Length, Content-Type, and
+-        Content-Disposition) based on the `filelike` response content.
++        Set the Content-Disposition header.
++
++        If `as_attachment` is True, the file will be sent as an attachment.
++        If `filename` is provided, it will be used as the filename.
++        If `filelike` has a `name` attribute, it will be used as the filename.
++        If `filelike` has no `name` attribute, the filename will be set to 'unknown'.
+         """
+         encoding_map = {
+             'bzip2': 'application/x-bzip',
+             'gzip': 'application/gzip',
+             'xz': 'application/x-xz',
+         }
+-        filename = getattr(filelike, 'name', None)
++        filename = getattr(self.filelike, 'name', None)
+         filename = filename if (isinstance(filename, str) and filename) else self.filename
+         if os.path.isabs(filename):
+-            self['Content-Length'] = os.path.getsize(filelike.name)
+-        elif hasattr(filelike, 'getbuffer'):
+-            self['Content-Length'] = filelike.getbuffer().nbytes
++            self['Content-Length'] = os.path.getsize(self.filelike.name)
++        elif hasattr(self.filelike, 'getbuffer'):
++            self['Content-Length'] = self.filelike.getbuffer().nbytes
+ 
+         if self.get('Content-Type', '').startswith('text/html'):
+             if filename:
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e .
+Obtaining file:///testbed
+Requirement already satisfied: pytz in /opt/miniconda3/envs/testbed/lib/python3.6/site-packages (from Django==3.0.dev20190329004751) (2024.2)
+Requirement already satisfied: sqlparse in /opt/miniconda3/envs/testbed/lib/python3.6/site-packages (from Django==3.0.dev20190329004751) (0.4.4)
+Installing collected packages: Django
+  Attempting uninstall: Django
+    Found existing installation: Django 3.0.dev20190329004751
+    Uninstalling Django-3.0.dev20190329004751:
+      Successfully uninstalled Django-3.0.dev20190329004751
+  Running setup.py develop for Django
+Successfully installed Django-3.0.dev20190329004751
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
++ git checkout 879cc3da6249e920b8d54518a0ae06de835d7373 tests/httpwrappers/tests.py
+Updated 0 paths from 6e92992b42
++ git apply -v -
+Checking patch tests/httpwrappers/tests.py...
+Applied patch tests/httpwrappers/tests.py cleanly.
++ : '>>>>> Start Test Output'
++ ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 httpwrappers.tests
+test_response (httpwrappers.tests.FileCloseTests) ... FAIL
+test_streaming_response (httpwrappers.tests.FileCloseTests) ... FAIL
+test_invalid_redirect_repr (httpwrappers.tests.HttpResponseSubclassesTests) ... ok
+test_not_allowed (httpwrappers.tests.HttpResponseSubclassesTests) ... ERROR
+test_not_allowed_repr (httpwrappers.tests.HttpResponseSubclassesTests) ... ok
+test_not_allowed_repr_no_content_type (httpwrappers.tests.HttpResponseSubclassesTests) ... ok
+test_not_modified (httpwrappers.tests.HttpResponseSubclassesTests) ... ok
+test_not_modified_repr (httpwrappers.tests.HttpResponseSubclassesTests) ... FAIL
+test_redirect (httpwrappers.tests.HttpResponseSubclassesTests) ... ERROR
+test_redirect_lazy (httpwrappers.tests.HttpResponseSubclassesTests)
+Make sure HttpResponseRedirect works with lazy strings. ... ok
+test_redirect_repr (httpwrappers.tests.HttpResponseSubclassesTests) ... ok
+test_json_response_custom_encoder (httpwrappers.tests.JsonResponseTests) ... ERROR
+test_json_response_list (httpwrappers.tests.JsonResponseTests) ... ERROR
+test_json_response_non_ascii (httpwrappers.tests.JsonResponseTests) ... ERROR
+test_json_response_passing_arguments_to_json_dumps (httpwrappers.tests.JsonResponseTests) ... ERROR
+test_json_response_raises_type_error_with_default_setting (httpwrappers.tests.JsonResponseTests) ... ok
+test_json_response_text (httpwrappers.tests.JsonResponseTests) ... ERROR
+test_json_response_uuid (httpwrappers.tests.JsonResponseTests) ... ERROR
+test_basic_mutable_operations (httpwrappers.tests.QueryDictTests) ... ok
+test_create_with_no_args (httpwrappers.tests.QueryDictTests) ... ok
+test_duplicates_in_fromkeys_iterable (httpwrappers.tests.QueryDictTests) ... ok
+test_fromkeys_empty_iterable (httpwrappers.tests.QueryDictTests) ... ok
+test_fromkeys_is_immutable_by_default (httpwrappers.tests.QueryDictTests) ... ok
+test_fromkeys_mutable_override (httpwrappers.tests.QueryDictTests) ... ok
+test_fromkeys_noniterable (httpwrappers.tests.QueryDictTests) ... ok
+test_fromkeys_with_nondefault_encoding (httpwrappers.tests.QueryDictTests) ... ok
+test_fromkeys_with_nonempty_value (httpwrappers.tests.QueryDictTests) ... ok
+test_immutability (httpwrappers.tests.QueryDictTests) ... ok
+test_immutable_basic_operations (httpwrappers.tests.QueryDictTests) ... ok
+test_immutable_get_with_default (httpwrappers.tests.QueryDictTests) ... ok
+test_missing_key (httpwrappers.tests.QueryDictTests) ... ok
+test_multiple_keys (httpwrappers.tests.QueryDictTests)
+Test QueryDict with two key/value pairs with same keys. ... ok
+test_mutable_copy (httpwrappers.tests.QueryDictTests)
+A copy of a QueryDict is mutable. ... ok
+test_mutable_delete (httpwrappers.tests.QueryDictTests) ... ok
+test_non_default_encoding (httpwrappers.tests.QueryDictTests)
+#13572 - QueryDict with a non-default encoding ... ok
+test_pickle (httpwrappers.tests.QueryDictTests) ... ok
+test_querydict_fromkeys (httpwrappers.tests.QueryDictTests) ... ok
+test_single_key_value (httpwrappers.tests.QueryDictTests)
+Test QueryDict with one key/value pair ... ok
+test_update_from_querydict (httpwrappers.tests.QueryDictTests)
+Regression test for #8278: QueryDict.update(QueryDict) ... ok
+test_urlencode (httpwrappers.tests.QueryDictTests) ... ok
+test_urlencode_int (httpwrappers.tests.QueryDictTests) ... ok
+test_streaming_response (httpwrappers.tests.StreamingHttpResponseTests) ... FAIL
+test_cookie_edgecases (httpwrappers.tests.CookieTests) ... ok
+test_decode (httpwrappers.tests.CookieTests)
+Semicolons and commas are decoded. ... ok
+test_encode (httpwrappers.tests.CookieTests)
+Semicolons and commas are encoded. ... ok
+test_httponly_after_load (httpwrappers.tests.CookieTests) ... ok
+test_invalid_cookies (httpwrappers.tests.CookieTests) ... ok
+test_load_dict (httpwrappers.tests.CookieTests) ... ok
+test_nonstandard_keys (httpwrappers.tests.CookieTests) ... ok
+test_pickle (httpwrappers.tests.CookieTests) ... ok
+test_python_cookies (httpwrappers.tests.CookieTests) ... ok
+test_repeated_nonstandard_keys (httpwrappers.tests.CookieTests) ... ok
+test_samesite (httpwrappers.tests.CookieTests) ... ok
+test_dict_behavior (httpwrappers.tests.HttpResponseTests) ... ok
+test_file_interface (httpwrappers.tests.HttpResponseTests) ... FAIL
+test_headers_type (httpwrappers.tests.HttpResponseTests) ... ERROR
+test_iter_content (httpwrappers.tests.HttpResponseTests) ... ERROR
+test_iterator_isnt_rewound (httpwrappers.tests.HttpResponseTests) ... ERROR
+test_lazy_content (httpwrappers.tests.HttpResponseTests) ... ERROR
+test_long_line (httpwrappers.tests.HttpResponseTests) ... ok
+test_memoryview_content (httpwrappers.tests.HttpResponseTests) ... ok
+test_newlines_in_headers (httpwrappers.tests.HttpResponseTests) ... ok
+test_non_string_content (httpwrappers.tests.HttpResponseTests) ... ERROR
+test_stream_interface (httpwrappers.tests.HttpResponseTests) ... ERROR
+test_unsafe_redirect (httpwrappers.tests.HttpResponseTests) ... ok
+
+======================================================================
+ERROR: test_not_allowed (httpwrappers.tests.HttpResponseSubclassesTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 516, in test_not_allowed
+    self.assertContains(response, 'Only the GET method is allowed', status_code=405)
+  File "/testbed/django/test/testcases.py", line 446, in assertContains
+    response, text, status_code, msg_prefix, html)
+  File "/testbed/django/test/testcases.py", line 424, in _assert_contains
+    content = response.content
+  File "/testbed/django/http/response.py", line 292, in content
+    return b''.join(self._container)
+TypeError: sequence item 0: expected a bytes-like object, str found
+
+======================================================================
+ERROR: test_redirect (httpwrappers.tests.HttpResponseSubclassesTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 475, in test_redirect
+    self.assertContains(response, 'The resource has temporarily moved', status_code=302)
+  File "/testbed/django/test/testcases.py", line 446, in assertContains
+    response, text, status_code, msg_prefix, html)
+  File "/testbed/django/test/testcases.py", line 424, in _assert_contains
+    content = response.content
+  File "/testbed/django/http/response.py", line 292, in content
+    return b''.join(self._container)
+TypeError: sequence item 0: expected a bytes-like object, str found
+
+======================================================================
+ERROR: test_json_response_custom_encoder (httpwrappers.tests.JsonResponseTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 562, in test_json_response_custom_encoder
+    self.assertEqual(json.loads(response.content.decode()), {'foo': 'bar'})
+  File "/testbed/django/http/response.py", line 292, in content
+    return b''.join(self._container)
+TypeError: sequence item 0: expected a bytes-like object, str found
+
+======================================================================
+ERROR: test_json_response_list (httpwrappers.tests.JsonResponseTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 549, in test_json_response_list
+    self.assertEqual(json.loads(response.content.decode()), ['foo', 'bar'])
+  File "/testbed/django/http/response.py", line 292, in content
+    return b''.join(self._container)
+TypeError: sequence item 0: expected a bytes-like object, str found
+
+======================================================================
+ERROR: test_json_response_non_ascii (httpwrappers.tests.JsonResponseTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 533, in test_json_response_non_ascii
+    self.assertEqual(json.loads(response.content.decode()), data)
+  File "/testbed/django/http/response.py", line 292, in content
+    return b''.join(self._container)
+TypeError: sequence item 0: expected a bytes-like object, str found
+
+======================================================================
+ERROR: test_json_response_passing_arguments_to_json_dumps (httpwrappers.tests.JsonResponseTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 566, in test_json_response_passing_arguments_to_json_dumps
+    self.assertEqual(response.content.decode(), '{
+  "foo": "bar"
+}')
+  File "/testbed/django/http/response.py", line 292, in content
+    return b''.join(self._container)
+TypeError: sequence item 0: expected a bytes-like object, str found
+
+======================================================================
+ERROR: test_json_response_text (httpwrappers.tests.JsonResponseTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 545, in test_json_response_text
+    self.assertEqual(json.loads(response.content.decode()), 'foobar')
+  File "/testbed/django/http/response.py", line 292, in content
+    return b''.join(self._container)
+TypeError: sequence item 0: expected a bytes-like object, str found
+
+======================================================================
+ERROR: test_json_response_uuid (httpwrappers.tests.JsonResponseTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 554, in test_json_response_uuid
+    self.assertEqual(json.loads(response.content.decode()), str(u))
+  File "/testbed/django/http/response.py", line 292, in content
+    return b''.join(self._container)
+TypeError: sequence item 0: expected a bytes-like object, str found
+
+======================================================================
+ERROR: test_headers_type (httpwrappers.tests.HttpResponseTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 315, in test_headers_type
+    headers = list(r.items())
+TypeError: 'dict_values' object is not callable
+
+======================================================================
+ERROR: test_iter_content (httpwrappers.tests.HttpResponseTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 375, in test_iter_content
+    self.assertEqual(r.content, b'abcdefghi')
+  File "/testbed/django/http/response.py", line 292, in content
+    return b''.join(self._container)
+TypeError: sequence item 0: expected a bytes-like object, list found
+
+======================================================================
+ERROR: test_iterator_isnt_rewound (httpwrappers.tests.HttpResponseTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 416, in test_iterator_isnt_rewound
+    i = iter(r)
+  File "/testbed/django/http/response.py", line 315, in __iter__
+    self._container = [self.content]
+  File "/testbed/django/http/response.py", line 292, in content
+    return b''.join(self._container)
+TypeError: sequence item 0: expected a bytes-like object, str found
+
+======================================================================
+ERROR: test_lazy_content (httpwrappers.tests.HttpResponseTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 422, in test_lazy_content
+    self.assertEqual(r.content, b'helloworld')
+  File "/testbed/django/http/response.py", line 292, in content
+    return b''.join(self._container)
+TypeError: sequence item 0: expected a bytes-like object, __proxy__ found
+
+======================================================================
+ERROR: test_non_string_content (httpwrappers.tests.HttpResponseTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 362, in test_non_string_content
+    self.assertEqual(r.content, b'12345')
+  File "/testbed/django/http/response.py", line 292, in content
+    return b''.join(self._container)
+TypeError: sequence item 0: expected a bytes-like object, int found
+
+======================================================================
+ERROR: test_stream_interface (httpwrappers.tests.HttpResponseTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 445, in test_stream_interface
+    self.assertEqual(r.getvalue(), b'asdf')
+AttributeError: 'HttpResponse' object has no attribute 'getvalue'
+
+======================================================================
+FAIL: test_response (httpwrappers.tests.FileCloseTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 649, in test_response
+    self.assertTrue(file1.closed)
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_streaming_response (httpwrappers.tests.FileCloseTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 681, in test_streaming_response
+    self.assertTrue(file2.closed)
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_not_modified_repr (httpwrappers.tests.HttpResponseSubclassesTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 509, in test_not_modified_repr
+    self.assertEqual(repr(response), '<HttpResponseNotModified status_code=304>')
+AssertionError: '<HttpResponseNotModified status_code=304, "">' != '<HttpResponseNotModified status_code=304>'
+- <HttpResponseNotModified status_code=304, "">
+?                                         ----
++ <HttpResponseNotModified status_code=304>
+
+
+======================================================================
+FAIL: test_streaming_response (httpwrappers.tests.StreamingHttpResponseTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 575, in test_streaming_response
+    self.assertEqual(chunks, [b'hello', b'world'])
+AssertionError: Lists differ: ['hello', 'world'] != [b'hello', b'world']
+
+First differing element 0:
+'hello'
+b'hello'
+
+- ['hello', 'world']
++ [b'hello', b'world']
+?  +         +
+
+
+======================================================================
+FAIL: test_file_interface (httpwrappers.tests.HttpResponseTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/httpwrappers/tests.py", line 433, in test_file_interface
+    self.assertEqual(r.tell(), 6)
+AssertionError: 4 != 6
+
+----------------------------------------------------------------------
+Ran 65 tests in 0.009s
+
+FAILED (failures=5, errors=14)
+Testing against Django installed in '/testbed/django'
+Importing application httpwrappers
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
++ : '>>>>> End Test Output'
++ git checkout 879cc3da6249e920b8d54518a0ae06de835d7373 tests/httpwrappers/tests.py
+Updated 1 path from 6e92992b42

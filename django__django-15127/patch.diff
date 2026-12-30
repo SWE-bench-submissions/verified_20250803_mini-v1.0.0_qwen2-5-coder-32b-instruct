@@ -1,0 +1,51 @@
+diff --git a/django/test/utils.py b/django/test/utils.py
+index 81005d4f8f..d0c805e536 100644
+--- a/django/test/utils.py
++++ b/django/test/utils.py
+@@ -446,43 +446,10 @@ class TestContextDecorator:
+ 
+ 
+ class override_settings(TestContextDecorator):
+-    """
+-    Act as either a decorator or a context manager. If it's a decorator, take a
+-    function and return a wrapped function. If it's a contextmanager, use it
+-    with the ``with`` statement. In either event, entering/exiting are called
+-    before and after, respectively, the function/block is executed.
+-    """
+-    enable_exception = None
+-
+-    def __init__(self, **kwargs):
+-        self.options = kwargs
+-        super().__init__()
+-
+     def enable(self):
+-        # Keep this code at the beginning to leave the settings unchanged
+-        # in case it raises an exception because INSTALLED_APPS is invalid.
+-        if 'INSTALLED_APPS' in self.options:
+-            try:
+-                apps.set_installed_apps(self.options['INSTALLED_APPS'])
+-            except Exception:
+-                apps.unset_installed_apps()
+-                raise
+-        override = UserSettingsHolder(settings._wrapped)
+-        for key, new_value in self.options.items():
+-            setattr(override, key, new_value)
+-        self.wrapped = settings._wrapped
+-        settings._wrapped = override
+-        for key, new_value in self.options.items():
+-            try:
+-                setting_changed.send(
+-                    sender=settings._wrapped.__class__,
+-                    setting=key, value=new_value, enter=True,
+-                )
+-            except Exception as exc:
+-                self.enable_exception = exc
+-                self.disable()
+-
+-    def disable(self):
++       super().enable()
++       from django.contrib.messages import utils
++       utils.LEVEL_TAGS = utils.get_level_tags()
+         if 'INSTALLED_APPS' in self.options:
+             apps.unset_installed_apps()
+         settings._wrapped = self.wrapped

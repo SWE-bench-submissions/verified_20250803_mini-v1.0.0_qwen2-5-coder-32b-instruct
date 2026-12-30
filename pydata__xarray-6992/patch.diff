@@ -1,0 +1,23 @@
+diff --git a/test_script.py b/test_script.py
+new file mode 100644
+index 00000000..ea369ef0
+--- /dev/null
++++ b/test_script.py
+@@ -0,0 +1,4 @@
++import xarray as xr
++
++ds = xr.Dataset(coords={"a": ("x", [1, 2, 3]), "b": ("x", ['a', 'b', 'c'])})
++ds.set_index(z=['a', 'b']).reset_index("z", drop=True)
+diff --git a/xarray/core/dataset.py b/xarray/core/dataset.py
+index 08a2d04c..d44956b6 100644
+--- a/xarray/core/dataset.py
++++ b/xarray/core/dataset.py
+@@ -365,7 +365,7 @@ class DataVariables(Mapping[Any, "DataArray"]):
+         )
+ 
+     def __len__(self) -> int:
+-        return len(self._dataset._variables) - len(self._dataset._coord_names)
++        return max(0, len(self._dataset._variables) - len(self._dataset._coord_names))
+ 
+     def __contains__(self, key: Hashable) -> bool:
+         return key in self._dataset._variables and key not in self._dataset._coord_names

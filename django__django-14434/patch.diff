@@ -1,0 +1,106 @@
+diff --git a/django/db/backends/base/schema.py b/django/db/backends/base/schema.py
+index ad2f5a7da1..a867f0236f 100644
+--- a/django/db/backends/base/schema.py
++++ b/django/db/backends/base/schema.py
+@@ -153,7 +153,7 @@ class BaseDatabaseSchemaEditor:
+         # created afterwards, like geometry fields with some backends).
+         for fields in model._meta.unique_together:
+             columns = [model._meta.get_field(field).column for field in fields]
+-            self.deferred_sql.append(self._create_unique_sql(model, columns))
++            self.deferred_sql.append(self._create_unique_sql(model, [field.column for field in columns]))
+         # Create column SQL, add FK deferreds if needed.
+         column_sqls = []
+         params = []
+@@ -409,7 +409,7 @@ class BaseDatabaseSchemaEditor:
+         # Created uniques
+         for fields in news.difference(olds):
+             columns = [model._meta.get_field(field).column for field in fields]
+-            self.execute(self._create_unique_sql(model, columns))
++            self.execute(self._create_unique_sql(model, [field.column for field in columns]))
+ 
+     def alter_index_together(self, model, old_index_together, new_index_together):
+         """
+diff --git a/myapp/__init__.py b/myapp/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/myapp/apps.py b/myapp/apps.py
+new file mode 100644
+index 0000000000..59fe69bc28
+--- /dev/null
++++ b/myapp/apps.py
+@@ -0,0 +1,4 @@
++from django.apps import AppConfig
++
++class MyAppConfig(AppConfig):
++    name = 'myapp'
+diff --git a/myapp/models.py b/myapp/models.py
+new file mode 100644
+index 0000000000..08e0d53776
+--- /dev/null
++++ b/myapp/models.py
+@@ -0,0 +1,8 @@
++from django.db import models
++
++class TestModel(models.Model):
++    name = models.CharField(max_length=100)
++    age = models.IntegerField()
++
++    class Meta:
++        app_label = 'myapp'
+diff --git a/settings.py b/settings.py
+new file mode 100644
+index 0000000000..bb28c52ebd
+--- /dev/null
++++ b/settings.py
+@@ -0,0 +1,19 @@
++import os
++from django.conf import settings
++
++BASE_DIR = os.path.dirname(os.path.abspath(__file__))
++
++settings.configure(
++    DEBUG=True,
++    DATABASES={
++        'default': {
++            'ENGINE': 'django.db.backends.sqlite3',
++            'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
++        }
++    },
++    INSTALLED_APPS=[
++        'myapp.apps.MyAppConfig',
++        'django.contrib.contenttypes',
++    ],
++    SECRET_KEY='dummy-secret-key',
++)
+diff --git a/test_script.py b/test_script.py
+new file mode 100644
+index 0000000000..20133a55a8
+--- /dev/null
++++ b/test_script.py
+@@ -0,0 +1,26 @@
++import os
++import django
++from unittest.mock import Mock
++from django.db.backends.base.schema import BaseDatabaseSchemaEditor
++
++# Set up Django
++os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'settings')
++django.setup()
++
++from myapp.models import TestModel
++
++# Mock connection object
++mock_connection = Mock()
++mock_connection.features.can_rollback_ddl = True
++
++class TestSchemaEditor(BaseDatabaseSchemaEditor):
++    def __init__(self, connection):
++        super().__init__(connection)
++    
++    def _create_unique_sql(self, model, columns, name=None, condition=None, deferrable=None, include=None, opclasses=None, expressions=None):
++        column_names = [field.column for field in columns]
++        print(f"Creating unique SQL for columns: {column_names}")
++        return super()._create_unique_sql(model, columns, name, condition, deferrable, include, opclasses, expressions)
++
++editor = TestSchemaEditor(connection=mock_connection)
++editor._create_unique_sql(TestModel, [TestModel._meta.get_field('name')])

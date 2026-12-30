@@ -1,0 +1,64 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index d69c24419b..0f846f966e 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -1643,6 +1643,8 @@ class Query(BaseExpression):
+             return col
+ 
+     def split_exclude(self, filter_expr, can_reuse, names_with_path):
++        if filter_expr[0] in self.annotations:
++             filter_expr = (self.annotations[filter_expr[0]].name, filter_expr[1])
+         """
+         When doing an exclude against any kind of N-to-many relation, we need
+         to use a subquery. This method constructs the nested query, given the
+diff --git a/test_filtered_relation.py b/test_filtered_relation.py
+new file mode 100644
+index 0000000000..24cc3ae56c
+--- /dev/null
++++ b/test_filtered_relation.py
+@@ -0,0 +1,45 @@
++import django
++from django.conf import settings
++from django.test import TestCase
++from django.db import models
++from django.db.models import FilteredRelation, Q
++
++# Configure Django settings
++settings.configure(
++    DEBUG=True,
++    DATABASES={
++        'default': {
++            'ENGINE': 'django.db.backends.sqlite3',
++            'NAME': ':memory:',
++        }
++    },
++    INSTALLED_APPS=[
++        'django.contrib.contenttypes',
++        '__main__',  # Current module
++    ],
++    SECRET_KEY='fake-key',
++)
++
++# Initialize Django
++django.setup()
++
++class Book(models.Model):
++    title = models.CharField(max_length=100)
++
++class Author(models.Model):
++    name = models.CharField(max_length=100)
++    books = models.ManyToManyField(Book)
++
++class FilteredRelationTests(TestCase):
++    def setUp(self):
++        self.author1 = Author.objects.create(name='Author 1')
++        self.book1 = Book.objects.create(title='Poem by Alice')
++        self.author1.books.add(self.book1)
++
++    def test_with_join(self):
++        self.assertSequenceEqual(
++            Author.objects.annotate(
++                book_alice=FilteredRelation('books', condition=Q(books__title__iexact='poem by alice')),
++            ).exclude(book_alice__isnull=False),
++            []
++        )

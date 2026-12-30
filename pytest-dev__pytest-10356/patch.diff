@@ -1,0 +1,58 @@
+diff --git a/src/_pytest/mark/structures.py b/src/_pytest/mark/structures.py
+index 800a25c92..9cd65225e 100644
+--- a/src/_pytest/mark/structures.py
++++ b/src/_pytest/mark/structures.py
+@@ -356,6 +356,11 @@ class MarkDecorator:
+ 
+ 
+ def get_unpacked_marks(obj: object) -> Iterable[Mark]:
++    import itertools
++    marks = []
++    for cls in obj.__class__.__mro__:
++        marks.extend(getattr(cls, "_pytestmark", []))
++    marks = list(dict.fromkeys(marks))  # Deduplicate marks
+     """Obtain the unpacked marks that are stored on an object."""
+     mark_list = getattr(obj, "pytestmark", [])
+     if not isinstance(mark_list, list):
+diff --git a/test_script.py b/test_script.py
+new file mode 100644
+index 000000000..cd432201a
+--- /dev/null
++++ b/test_script.py
+@@ -0,0 +1,36 @@
++import itertools
++import pytest
++
++class BaseMeta(type):
++    @property
++    def pytestmark(self):
++        return (
++            getattr(self, "_pytestmark", []) +
++            list(itertools.chain.from_iterable(getattr(x, "_pytestmark", []) for x in self.__mro__))
++        )
++
++    @pytestmark.setter
++    def pytestmark(self, value):
++        self._pytestmark = value
++
++
++class Base(object):
++    __metaclass__ = BaseMeta
++
++
++@pytest.mark.foo
++class Foo(Base):
++    pass
++
++
++@pytest.mark.bar
++class Bar(Base):
++    pass
++
++class TestDings(Foo, Bar):
++    def test_dings(self):
++        pass
++
++if __name__ == "__main__":
++    import sys
++    pytest.main(sys.argv)

@@ -1,0 +1,26 @@
+diff --git a/sympy/polys/polytools.py b/sympy/polys/polytools.py
+index 68b69d1a24..a73ab5374e 100644
+--- a/sympy/polys/polytools.py
++++ b/sympy/polys/polytools.py
+@@ -5955,6 +5955,8 @@ def _symbolic_factor_list(expr, opt, method):
+ 
+ 
+ def _symbolic_factor(expr, opt, method):
++    if opt["extension"] is True:
++        opt["extension"] = set([S.ImaginaryUnit, S.One])
+     """Helper function for :func:`_factor`. """
+     if isinstance(expr, Expr):
+         if hasattr(expr,'_eval_factor'):
+diff --git a/test_factor.py b/test_factor.py
+new file mode 100644
+index 0000000000..3c584f0a5a
+--- /dev/null
++++ b/test_factor.py
+@@ -0,0 +1,7 @@
++from sympy import symbols, expand, factor
++
++x, y = symbols('x y')
++z = expand((x-1)*(y-1))
++print("Original expression:", z)
++factored_z = factor(z, extension=True)
++print("Factored expression with extension=True:", factored_z)

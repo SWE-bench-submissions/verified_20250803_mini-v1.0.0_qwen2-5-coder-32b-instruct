@@ -1,0 +1,15 @@
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index 8642e1f151..0752df6db1 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -580,6 +580,10 @@ class TemporalSubtraction(CombinedExpression):
+ 
+ @deconstructible(path='django.db.models.F')
+ class F(Combinable):
++\n    def deconstruct(self):
++        path = "django.db.models.F"
++        args = (self.name,)
++        return path, args, {}
+     """An object capable of resolving references to existing query objects."""
+ 
+     def __init__(self, name):
